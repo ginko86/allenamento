@@ -185,3 +185,14 @@ button:disabled { opacity: .5; }
 .parere-testo { background: #1f2937; border-radius: 14px; padding: 4px 14px; line-height: 1.5; font-size: 16px; }
 .parere-testo h2 { font-size: 21px; } .parere-testo h3 { font-size: 18px; color: #fbbf24; } .parere-testo a { color: #93c5fd; }
 #parere-esito .bottone { margin-top: 8px; }
+
+/* Controlli */
+#controllo { gap: 8px; }
+h2.sez { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: #9ca3af; margin: 10px 0 0; }
+.badge-prev { font-size: 12px; background: #fbbf24; color: #111827; border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
+.foto-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.foto-campo { align-items: stretch; font-size: 14px !important; }
+.foto-campo input[type=file] { font-size: 12px; width: 100%; color: #d1d5db; }
+.foto-campo small { font-size: 11px; color: #9ca3af; }
+.anteprima { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; background: #111827; }
+.voce.controllo .lettera { background: #fbbf24; }

@@ -1,6 +1,7 @@
 import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata, giriFatti } from "./sequenza.js";
-import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso, vistaDiario, vistaParere, seduteSenzaParere } from "./viste.js";
-import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza, scriviFile } from "./diario.js";
+import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso, vistaDiario, vistaParere, seduteSenzaParere, vistaControllo, daFare, testoPromemoria } from "./viste.js";
+import { riduciFoto } from "./controlli.js";
+import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza, scriviFile, scriviFoto, leggiFoto } from "./diario.js";
 
 const parametri = new URLSearchParams(location.search);
 const VELOCE = Number(parametri.get("veloce")) || 1; // solo per le prove: accelera il tempo
@@ -258,7 +259,7 @@ $("btn-prova").onclick = () => {
 };
 
 // ---------------- Navigazione ----------------
-let diario = { fatte: {}, pareri: [], richieste: [], coach: { automatico: false } };
+let diario = { fatte: {}, pareri: [], richieste: [], coach: { automatico: false }, controlli: [] };
 let fatte = {}; // sedute salvate nel diario
 const CLAUDE = "https://claude.ai/code/project/chan_01DnZ2zZDrYf32zy12crTwhV";
 function preparaTimer(id) {
@@ -299,6 +300,12 @@ function instrada() {
     collegaDiario();
     mostra("diario"); return;
   }
+  if (vista === "controllo") {
+    const data = /^\d{4}-\d{2}-\d{2}$/.test(id || "") ? id : oggiIso();
+    $("c-contenuto").innerHTML = vistaControllo(data, diario.controlli.find((c) => c.data === data), oggiIso());
+    collegaControllo();
+    mostra("controllo"); window.scrollTo(0, 0); return;
+  }
   if (vista === "parere") {
     $("pa-contenuto").innerHTML = vistaParere(diario, decodeURIComponent(id || ""));
     mostra("parere"); window.scrollTo(0, 0); return;
@@ -321,6 +328,8 @@ function avvisi() {
   if (!impostazioni.chiave) a.push({ testo: "Collega il diario per salvare le sedute fatte ›", link: "#/impostazioni" });
   const g = giorniAllaScadenza(oggiIso());
   if (g !== null && g <= 30) a.push({ testo: g < 0 ? "La chiave del diario è scaduta: rinnovala ›" : `La chiave del diario scade tra ${g} giorni: rinnovala ›`, link: "#/impostazioni" });
+  const prom = testoPromemoria(daFare(diario.controlli, oggiIso()), oggiIso());
+  if (prom) a.push({ testo: prom, link: `#/controllo/${oggiIso()}` });
   const daInviare = Object.values(fatte).filter((x) => x.da_inviare).length;
   if (daInviare) a.push({ testo: `${daInviare} ${daInviare === 1 ? "scheda" : "schede"} da inviare al diario: riprovo appena c'è connessione ›`, link: "#/impostazioni" });
   return a;
@@ -399,6 +408,52 @@ function collegaDiario() {
     e2.className = "esito ok";
     e2.innerHTML = (copiato ? "Richiesta salvata e messaggio copiato. " : `Richiesta salvata. Copia questo messaggio: «${msg}». `)
       + `<a class="bottone secondario" href="${CLAUDE}" target="_blank" rel="noopener">Apri Claude e incolla ›</a>`;
+  };
+}
+function collegaControllo() {
+  const form = $("f-controllo");
+  // anteprime delle foto già salvate (caricate dal diario solo quando servono)
+  form.querySelectorAll("img.anteprima[data-path]").forEach((img) => {
+    if (img.dataset.path && impostazioni.chiave) leggiFoto(img.dataset.path).then((u) => { img.src = u; }).catch(() => {});
+  });
+  form.querySelectorAll('input[type="file"]').forEach((inp) => {
+    inp.onchange = () => {
+      const img = inp.parentElement.querySelector("img");
+      if (inp.files[0]) { img.src = URL.createObjectURL(inp.files[0]); img.classList.remove("nascosto"); }
+    };
+  });
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const esito = $("c-esito"), f = new FormData(form);
+    const n = (k) => (f.get(k) === "" || f.get(k) == null ? null : Number(String(f.get(k)).replace(",", ".")));
+    const data = f.get("data");
+    if (!impostazioni.chiave) { esito.className = "esito no"; esito.textContent = "Prima collega il diario nelle impostazioni."; return; }
+    const vecchio = diario.controlli.find((c) => c.data === data) || {};
+    const foto = [...(vecchio.foto || [])];
+    const bottone = form.querySelector('button[type="submit"]'); bottone.disabled = true;
+    try {
+      for (const lato of ["fronte", "lato", "schiena"]) {
+        const file = f.get(`foto_${lato}`);
+        if (!file || !file.size) continue;
+        esito.className = "esito"; esito.textContent = `Riduco e salvo la foto ${lato}...`;
+        const r = await riduciFoto(file);
+        const path = `foto/${data}-${lato}.jpg`;
+        await scriviFoto(path, r.base64, `Foto ${lato} ${data}`);
+        if (!foto.includes(path)) foto.push(path);
+        (window.__fotoSalvate ||= []).push({ path, larghezza: r.larghezza, altezza: r.altezza, byte: r.byte });
+      }
+      const test = (n("t_pieg") != null || n("t_wall") != null) ? { piegamenti: n("t_pieg"), variante: f.get("t_var") || "", wall_sit_s: n("t_wall") } : null;
+      const dati = { versione: 1, data, peso_kg: n("peso"), girovita_cm: n("girovita"), foto, test, note: f.get("note") || "", salvato_il: new Date().toISOString() };
+      esito.textContent = "Salvo il controllo...";
+      await scriviFile(`controlli/${data}.json`, dati, `Controllo ${data}`);
+      window.__ultimoControllo = dati;
+      diario = await caricaDiario({ rete: false }); fatte = diario.fatte;
+      esito.className = "esito ok"; esito.textContent = "Salvato nel diario ✓";
+      setTimeout(() => { location.hash = "#/diario"; }, 1000);
+    } catch (e) {
+      esito.className = "esito no"; esito.textContent = "Non salvato: serve la connessione. Riprova.";
+      bottone.disabled = false;
+    }
   };
 }
 function mostraImpostazioni() {

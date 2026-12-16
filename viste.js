@@ -1,3 +1,4 @@
+import { previsto, daFare, testoPromemoria, riepilogoControlli } from "./controlli.js";
 // Elenco delle sedute e scheda della seduta
 import { costruisciSequenza, durataTotale, riepilogoParti, fmtDurata, statoSeduta, eserciziSeduta } from "./sequenza.js";
 
@@ -239,6 +240,8 @@ export function vistaDiario(catalogo, diario, oggi) {
   for (const q of richieste.filter((x) => x.stato !== "evasa")) voci.push({ data: q.creata.slice(0, 10), ord: 3, html: `<div class="voce attesa" data-tipo="richiesta">
       <span class="lettera">⏳</span><span class="testo"><span class="d">Parere richiesto ${dataBreve(q.creata.slice(0, 10))}</span>
       <span class="t2">In attesa · ${q.sedute.length} ${q.sedute.length === 1 ? "seduta" : "sedute"}</span></span></div>` });
+  const ctrl = blocchiControlliDiario(diario.controlli || [], oggi);
+  voci.push(...ctrl.voci);
   voci.sort((a, b) => b.data.localeCompare(a.data) || b.ord - a.ord);
   const nuove = seduteSenzaParere(fatte, pareri);
   const inAttesa = richieste.some((x) => x.stato !== "evasa");
@@ -251,6 +254,9 @@ export function vistaDiario(catalogo, diario, oggi) {
     <div><b>${r.dolori}</b><span>dolori segnalati${r.ultimo_dolore ? `<br>ultimo: ${esc(r.ultimo_dolore.dolori.dove)}, ${dataBreve(r.ultimo_dolore.data_vera)}` : ""}</span></div>
     <div><b>${r.giorni_ultima ?? "—"}</b><span>giorni dall'ultima</span></div>
   </div>
+  <h2 class="sez">Controlli</h2>
+  ${ctrl.riep}
+  <h2 class="sez">Coach</h2>
   <label class="chip largo interruttore-coach"><input type="checkbox" id="coach-auto" ${coach.automatico ? "checked" : ""}><span>Parere automatico la sera (22:40): ${coach.automatico ? "acceso" : "spento"}</span></label>
   <div class="fila">${voci.map((v) => v.html).join("") || `<p class="mini">Ancora nessuna seduta nel diario.</p>`}</div>
   <div class="azioni">
@@ -283,4 +289,62 @@ export function vistaParere(diario, nome) {
   return `<a class="indietro" href="#/diario">‹ Diario</a>
     <div class="data">Parere del coach · ${dataBreve(p.data)}${p.sedute.length ? ` · ${p.sedute.length} ${p.sedute.length === 1 ? "seduta" : "sedute"}` : ""}</div>
     <article class="parere-testo">${md(p.corpo)}</article>`;
+}
+
+// ---------------- Controlli periodici ----------------
+export { daFare, testoPromemoria };
+const num1 = (x) => (x == null ? "—" : String(x).replace(".", ","));
+
+export function vistaControllo(data, esistente, oggi) {
+  const c = esistente || {};
+  const p = previsto(data);
+  const badge = (v) => (p[v] ? ` <span class="badge-prev">previsto oggi</span>` : "");
+  const t = c.test || {};
+  const lati = ["fronte", "lato", "schiena"];
+  const foto = lati.map((l) => {
+    const path = (c.foto || []).find((f) => f.endsWith(`-${l}.jpg`));
+    return `<label class="foto-campo"><span>${l[0].toUpperCase() + l.slice(1)}</span>
+      <img class="anteprima ${path ? "" : "nascosto"}" data-path="${path || ""}" alt="">
+      <input type="file" accept="image/*" capture="environment" name="foto_${l}">
+      <small>${path ? "già salvata: scegline un'altra per sostituirla" : "scatta o scegli dalla galleria"}</small></label>`;
+  }).join("");
+  return `
+  <a class="indietro" href="#/diario">‹ Diario</a>
+  <h1>Controllo</h1>
+  <form id="f-controllo">
+    <fieldset><legend>Data</legend><input type="date" name="data" value="${data}" max="${oggi}" required></fieldset>
+    <fieldset><legend>Peso${badge("peso")}</legend>
+      <p class="mini">Appena alzato, dopo il bagno, prima di colazione, stessa bilancia.</p>
+      <label>Chili <input type="number" inputmode="decimal" step="0.1" min="30" max="200" name="peso" value="${c.peso_kg ?? ""}"></label></fieldset>
+    <fieldset><legend>Girovita${badge("girovita")}</legend>
+      <p class="mini">Metro all'altezza dell'ombelico, a fine espirazione, senza stringere.</p>
+      <label>Centimetri <input type="number" inputmode="decimal" step="0.5" min="40" max="200" name="girovita" value="${c.girovita_cm ?? ""}"></label></fieldset>
+    <fieldset><legend>Foto${badge("foto")}</legend>
+      <p class="mini">Stessa stanza, luce, distanza e ora ogni volta. L'app le riduce prima di salvarle nel diario privato.</p>
+      <div class="foto-griglia">${foto}</div></fieldset>
+    <fieldset><legend>Test di forza${badge("test")}</legend>
+      <label>Piegamenti massimi con tecnica pulita <input type="number" inputmode="numeric" name="t_pieg" min="0" value="${t.piegamenti ?? ""}"></label>
+      <label>Variante dei piegamenti <input type="text" name="t_var" value="${esc(t.variante ?? "")}" placeholder="es. mani sul tavolo"></label>
+      <label>Wall sit, secondi massimi <input type="number" inputmode="numeric" name="t_wall" min="0" value="${t.wall_sit_s ?? ""}"></label></fieldset>
+    <fieldset><legend>Note</legend><textarea name="note" rows="2">${esc(c.note || "")}</textarea></fieldset>
+    <div class="azioni"><button class="primario" type="submit">Salva il controllo</button><p id="c-esito" class="esito"></p></div>
+  </form>`;
+}
+
+export function blocchiControlliDiario(controlli, oggi) {
+  const r = riepilogoControlli(controlli);
+  const prom = testoPromemoria(daFare(controlli, oggi), oggi);
+  const riep = `<div class="riepilogo">
+    <div><b>${r.peso ? num1(r.peso.peso_kg) + " kg" : "—"}</b><span>ultimo peso${r.peso ? ` · ${dataBreve(r.peso.data)}` : ""}</span></div>
+    <div><b>${r.media4 != null ? num1(r.media4) + " kg" : "—"}</b><span>${r.n_media > 1 ? `media ultime ${r.n_media} pesate` : r.n_media === 1 ? "media (1 pesata finora)" : "media delle ultime 4 pesate"}</span></div>
+    <div><b>${r.girovita ? num1(r.girovita.girovita_cm) + " cm" : "—"}</b><span>girovita${r.girovita ? ` · ${dataBreve(r.girovita.data)}` : ""}</span></div>
+    <div><b>${r.foto ? dataBreve(r.foto.data) : "—"}</b><span>ultime foto</span></div>
+  </div>
+  ${prom ? `<a class="avviso" href="#/controllo/${oggi}">${prom}</a>` : ""}
+  <a class="bottone secondario" href="#/controllo/${oggi}">+ Nuovo controllo</a>`;
+  const voci = controlli.map((c) => ({ data: c.data, ord: 0, html: `<a class="voce controllo" href="#/controllo/${c.data}" data-tipo="controllo">
+    <span class="lettera">⚖</span><span class="testo"><span class="d">Controllo · ${dataBreve(c.data)}</span>
+    <span class="t2">${[c.peso_kg != null ? `${num1(c.peso_kg)} kg` : "", c.girovita_cm != null ? `girovita ${num1(c.girovita_cm)} cm` : "",
+      (c.foto || []).length ? `${c.foto.length} foto` : "", c.test ? "test" : ""].filter(Boolean).join(" · ")}</span></span></a>` }));
+  return { riep, voci };
 }

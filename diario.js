@@ -55,6 +55,7 @@ export async function provaConnessione() {
 const TIPI = [
   [/^\d{4}\/.+\.json$/, "seduta"], [/^pareri\/.+\.md$/, "parere"],
   [/^richieste\/.+\.json$/, "richiesta"], [/^impostazioni\/coach\.json$/, "coach"],
+  [/^controlli\/\d{4}-\d{2}-\d{2}\.json$/, "controllo"],
 ];
 const tipo = (p) => TIPI.find(([r]) => r.test(p))?.[1];
 
@@ -89,7 +90,7 @@ export function leggiParere(path, testo) {
   return { path, nome: path.split("/").pop().replace(/\.md$/, ""), data: meta.data || path.match(/\d{4}-\d{2}-\d{2}/)?.[0] || "", sedute, corpo, primaRiga };
 }
 function contenuti(cache) {
-  const fatte = {}, pareri = [], richieste = [];
+  const fatte = {}, pareri = [], richieste = [], controlli = [];
   let coach = { automatico: false };
   for (const [p, { dati }] of Object.entries(cache)) {
     const t = tipo(p);
@@ -97,12 +98,27 @@ function contenuti(cache) {
     else if (t === "parere") pareri.push(leggiParere(p, dati));
     else if (t === "richiesta") richieste.push({ path: p, ...dati });
     else if (t === "coach") coach = dati;
+    else if (t === "controllo") controlli.push(dati);
   }
   for (const d of leggi(K.coda, [])) fatte[d.seduta] = { ...d, da_inviare: true };
-  return { fatte, pareri, richieste, coach };
+  controlli.sort((a, b) => b.data.localeCompare(a.data));
+  return { fatte, pareri, richieste, coach, controlli };
 }
 
 // Scrive subito un file (richiesta di parere, interruttore): serve la rete.
+// Foto: file binario (base64 già pronto). Non va nella cache locale.
+export async function scriviFoto(path, base64, messaggio) {
+  let sha;
+  try { sha = (await chiama("GET", `/repos/${impostazioni.repo}/contents/${path}`)).sha; } catch (e) { if (e.stato !== 404) throw e; }
+  await chiama("PUT", `/repos/${impostazioni.repo}/contents/${path}`, { message: messaggio, content: base64, ...(sha ? { sha } : {}) });
+}
+// Legge una foto dal diario e la restituisce come indirizzo "data:" da mostrare
+export async function leggiFoto(path) {
+  const r = await chiama("GET", `/repos/${impostazioni.repo}/contents/${path}`);
+  let b = r.content;
+  if (!b && r.git_url) b = (await chiama("GET", `/repos/${impostazioni.repo}/git/blobs/${r.sha}`)).content; // foto oltre 1 MB
+  return "data:image/jpeg;base64," + b.replace(/\n/g, "");
+}
 export async function scriviFile(path, dati, messaggio) {
   const cache = leggi(K.cache, {});
   let sha = cache[path]?.sha;
