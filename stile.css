@@ -27,7 +27,9 @@ h1 { margin: 0; font-size: 26px; line-height: 1.15; }
 .interruttori { display: flex; gap: 12px; }
 .interruttori label { flex: 1; display: flex; align-items: center; gap: 10px; font-size: 20px;
   background: rgba(255,255,255,.08); border-radius: 14px; padding: 14px; }
-.interruttori input { width: 26px; height: 26px; }
+.interruttori input, .sperimentale input { width: 26px; height: 26px; }
+.sperimentale { display: flex; align-items: center; gap: 10px; font-size: 17px;
+  background: rgba(255,255,255,.06); border: 1px dashed #fbbf24; border-radius: 14px; padding: 12px 14px; }
 .stato { margin: 0; padding: 0; list-style: none; font-size: 14px; color: #d1d5db; }
 .stato li { padding: 2px 0; }
 .stato .ok::before { content: "✓ "; color: #4ade80; }
@@ -37,35 +39,37 @@ h1 { margin: 0; font-size: 26px; line-height: 1.15; }
 #btn-prova { font-size: 18px; }
 
 /* Allenamento */
-#allenamento { background: var(--neutro); transition: background .3s; text-align: center; gap: 4px; }
+#allenamento { background: var(--neutro); transition: background .3s; text-align: center; gap: 2px;
+  height: 100dvh; min-height: 0; overflow: hidden; padding-top: 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 #allenamento.lavoro { background: var(--lavoro); }
 #allenamento.pausa { background: var(--pausa); }
 #allenamento.transizione, #allenamento.prep { background: var(--neutro); }
 #allenamento.defaticamento { background: var(--defat); }
-.testa { min-height: 52px; }
-.parte { font-size: 20px; font-weight: 700; }
+.testa { flex: none; }
+.parte { font-size: 19px; font-weight: 700; }
 .posizione { font-size: 16px; opacity: .85; }
-.etichetta { font-size: 22px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.secondi { font-size: min(38vh, 62vw); line-height: .95; font-weight: 800;
+.etichetta { flex: none; font-size: 20px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.secondi { flex: none; font-size: min(27dvh, 55vw); line-height: .95; font-weight: 800;
   font-variant-numeric: tabular-nums; }
 .secondi.ultimi { color: var(--giallo); }
-.lato { visibility: hidden; font-size: 24px; font-weight: 800; color: var(--giallo); }
+.lato { flex: none; visibility: hidden; font-size: 22px; font-weight: 800; color: var(--giallo); }
 .lato.visibile { visibility: visible; }
-.esercizio { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.esercizio { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .prossimo { visibility: hidden; font-size: 18px; text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
 .prossimo.visibile { visibility: visible; }
-.nome { font-size: 30px; font-weight: 800; line-height: 1.1; }
-.nota { font-size: 18px; opacity: .92; }
-.disegno { width: min(92vw, 420px); background: #fff; border-radius: 14px; padding: 4px; }
+.nome { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.nota { font-size: 16px; opacity: .92; }
+.disegno { flex: 1 1 auto; min-height: 0; width: min(92vw, 420px); background: #fff; border-radius: 14px; padding: 4px;
+  display: flex; align-items: center; justify-content: center; margin-top: 4px; }
 .disegno:empty { display: none; }
-.disegno svg { width: 100%; height: auto; display: block; }
-.avanzamento { height: 8px; background: rgba(255,255,255,.25); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.disegno svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+.avanzamento { flex: none; height: 8px; background: rgba(255,255,255,.25); border-radius: 4px; overflow: hidden; margin-top: 8px; }
 #a-barra { height: 100%; width: 0; background: #fff; }
-.resto { font-size: 15px; opacity: .85; }
-.comandi { display: flex; gap: 10px; }
-.comandi button { flex: 1; font-size: 26px; }
+.resto { flex: none; font-size: 14px; opacity: .85; }
+.comandi { flex: none; display: flex; gap: 10px; }
+.comandi button { flex: 1; font-size: 24px; padding: 12px; }
 .comandi button.grande { flex: 2; font-size: 22px; font-weight: 700; }
-.termina { margin-top: 8px; font-size: 15px; background: transparent; text-decoration: underline; }
+.termina { flex: none; margin-top: 2px; padding: 6px; font-size: 15px; background: transparent; text-decoration: underline; }
 .conferma { display: none; position: fixed; inset: auto 0 0 0; background: #111827; padding: 20px;
   border-top: 2px solid #f87171; flex-direction: column; gap: 10px; font-size: 20px; }
 .conferma.visibile { display: flex; }

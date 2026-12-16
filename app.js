@@ -23,24 +23,58 @@ function sbloccaAudio() {
   }
   if (ctx.state === "suspended") ctx.resume();
 }
-function tono(freq, durata, ritardo = 0, volume = 0.5) {
+// Timbro "tagliente": onda quadra a volume pieno, si distingue meglio dalla musica
+function tono(freq, durata, ritardo = 0, volume = 0.45) {
   if (!ctx) return;
   const t = ctx.currentTime + ritardo;
   const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = "sine"; o.frequency.value = freq;
+  o.type = "square"; o.frequency.value = freq;
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(volume, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(volume, t + 0.005);
+  g.gain.setValueAtTime(volume, t + durata * 0.6);
   g.gain.exponentialRampToValueAtTime(0.0001, t + durata);
   o.connect(g).connect(ctx.destination);
   o.start(t); o.stop(t + durata + 0.02);
 }
-const SUONI = {
-  conta: () => tono(880, 0.12),
-  via: () => { tono(660, 0.18); tono(990, 0.35, 0.2); },
-  stop: () => { tono(990, 0.18); tono(660, 0.35, 0.2); },
-  fine: () => { tono(660, 0.18); tono(880, 0.18, 0.2); tono(1320, 0.5, 0.4); },
-  lato: () => { tono(1320, 0.1); tono(1320, 0.1, 0.15); },
+// [frequenza, durata, ritardo] di ogni suono
+const TONI = {
+  conta: [[1000, 0.14, 0]],
+  via: [[700, 0.18, 0], [1050, 0.4, 0.2]],
+  stop: [[1050, 0.18, 0], [700, 0.4, 0.2]],
+  fine: [[700, 0.18, 0], [930, 0.18, 0.2], [1400, 0.55, 0.4]],
+  lato: [[1400, 0.1, 0], [1400, 0.1, 0.15]],
 };
+const SUONI = Object.fromEntries(Object.entries(TONI).map(([k, toni]) =>
+  [k, () => toni.forEach(([f, d, r]) => tono(f, d, r))]));
+
+// Modalità sperimentale "Abbassa la musica": gli stessi suoni come brevi file
+// audio (WAV creati qui), riprodotti con <audio>. Ipotesi da verificare sul
+// telefono: Android potrebbe abbassare la musica come per una notifica.
+function creaWav(toni) {
+  const sr = 22050, fine = Math.max(...toni.map(([, d, r]) => d + r)) + 0.05;
+  const n = Math.ceil(sr * fine), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const scrivi = (o, str) => [...str].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  scrivi(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); scrivi(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true); scrivi(36, "data"); v.setUint32(40, n * 2, true);
+  const campioni = new Float32Array(n);
+  for (const [f, d, r] of toni) {
+    const a = Math.floor(r * sr), b = Math.min(n, Math.floor((r + d) * sr));
+    for (let i = a; i < b; i++) {
+      const t = (i - a) / sr, env = Math.min(1, t / 0.005, (d - t) / (d * 0.4));
+      campioni[i] += (Math.sin(2 * Math.PI * f * t) >= 0 ? 1 : -1) * 0.45 * env;
+    }
+  }
+  campioni.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+let clip = null;
+function suonaClip(tipo) {
+  if (!clip) clip = Object.fromEntries(Object.entries(TONI).map(([k, t]) => [k, creaWav(t)]));
+  const a = new Audio(clip[tipo]);
+  a.play().catch((e) => registro.push({ errore: String(e) }));
+}
 const NUMERI = ["", "uno", "due", "tre", "quattro", "cinque"];
 const PAROLE = { via: "via", stop: "pausa", fine: "fine", lato: "cambia lato" };
 
@@ -62,7 +96,9 @@ function parla(testo) {
 function suona(ev) {
   registro.push({ fase: idx, tipo: ev.tipo, n: ev.n ?? null,
     t: Math.round(tempoTotalePassato()), atteso: ev.t });
-  if ($("opt-bip").checked) SUONI[ev.tipo === "conta" ? "conta" : ev.tipo]();
+  if ($("opt-bip").checked) {
+    if ($("opt-abbassa").checked) suonaClip(ev.tipo); else SUONI[ev.tipo]();
+  }
   if ($("opt-voce").checked) parla(ev.tipo === "conta" ? NUMERI[ev.n] : PAROLE[ev.tipo]);
 }
 
