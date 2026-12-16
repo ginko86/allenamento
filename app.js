@@ -50,8 +50,11 @@ const SUONI = Object.fromEntries(Object.entries(TONI).map(([k, toni]) =>
 // Modalità sperimentale "Abbassa la musica": gli stessi suoni come brevi file
 // audio (WAV creati qui), riprodotti con <audio>. Ipotesi da verificare sul
 // telefono: Android potrebbe abbassare la musica come per una notifica.
+// Ogni clip dura almeno CODA s: dopo il bip continua una coda quasi
+// silenziosa, così Android tiene bassa la musica mentre la voce dice il numero.
+const CODA = 0.9;
 function creaWav(toni) {
-  const sr = 22050, fine = Math.max(...toni.map(([, d, r]) => d + r)) + 0.05;
+  const sr = 22050, fine = Math.max(CODA, Math.max(...toni.map(([, d, r]) => d + r)) + 0.05);
   const n = Math.ceil(sr * fine), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
   const scrivi = (o, str) => [...str].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
   scrivi(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); scrivi(8, "WAVEfmt ");
@@ -66,6 +69,8 @@ function creaWav(toni) {
       campioni[i] += (Math.sin(2 * Math.PI * f * t) >= 0 ? 1 : -1) * 0.45 * env;
     }
   }
+  // coda appena udibile (circa -60 dB), non zero assoluto
+  for (let i = 0; i < n; i++) campioni[i] += 0.001 * Math.sin(2 * Math.PI * 200 * i / sr);
   campioni.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
   return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
 }
@@ -74,6 +79,7 @@ function suonaClip(tipo) {
   if (!clip) clip = Object.fromEntries(Object.entries(TONI).map(([k, t]) => [k, creaWav(t)]));
   const a = new Audio(clip[tipo]);
   a.play().catch((e) => registro.push({ errore: String(e) }));
+  a.addEventListener("loadedmetadata", () => { (window.__durateClip ||= {})[tipo] = +a.duration.toFixed(2); }, { once: true });
 }
 const NUMERI = ["", "uno", "due", "tre", "quattro", "cinque"];
 const PAROLE = { via: "via", stop: "pausa", fine: "fine", lato: "cambia lato" };
