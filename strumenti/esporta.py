@@ -31,7 +31,7 @@ sedute = []
 for sid, s in G.SEDUTE.items():
     d = dict(id=sid, data_iso=sid[:10], tipo=s["tipo"], titolo=s["titolo"],
              data=s["data"], settimana=s["settimana"], giri=s["giri"],
-             nota=s["nota_settimana"])
+             nota=s["nota_settimana"], test=bool(s.get("test")))
     if s["tipo"] in ("A", "B"):
         d["riscaldamento"] = []
         for nome, testo in G.RISCALDAMENTO:

@@ -42,8 +42,8 @@ const iTab = fasi.findIndex((f) => f.parte === "Tabata" && f.tipo === "lavoro");
 await finoA(iTab, "5_tabata");
 await p.click("#btn-termina"); await p.waitForTimeout(300);
 await p.screenshot({ path: `${out}/6_conferma_termina.png` });
-await p.click("#btn-si"); await p.waitForTimeout(300);
-await p.screenshot({ path: `${out}/7_fine.png` });
+await p.click("#btn-si"); await p.waitForTimeout(500);
+await p.screenshot({ path: `${out}/7_dopo_interrotta.png` });
 
 if (accelerata !== "si") { console.log(JSON.stringify({ controlli, errori })); await browser.close(); process.exit(0); }
 // 2) Prova accelerata x10 della seduta intera
@@ -54,10 +54,10 @@ await q.waitForFunction(() => window.__pronto);
 if (accelerata === "si" && process.env.ABBASSA) await q.check("#opt-abbassa");
 await q.click("#btn-inizia");
 const inizio = Date.now();
-await q.waitForSelector("#fine.attiva", { timeout: 400000 });
+await q.waitForSelector("#dopo.attiva", { timeout: 400000 });
 const reale = (Date.now() - inizio) / 1000;
 const registro = await q.evaluate(() => window.__registro);
-const fineTxt = await q.textContent("#f-titolo");
+const fineTxt = await q.textContent("#d-contenuto h1");
 fs.writeFileSync(`${out}/registro_suoni.json`, JSON.stringify(registro, null, 0));
 console.log(JSON.stringify({ controlli, fasi: fasi.length, suoni: registro.length, secondi_reali: reale, fine: fineTxt, errori }));
 await browser.close();

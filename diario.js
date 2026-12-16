@@ -1,0 +1,115 @@
+// Diario privato su GitHub: una scheda "dopo la seduta" per file.
+// La chiave resta solo nel browser del telefono (localStorage).
+
+const K = { chiave: "diario.chiave", repo: "diario.repo", scadenza: "diario.scadenza",
+  cache: "diario.cache", coda: "diario.coda" };
+const API = "https://api.github.com";
+const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const scrivi = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+export const impostazioni = {
+  get chiave() { return localStorage.getItem(K.chiave) || ""; },
+  set chiave(v) { v ? localStorage.setItem(K.chiave, v.trim()) : localStorage.removeItem(K.chiave); },
+  get repo() { return localStorage.getItem(K.repo) || "ginko86/allenamento-diario"; },
+  set repo(v) { localStorage.setItem(K.repo, v.trim()); },
+  get scadenza() { return localStorage.getItem(K.scadenza) || ""; },
+  set scadenza(v) { v ? localStorage.setItem(K.scadenza, v) : localStorage.removeItem(K.scadenza); },
+};
+
+export function percorso(id) { return `${id.slice(0, 4)}/${id}.json`; }
+
+async function chiama(metodo, url, corpo) {
+  const r = await fetch(API + url, {
+    method: metodo,
+    headers: { Authorization: `Bearer ${impostazioni.chiave}`, Accept: "application/vnd.github+json",
+      ...(corpo ? { "Content-Type": "application/json" } : {}) },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+    cache: "no-store",
+  });
+  if (!r.ok) {
+    const e = new Error(`GitHub ${r.status}`); e.stato = r.status;
+    try { e.dettaglio = (await r.json()).message; } catch {}
+    throw e;
+  }
+  return r.status === 204 ? null : r.json();
+}
+
+const b64 = (testo) => btoa(String.fromCharCode(...new TextEncoder().encode(testo)));
+const da64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+
+export async function provaConnessione() {
+  if (!impostazioni.chiave) return { ok: false, messaggio: "Manca la chiave." };
+  try {
+    const r = await chiama("GET", `/repos/${impostazioni.repo}`);
+    if (!r.private) return { ok: false, messaggio: "Attenzione: il repository non è privato." };
+    if (r.permissions && !r.permissions.push) return { ok: false, messaggio: "La chiave può leggere ma non scrivere: serve Contents in lettura e scrittura." };
+    return { ok: true, messaggio: `Collegato a ${r.full_name} (privato).` };
+  } catch (e) {
+    if (e.stato === 401) return { ok: false, messaggio: "Chiave non valida o scaduta." };
+    if (e.stato === 404) return { ok: false, messaggio: "Repository non trovato: la chiave non lo vede, o il nome è sbagliato." };
+    return { ok: false, messaggio: `Connessione non riuscita (${e.stato || e.message}).` };
+  }
+}
+
+// Scarica le schede del diario. Usa la cache: riscarica solo i file cambiati.
+export async function caricaDiario({ rete = true } = {}) {
+  const cache = leggi(K.cache, {});
+  if (!impostazioni.chiave || !rete) return voci(cache);
+  try {
+    const albero = await chiama("GET", `/repos/${impostazioni.repo}/git/trees/HEAD?recursive=1`);
+    const file = albero.tree.filter((x) => x.type === "blob" && /^\d{4}\/.+\.json$/.test(x.path));
+    const nuova = {};
+    for (const f of file) {
+      if (cache[f.path]?.sha === f.sha) { nuova[f.path] = cache[f.path]; continue; }
+      const blob = await chiama("GET", `/repos/${impostazioni.repo}/git/blobs/${f.sha}`);
+      nuova[f.path] = { sha: f.sha, dati: JSON.parse(da64(blob.content)) };
+    }
+    scrivi(K.cache, nuova);
+    return voci(nuova);
+  } catch (e) {
+    return voci(cache); // senza rete: ultima copia nota
+  }
+}
+function voci(cache) {
+  const fatte = {};
+  for (const { dati } of Object.values(cache)) fatte[dati.seduta] = dati;
+  for (const d of leggi(K.coda, [])) fatte[d.seduta] = { ...d, da_inviare: true };
+  return fatte;
+}
+
+// Salva una scheda. Se non c'è rete la mette in coda e riprova dopo.
+export async function salva(dati) {
+  const coda = leggi(K.coda, []).filter((x) => x.seduta !== dati.seduta);
+  coda.push(dati); scrivi(K.coda, coda);
+  return inviaCoda();
+}
+export async function inviaCoda() {
+  let coda = leggi(K.coda, []);
+  if (!coda.length) return { inviate: 0, in_coda: 0 };
+  if (!impostazioni.chiave) return { inviate: 0, in_coda: coda.length, errore: "Manca la chiave del diario." };
+  const cache = leggi(K.cache, {});
+  let inviate = 0, errore = null;
+  for (const dati of [...coda]) {
+    const p = percorso(dati.seduta);
+    try {
+      let sha = cache[p]?.sha;
+      if (!sha) { try { sha = (await chiama("GET", `/repos/${impostazioni.repo}/contents/${p}`)).sha; } catch (e) { if (e.stato !== 404) throw e; } }
+      const r = await chiama("PUT", `/repos/${impostazioni.repo}/contents/${p}`, {
+        message: `Seduta ${dati.seduta} (${dati.stato})`,
+        content: b64(JSON.stringify(dati, null, 2) + "\n"), ...(sha ? { sha } : {}) });
+      cache[p] = { sha: r.content.sha, dati };
+      coda = coda.filter((x) => x !== dati); inviate++;
+    } catch (e) {
+      errore = e.stato === 401 ? "Chiave non valida o scaduta." : e.stato ? `GitHub ha risposto ${e.stato}.` : "Nessuna connessione: riprovo appena torna internet.";
+      if (e.stato === 409 || e.stato === 422) delete cache[p]; // file cambiato altrove: riprova leggendo lo sha
+      break;
+    }
+  }
+  scrivi(K.cache, cache); scrivi(K.coda, coda);
+  return { inviate, in_coda: coda.length, errore };
+}
+
+export function giorniAllaScadenza(oggi) {
+  if (!impostazioni.scadenza) return null;
+  return Math.round((new Date(impostazioni.scadenza + "T12:00:00") - new Date(oggi + "T12:00:00")) / 86400000);
+}

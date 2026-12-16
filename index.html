@@ -13,7 +13,7 @@
 
 <!-- Elenco -->
 <section id="elenco" class="schermata">
-  <h1 class="titolo-app">Allenamento</h1>
+  <div class="testata"><h1 class="titolo-app">Allenamento</h1><a href="#/impostazioni" class="ingranaggio" aria-label="Impostazioni">⚙</a></div>
   <div id="e-oggi"></div>
   <div id="e-lista"></div>
   <p class="legenda"><span class="pallino fatta"></span> fatta <span class="pallino saltata"></span> non fatta
@@ -24,6 +24,33 @@
 <section id="scheda" class="schermata">
   <a class="indietro" href="#/">‹ Elenco</a>
   <div id="s-contenuto"></div>
+</section>
+
+<!-- Dopo la seduta -->
+<section id="dopo" class="schermata"><div id="d-contenuto"></div></section>
+
+<!-- Impostazioni -->
+<section id="impostazioni" class="schermata">
+  <a class="indietro" href="#/">‹ Elenco</a>
+  <h1>Impostazioni</h1>
+  <form id="f-imp">
+    <fieldset><legend>Diario su GitHub</legend>
+      <label>Chiave di accesso <input type="password" name="chiave" autocomplete="off" placeholder="github_pat_..."></label>
+      <label class="chip largo"><input type="checkbox" id="mostra-chiave"><span>Mostra la chiave</span></label>
+      <label>Repository <input type="text" name="repo"></label>
+      <label>Scadenza della chiave <input type="date" name="scadenza"></label>
+      <p class="mini">La chiave resta solo in questo browser. Creala su
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, Fine-grained token</a>:
+        solo il repository del diario, permesso <b>Contents: Read and write</b>.</p>
+      <button type="submit" class="primario">Salva e prova la connessione</button>
+      <p id="imp-esito" class="esito"></p>
+    </fieldset>
+    <fieldset><legend>Audio di partenza</legend>
+      <label class="chip largo"><input type="checkbox" name="a_bip"><span>Bip</span></label>
+      <label class="chip largo"><input type="checkbox" name="a_voce"><span>Voce</span></label>
+      <label class="chip largo"><input type="checkbox" name="a_abbassa"><span>Abbassa la musica</span></label>
+    </fieldset>
+  </form>
 </section>
 
 <!-- Inizio timer -->
@@ -75,13 +102,7 @@
   </div>
 </section>
 
-<!-- 3. Fine -->
-<section id="fine" class="schermata">
-  <h1 id="f-titolo">Seduta completata</h1>
-  <p id="f-durata" class="durata"></p>
-  <p>Ricordati di compilare il riquadro «Dopo la seduta» sulla scheda: fatica, dolori e note.</p>
-  <a class="bottone secondario" href="#/">Torna all'elenco</a>
-</section>
+
 
 <script type="module" src="app.js"></script>
 </body>

@@ -1,5 +1,5 @@
 // Elenco delle sedute e scheda della seduta
-import { costruisciSequenza, durataTotale, riepilogoParti, fmtDurata, statoSeduta } from "./sequenza.js";
+import { costruisciSequenza, durataTotale, riepilogoParti, fmtDurata, statoSeduta, eserciziSeduta } from "./sequenza.js";
 
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const GIORNI = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
@@ -16,7 +16,7 @@ export function oggiIso() {
 }
 const durata = (s) => fmtDurata(durataTotale(costruisciSequenza(s)));
 
-export function vistaElenco(catalogo, fatte = {}) {
+export function vistaElenco(catalogo, fatte = {}, avvisi = []) {
   const oggi = oggiIso();
   const sedute = [...catalogo.sedute].sort((a, b) => a.data_iso.localeCompare(b.data_iso));
   const diOggi = sedute.find((s) => s.data_iso === oggi);
@@ -37,12 +37,14 @@ export function vistaElenco(catalogo, fatte = {}) {
     if (s.settimana !== sett) { sett = s.settimana; html += `<div class="settimana">Settimana ${sett}</div>`; }
     const st = statoSeduta(s, oggi, fatte);
     const f = fatte[s.id];
-    const quando = f && f.data_vera && f.data_vera !== s.data_iso ? ` · fatta ${dataBreve(f.data_vera)}` : "";
+    const quando = (f && f.data_vera && f.data_vera !== s.data_iso ? ` · fatta ${dataBreve(f.data_vera)}` : "")
+      + (f?.stato === "interrotta" ? " · interrotta" : "") + (f?.da_inviare ? " · da inviare" : "");
     html += `<a class="riga ${st}" href="#/seduta/${s.id}" data-id="${s.id}" data-stato="${st}">
       <span class="lettera">${s.tipo}</span>
       <span class="testo"><span class="d">${dataBreve(s.data_iso)}${quando}</span><span class="t">${esc(s.titolo.split(" · ")[1] || s.titolo)}</span></span>
       <span class="min">${durata(s)}</span></a>`;
   }
+  card = avvisi.map((a) => `<a class="avviso" href="${a.link}">${a.testo}</a>`).join("") + card;
   return { card, html };
 }
 
@@ -86,6 +88,7 @@ export function vistaScheda(catalogo, id, fatte = {}) {
     <div class="data">${esc(s.data)}${fatta ? " · fatta ✓" : ""}</div>
     <h1>${esc(s.titolo)}</h1>
     <div class="sett">Settimana ${s.settimana} di 4 · ${s.giri} giri · ${fmtDurata(durataTotale(fasi))}</div>
+    ${riassuntoNote(fatta)}
     <p class="nota-sett">${esc(s.nota)}</p>
     <div class="flusso">${parti}</div>
     ${corpo}
@@ -94,7 +97,103 @@ export function vistaScheda(catalogo, id, fatte = {}) {
       <a class="bottone primario" href="#/timer/${s.id}">Avvia timer</a>
       <div class="riga2">
         <a class="bottone secondario" href="pdf/${s.id}.pdf" download>Scarica PDF</a>
-        <a class="bottone secondario disattivo" title="Arriva con il diario">Segna come fatta</a>
+        <a class="bottone secondario" href="#/dopo/${s.id}">${fatta ? "Modifica le note" : "Segna come fatta"}</a>
       </div>
     </div>`;
+}
+
+// ---------------- Dopo la seduta ----------------
+const ora = (d) => d ? `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
+
+// base: scheda già salvata, oppure dati del timer ({ inizio, fine, stato, giri, tabata })
+export function vistaDopo(catalogo, id, salvata, timer) {
+  const s = catalogo.sedute.find((x) => x.id === id);
+  if (!s) return `<p>Seduta non trovata.</p>`;
+  const es = catalogo.esercizi;
+  const d = salvata || {};
+  const stato = timer?.stato || d.stato || "segnata";
+  const giri = timer?.giri || d.giri || Object.fromEntries((s.tipo === "M" ? ["Mobilità"] : s.blocchi.map((b) => b.nome)).map((n) => [n, s.giri]));
+  const tabata = timer ? timer.tabata : (d.tabata ?? (s.tipo === "M" ? null : true));
+  const titolo = { completata: "Seduta completata", interrotta: "Seduta interrotta", segnata: "Segna come fatta" }[stato];
+  const fatica = Array.from({ length: 10 }, (_, i) => i + 1).map((n) =>
+    `<label class="num"><input type="radio" name="fatica" value="${n}" ${d.fatica === n ? "checked" : ""}><span>${n}</span></label>`).join("");
+  const dol = d.dolori || {};
+  const righeEs = eserciziSeduta(s).map((k) => {
+    const n = es[k].nome;
+    const f = (d.troppo_facili || []).includes(n), df = (d.troppo_difficili || []).includes(n);
+    return `<div class="es-riga"><span>${esc(n)}</span>
+      <label class="chip"><input type="checkbox" name="facile" value="${esc(n)}" ${f ? "checked" : ""}><span>facile</span></label>
+      <label class="chip"><input type="checkbox" name="difficile" value="${esc(n)}" ${df ? "checked" : ""}><span>difficile</span></label></div>`;
+  }).join("");
+  const t = d.test || {};
+  const test = s.test ? `<fieldset><legend>Test facoltativi</legend>
+      <label>Piegamenti massimi con tecnica pulita <input type="number" inputmode="numeric" name="t_pieg" min="0" value="${t.piegamenti ?? ""}"></label>
+      <label>Variante dei piegamenti <input type="text" name="t_var" value="${esc(t.variante ?? "")}" placeholder="es. mani sul tavolo"></label>
+      <label>Wall sit, secondi massimi <input type="number" inputmode="numeric" name="t_wall" min="0" value="${t.wall_sit_s ?? ""}"></label>
+    </fieldset>` : "";
+  return `
+  <a class="indietro" href="#/seduta/${id}">‹ Scheda</a>
+  <h1>${titolo}</h1>
+  <div class="data">${esc(s.titolo)} · prevista ${dataBreve(s.data_iso)}</div>
+  <form id="f-dopo" data-id="${id}" data-stato="${stato}" data-prevista="${s.data_iso}">
+    <fieldset><legend>Quando</legend>
+      <label>Data <input type="date" name="data_vera" value="${d.data_vera || timer?.data || oggiIso()}" required></label>
+      <div class="due"><label>Inizio <input type="time" name="inizio" value="${timer ? ora(timer.inizio) : d.inizio || ""}"></label>
+      <label>Fine <input type="time" name="fine" value="${timer ? ora(timer.fine) : d.fine || ""}"></label></div>
+    </fieldset>
+    <fieldset><legend>Giri fatti</legend>
+      ${Object.entries(giri).map(([n, v]) => `<label class="riga-giri"><span>${esc(n)}</span> <input type="number" inputmode="numeric" name="giri" data-blocco="${esc(n)}" min="0" max="${s.giri}" value="${v}"> di ${s.giri}</label>`).join("")}
+      ${tabata === null ? "" : `<label class="chip largo"><input type="checkbox" name="tabata" ${tabata ? "checked" : ""}><span>Tabata fatta</span></label>`}
+    </fieldset>
+    <fieldset><legend>Fatica (1-10)</legend><div class="fatica">${fatica}</div></fieldset>
+    <fieldset><legend>Dolori muscolari o articolari</legend>
+      <div class="due"><label class="chip largo"><input type="radio" name="dolori" value="no" ${dol.presenti ? "" : "checked"}><span>No</span></label>
+      <label class="chip largo"><input type="radio" name="dolori" value="si" ${dol.presenti ? "checked" : ""}><span>Sì</span></label></div>
+      <div id="dolori-dett" class="${dol.presenti ? "" : "nascosto"}">
+        <label>Dove <input type="text" name="d_dove" value="${esc(dol.dove || "")}" placeholder="es. ginocchio destro"></label>
+        <label>Quanto forte (1-10) <input type="number" inputmode="numeric" name="d_int" min="1" max="10" value="${dol.intensita ?? ""}"></label>
+        <label>Quando <select name="d_quando">${["durante", "dopo", "durante e dopo"].map((q) => `<option ${dol.quando === q ? "selected" : ""}>${q}</option>`).join("")}</select></label>
+        <label class="chip largo"><input type="checkbox" name="d_acuto" ${dol.acuto_articolare ? "checked" : ""}><span>Dolore acuto o a un'articolazione</span></label>
+        <p id="avviso-dolore" class="fermati ${dol.acuto_articolare ? "" : "nascosto"}"><b>Fermati</b> con l'esercizio che lo provoca. Non è una diagnosi: se il disturbo dura oltre pochi giorni, parlane con un medico.</p>
+      </div>
+    </fieldset>
+    <fieldset><legend>Esercizi troppo facili o troppo difficili</legend>${righeEs}
+      <label>Altro <input type="text" name="es_note" value="${esc(d.esercizi_note || "")}"></label></fieldset>
+    ${test}
+    <fieldset><legend>Note</legend><textarea name="note" rows="4">${esc(d.note || "")}</textarea></fieldset>
+    <div class="azioni"><button class="primario" type="submit">Salva nel diario</button><p id="esito" class="esito"></p></div>
+  </form>`;
+}
+
+export function leggiFormDopo(form) {
+  const f = new FormData(form), v = (n) => f.get(n);
+  const num = (n) => (v(n) === "" || v(n) == null ? null : Number(v(n)));
+  const giri = {};
+  form.querySelectorAll('input[name="giri"]').forEach((i) => { giri[i.dataset.blocco] = Number(i.value || 0); });
+  const presenti = v("dolori") === "si";
+  const dati = {
+    versione: 1, seduta: form.dataset.id, data_prevista: form.dataset.prevista, data_vera: v("data_vera"),
+    stato: form.dataset.stato, inizio: v("inizio") || null, fine: v("fine") || null, giri,
+    tabata: form.querySelector('input[name="tabata"]') ? !!v("tabata") : null,
+    fatica: num("fatica"),
+    dolori: presenti ? { presenti, dove: v("d_dove"), intensita: num("d_int"), quando: v("d_quando"), acuto_articolare: !!v("d_acuto") } : { presenti: false },
+    troppo_facili: f.getAll("facile"), troppo_difficili: f.getAll("difficile"), esercizi_note: v("es_note") || "",
+    test: form.querySelector('[name="t_pieg"]') ? { piegamenti: num("t_pieg"), variante: v("t_var") || "", wall_sit_s: num("t_wall") } : null,
+    note: v("note") || "", salvata_il: new Date().toISOString(),
+  };
+  return dati;
+}
+
+export function riassuntoNote(d) {
+  if (!d) return "";
+  const r = [];
+  r.push(`<b>${d.stato === "interrotta" ? "Interrotta" : "Fatta"}</b> ${dataBreve(d.data_vera)}${d.inizio ? ` · ${d.inizio}${d.fine ? "–" + d.fine : ""}` : ""}${d.da_inviare ? " · <i>da inviare</i>" : ""}`);
+  r.push(`Giri: ${Object.entries(d.giri || {}).map(([n, g]) => `${esc(n.split(" · ")[0])} ${g}`).join(", ")}${d.tabata === null || d.tabata === undefined ? "" : d.tabata ? " · Tabata sì" : " · Tabata no"}`);
+  if (d.fatica) r.push(`Fatica ${d.fatica}/10`);
+  r.push(d.dolori?.presenti ? `Dolori: ${esc(d.dolori.dove)} ${d.dolori.intensita ?? ""}/10, ${esc(d.dolori.quando)}${d.dolori.acuto_articolare ? " (acuto/articolare)" : ""}` : "Dolori: nessuno");
+  if (d.troppo_facili?.length) r.push(`Troppo facili: ${esc(d.troppo_facili.join(", "))}`);
+  if (d.troppo_difficili?.length) r.push(`Troppo difficili: ${esc(d.troppo_difficili.join(", "))}`);
+  if (d.test && (d.test.piegamenti != null || d.test.wall_sit_s != null)) r.push(`Test: piegamenti ${d.test.piegamenti ?? "—"} ${esc(d.test.variante)}, wall sit ${d.test.wall_sit_s ?? "—"} s`);
+  if (d.note) r.push(`Note: ${esc(d.note)}`);
+  return `<div class="mie-note"><h2>Le tue note</h2>${r.map((x) => `<p>${x}</p>`).join("")}</div>`;
 }

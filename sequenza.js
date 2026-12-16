@@ -38,10 +38,10 @@ export function costruisciSequenza(seduta) {
       titolo: null, ex: primo.ex, nota: primo.nota, prossimo: true, blocco: b.nome }));
     for (let g = 1; g <= seduta.giri; g++) {
       b.stazioni.forEach((s, si) => {
+        const ultimaStazione = si === b.stazioni.length - 1;
         f.push(fase("lavoro", s.lavoro, { parte: b.nome,
           posizione: `giro ${g} di ${seduta.giri} · stazione ${si + 1} di ${b.stazioni.length}`,
-          ex: s.ex, nota: s.nota, cambio_lato: s.cambio_lato }));
-        const ultimaStazione = si === b.stazioni.length - 1;
+          ex: s.ex, nota: s.nota, cambio_lato: s.cambio_lato, blocco: b.nome, fine_giro: ultimaStazione }));
         if (!ultimaStazione) {
           const n = b.stazioni[si + 1];
           f.push(fase("pausa", s.pausa, { parte: b.nome, posizione: `giro ${g} · pausa`,
@@ -64,7 +64,7 @@ export function costruisciSequenza(seduta) {
     const t = tab[(r - 1) % tab.length];
     f.push(fase("lavoro", TABATA.lavoro, { parte: "Tabata",
       posizione: `round ${r} di ${TABATA.round}`, ex: t.ex,
-      nota: "qualità prima della velocità" }));
+      nota: "qualità prima della velocità", tabata_fine: r === TABATA.round }));
     if (r < TABATA.round) {
       const n = tab[r % tab.length];
       f.push(fase("pausa", TABATA.pausa, { parte: "Tabata",
@@ -86,7 +86,7 @@ function sequenzaM(seduta) {
     st.forEach((s, si) => {
       f.push(fase("lavoro", s.lavoro, { parte: "Mobilità",
         posizione: `giro ${g} di ${seduta.giri} · stazione ${si + 1} di ${st.length}`,
-        ex: s.ex, nota: "lento, controllato" }));
+        ex: s.ex, nota: "lento, controllato", blocco: "Mobilità", fine_giro: si === st.length - 1 }));
       const ultima = g === seduta.giri && si === st.length - 1;
       if (!ultima) {
         const n = st[(si + 1) % st.length];
@@ -137,4 +137,22 @@ export function statoSeduta(seduta, oggiIso, fatte = {}) {
   if (fatte[seduta.id]) return "fatta";
   if (seduta.data_iso === oggiIso) return "oggi";
   return seduta.data_iso < oggiIso ? "saltata" : "futura";
+}
+
+// Giri completati per blocco e Tabata, dato l'indice della prima fase NON fatta
+export function giriFatti(fasi, raggiunta) {
+  const giri = {};
+  let tabata = null;
+  fasi.forEach((f, i) => {
+    if (f.blocco) { giri[f.blocco] ??= 0; if (f.fine_giro && i < raggiunta) giri[f.blocco]++; }
+    if (f.tabata_fine) tabata = i < raggiunta;
+  });
+  return { giri, tabata };
+}
+
+// Esercizi di una seduta (chiavi uniche, in ordine)
+export function eserciziSeduta(seduta) {
+  const k = seduta.tipo === "M" ? seduta.stazioni.map((x) => x.ex)
+    : [...seduta.blocchi.flatMap((b) => b.stazioni.map((x) => x.ex)), ...seduta.tabata.map((t) => t.ex)];
+  return [...new Set(k)];
 }

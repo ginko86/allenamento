@@ -10,6 +10,7 @@
    "settimana": 1,
    "giri": 2,
    "nota": "Settimana 1: impari i movimenti. Versioni facili, nessuna serie fino al cedimento, fatica circa 7 su 10. Se un esercizio è troppo duro usa la versione più facile (sul retro).",
+   "test": true,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -130,6 +131,7 @@
    "settimana": 1,
    "giri": 2,
    "nota": "Settimana 1: impari i movimenti. Versioni facili, nessuna serie fino al cedimento, fatica circa 7 su 10. Se un esercizio è troppo duro usa la versione più facile (sul retro).",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -250,6 +252,7 @@
    "settimana": 1,
    "giri": 3,
    "nota": "Fatica bassa, circa 4 su 10. Falla solo se non hai dolori muscolari forti: se sei stanco la salti, il piano non cambia.",
+   "test": false,
    "stazioni": [
     {
      "ex": "gatto_cammello",
@@ -292,6 +295,7 @@
    "settimana": 2,
    "giri": 3,
    "nota": "Settimana 2: costruzione. 3 giri per blocco, ritmo 3-1-1. Fatica circa 7 su 10: ogni serie si ferma 2-3 ripetizioni prima del cedimento.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -412,6 +416,7 @@
    "settimana": 2,
    "giri": 3,
    "nota": "Settimana 2: costruzione. 3 giri per blocco, ritmo 3-1-1. Fatica circa 7 su 10: ogni serie si ferma 2-3 ripetizioni prima del cedimento. Novità: ponte con i talloni sulla palla.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -532,6 +537,7 @@
    "settimana": 2,
    "giri": 3,
    "nota": "Settimana 2: costruzione. 3 giri per blocco, ritmo 3-1-1. Fatica circa 7 su 10: ogni serie si ferma 2-3 ripetizioni prima del cedimento.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -652,6 +658,7 @@
    "settimana": 2,
    "giri": 3,
    "nota": "Fatica bassa, circa 4 su 10. Falla solo se non hai dolori muscolari forti: se sei stanco la salti, il piano non cambia.",
+   "test": false,
    "stazioni": [
     {
      "ex": "gatto_cammello",
@@ -694,6 +701,7 @@
    "settimana": 3,
    "giri": 3,
    "nota": "Settimana 3: carico. Passa alla versione più difficile solo se chiudi tutte le serie con tecnica pulita e almeno 3 ripetizioni di riserva. Novità: ponte con curl, pattinatore con salto basso.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -814,6 +822,7 @@
    "settimana": 3,
    "giri": 3,
    "nota": "Settimana 3: carico. Passa alla versione più difficile solo se chiudi tutte le serie con tecnica pulita e almeno 3 ripetizioni di riserva. Novità: wall sit 45 s, squat con elastico.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -934,6 +943,7 @@
    "settimana": 3,
    "giri": 3,
    "nota": "Settimana 3: carico. Passa alla versione più difficile solo se chiudi tutte le serie con tecnica pulita e almeno 3 ripetizioni di riserva. Novità: ponte con curl, pattinatore con salto basso.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -1054,6 +1064,7 @@
    "settimana": 3,
    "giri": 3,
    "nota": "Fatica bassa, circa 4 su 10. Falla solo se non hai dolori muscolari forti: se sei stanco la salti, il piano non cambia.",
+   "test": false,
    "stazioni": [
     {
      "ex": "gatto_cammello",
@@ -1096,6 +1107,7 @@
    "settimana": 4,
    "giri": 2,
    "nota": "Settimana 4: scarico prima dello sci. 2 giri, nessun esercizio nuovo, stessa fatica per giro. L'obiettivo è partire con le gambe fresche. Wall sit di nuovo a 30 s.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -1216,6 +1228,7 @@
    "settimana": 4,
    "giri": 2,
    "nota": "Ultima seduta con le gambe prima dello sci. 2 giri, nessun esercizio nuovo, stessa fatica per giro. Poi solo la mobilità leggera dell'8 gennaio.",
+   "test": false,
    "riscaldamento": [
     {
      "nome": "Gatto-cammello",
@@ -1336,6 +1349,7 @@
    "settimana": 4,
    "giri": 2,
    "nota": "Leggera, solo mobilità, niente forza. 2 giri. Fatica bassa, circa 4 su 10. Domenica si parte.",
+   "test": false,
    "stazioni": [
     {
      "ex": "gatto_cammello",

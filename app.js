@@ -1,5 +1,6 @@
-import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata } from "./sequenza.js";
-import { vistaElenco, vistaScheda } from "./viste.js";
+import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata, giriFatti } from "./sequenza.js";
+import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso } from "./viste.js";
+import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza } from "./diario.js";
 
 const parametri = new URLSearchParams(location.search);
 const VELOCE = Number(parametri.get("veloce")) || 1; // solo per le prove: accelera il tempo
@@ -225,15 +226,18 @@ async function inizia() {
   clearInterval(timer);
   timer = setInterval(tick, 100);
 }
+let ultimaSessione = null; // dati del timer per la schermata "dopo la seduta"
 function termina(completata) {
   attivo = false; clearInterval(timer);
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
   $("conferma").classList.remove("visibile");
-  const min = Math.round((Date.now() - inizioReale) / 60000 * VELOCE);
-  $("f-titolo").textContent = completata ? "Seduta completata" : "Seduta interrotta";
-  $("f-durata").textContent = `Durata: ${min} minuti`;
-  mostra("fine");
+  const { giri, tabata } = giriFatti(fasi, completata ? fasi.length : idx);
+  const fine = new Date(inizioReale + (Date.now() - inizioReale) * VELOCE);
+  ultimaSessione = { seduta: seduta.id, stato: completata ? "completata" : "interrotta",
+    inizio: new Date(inizioReale), fine, data: oggiIso(), giri, tabata };
+  location.hash = `#/dopo/${seduta.id}`;
+  if (location.hash === `#/dopo/${seduta.id}`) instrada();
 }
 $("btn-inizia").onclick = inizia;
 $("btn-pausa").onclick = () => {
@@ -265,6 +269,8 @@ function preparaTimer(id) {
   $("i-titolo").textContent = seduta.titolo;
   $("i-durata").textContent = `Durata: ${fmtDurata(durataTotale(fasi))} · ${seduta.giri} giri`;
   $("i-parti").innerHTML = riepilogoParti(fasi).map((p) => `<li>${p.nome} · ${fmtDurata(p.s)}</li>`).join("");
+  const audio = JSON.parse(localStorage.getItem("audio") || '{"bip":true,"voce":true,"abbassa":false}');
+  $("opt-bip").checked = audio.bip; $("opt-voce").checked = audio.voce; $("opt-abbassa").checked = audio.abbassa;
   aggiornaStato();
   mostra("inizio");
 }
@@ -278,17 +284,94 @@ function instrada() {
     }
     return;
   }
+  if (vista === "dopo") {
+    const t = ultimaSessione?.seduta === id ? ultimaSessione : null;
+    $("d-contenuto").innerHTML = vistaDopo(catalogo, id, fatte[id], t);
+    collegaFormDopo();
+    mostra("dopo"); window.scrollTo(0, 0);
+    return;
+  }
+  if (vista === "impostazioni") { mostraImpostazioni(); return; }
   if (vista === "seduta") {
     $("s-contenuto").innerHTML = vistaScheda(catalogo, id, fatte);
     mostra("scheda"); window.scrollTo(0, 0);
   } else if (vista === "timer") {
     preparaTimer(id);
   } else {
-    const v = vistaElenco(catalogo, fatte);
+    const v = vistaElenco(catalogo, fatte, avvisi());
     $("e-oggi").innerHTML = v.card; $("e-lista").innerHTML = v.html;
     mostra("elenco");
   }
 }
+
+// ---------------- Diario ----------------
+function avvisi() {
+  const a = [];
+  if (!impostazioni.chiave) a.push({ testo: "Collega il diario per salvare le sedute fatte ›", link: "#/impostazioni" });
+  const g = giorniAllaScadenza(oggiIso());
+  if (g !== null && g <= 30) a.push({ testo: g < 0 ? "La chiave del diario è scaduta: rinnovala ›" : `La chiave del diario scade tra ${g} giorni: rinnovala ›`, link: "#/impostazioni" });
+  const daInviare = Object.values(fatte).filter((x) => x.da_inviare).length;
+  if (daInviare) a.push({ testo: `${daInviare} ${daInviare === 1 ? "scheda" : "schede"} da inviare al diario: riprovo appena c'è connessione ›`, link: "#/impostazioni" });
+  return a;
+}
+async function aggiornaDiario() {
+  fatte = await caricaDiario();
+  window.__fatte = fatte;
+  if (!attivo && (["", "#", "#/"].includes(location.hash) || location.hash.startsWith("#/seduta/"))) instrada();
+}
+function collegaFormDopo() {
+  const form = $("f-dopo");
+  const dett = () => {
+    $("dolori-dett").classList.toggle("nascosto", form.dolori.value !== "si");
+    $("avviso-dolore").classList.toggle("nascosto", !form.d_acuto.checked);
+  };
+  form.addEventListener("change", dett);
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const dati = leggiFormDopo(form);
+    const esito = $("esito");
+    esito.className = "esito"; esito.textContent = "Salvo...";
+    form.querySelector('button[type="submit"]').disabled = true;
+    const r = await salva(dati);
+    ultimaSessione = null;
+    fatte = await caricaDiario(); window.__fatte = fatte; window.__ultimoSalvataggio = { dati, r };
+    if (r.in_coda) {
+      esito.className = "esito no";
+      esito.textContent = `Salvata sul telefono, non ancora nel diario. ${r.errore || ""}`;
+    } else {
+      esito.className = "esito ok"; esito.textContent = "Salvata nel diario ✓";
+    }
+    setTimeout(() => { location.hash = `#/seduta/${dati.seduta}`; }, 1200);
+  });
+}
+function mostraImpostazioni() {
+  const f = $("f-imp");
+  f.chiave.value = impostazioni.chiave; f.repo.value = impostazioni.repo; f.scadenza.value = impostazioni.scadenza;
+  const audio = JSON.parse(localStorage.getItem("audio") || '{"bip":true,"voce":true,"abbassa":false}');
+  f.a_bip.checked = audio.bip; f.a_voce.checked = audio.voce; f.a_abbassa.checked = audio.abbassa;
+  mostra("impostazioni"); window.scrollTo(0, 0);
+}
+$("mostra-chiave").onchange = (e) => { $("f-imp").chiave.type = e.target.checked ? "text" : "password"; };
+$("f-imp").addEventListener("change", (e) => {
+  const f = $("f-imp");
+  if (e.target.name?.startsWith("a_")) localStorage.setItem("audio", JSON.stringify({ bip: f.a_bip.checked, voce: f.a_voce.checked, abbassa: f.a_abbassa.checked }));
+});
+$("f-imp").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, esito = $("imp-esito");
+  impostazioni.chiave = f.chiave.value; impostazioni.repo = f.repo.value || impostazioni.repo; impostazioni.scadenza = f.scadenza.value;
+  esito.className = "esito"; esito.textContent = "Provo la connessione...";
+  const r = await provaConnessione();
+  let testo = r.messaggio;
+  if (r.ok) {
+    const c = await inviaCoda();
+    if (c.inviate) testo += ` Inviate ${c.inviate} schede in attesa.`;
+    await aggiornaDiario();
+    testo += ` Nel diario: ${Object.values(fatte).filter((x) => !x.da_inviare).length} sedute.`;
+  }
+  esito.className = "esito " + (r.ok ? "ok" : "no"); esito.textContent = testo;
+});
+window.addEventListener("online", async () => { await inviaCoda(); aggiornaDiario(); });
 
 // ---------------- Avvio ----------------
 async function avvia() {
@@ -301,7 +384,10 @@ async function avvia() {
     speechSynthesis.addEventListener?.("voiceschanged", cercaVoce);
   }
   window.addEventListener("hashchange", instrada);
+  fatte = await caricaDiario({ rete: false }); // prima la copia locale, poi GitHub
+  window.__fatte = fatte;
   instrada();
   window.__pronto = true;
+  inviaCoda().then(aggiornaDiario);
 }
 avvia();
