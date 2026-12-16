@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Allenamento · Timer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<!-- 1. Inizio -->
+<section id="inizio" class="schermata attiva">
+  <p class="prova">Versione di prova · una sola seduta</p>
+  <p id="i-data" class="data"></p>
+  <h1 id="i-titolo"></h1>
+  <p id="i-durata" class="durata"></p>
+  <ol id="i-parti" class="parti"></ol>
+
+  <div class="interruttori">
+    <label><input type="checkbox" id="opt-bip" checked> Bip</label>
+    <label><input type="checkbox" id="opt-voce" checked> Voce</label>
+  </div>
+  <ul id="stato" class="stato"></ul>
+
+  <button id="btn-prova" class="secondario">Prova audio</button>
+  <button id="btn-inizia" class="primario">Inizia</button>
+</section>
+
+<!-- 2. Allenamento -->
+<section id="allenamento" class="schermata">
+  <div class="testa">
+    <div id="a-parte" class="parte"></div>
+    <div id="a-posizione" class="posizione"></div>
+  </div>
+  <div id="a-etichetta" class="etichetta"></div>
+  <div id="a-secondi" class="secondi">0</div>
+  <div id="a-lato" class="lato">Cambia lato</div>
+  <div class="esercizio">
+    <div id="a-prossimo" class="prossimo">Prossimo:</div>
+    <div id="a-nome" class="nome"></div>
+    <div id="a-nota" class="nota"></div>
+    <div id="a-disegno" class="disegno"></div>
+  </div>
+  <div class="avanzamento"><div id="a-barra"></div></div>
+  <div id="a-resto" class="resto"></div>
+  <div class="comandi">
+    <button id="btn-indietro" aria-label="Indietro">⏮</button>
+    <button id="btn-pausa" class="grande">Pausa</button>
+    <button id="btn-avanti" aria-label="Avanti">⏭</button>
+  </div>
+  <button id="btn-termina" class="termina">Termina</button>
+  <div id="conferma" class="conferma">
+    <p>Vuoi terminare la seduta?</p>
+    <button id="btn-si">Sì, termina</button>
+    <button id="btn-no" class="primario">No, continua</button>
+  </div>
+</section>
+
+<!-- 3. Fine -->
+<section id="fine" class="schermata">
+  <h1 id="f-titolo">Seduta completata</h1>
+  <p id="f-durata" class="durata"></p>
+  <p>Ricordati di compilare il riquadro «Dopo la seduta» sulla scheda: fatica, dolori e note.</p>
+  <button id="btn-ricomincia" class="secondario">Torna all'inizio</button>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+import { costruisciSequenza, durataTotale, eventiAudio } from "./sequenza.js";
+
+const SEDUTA_PROVA = "2026-12-16_A";
+const parametri = new URLSearchParams(location.search);
+const VELOCE = Number(parametri.get("veloce")) || 1; // solo per le prove: accelera il tempo
+const $ = (id) => document.getElementById(id);
+
+// Registro dei suoni emessi, per la verifica automatica
+const registro = [];
+window.__registro = registro;
+
+let catalogo, seduta, fasi, esercizi;
+let idx = 0, trascorso = 0, ultimoTick = 0, inPausa = false, attivo = false;
+let emessi = new Set(), inizioReale = 0, timer = null, wakeLock = null;
+
+// ---------------- Audio ----------------
+let ctx = null;
+function sbloccaAudio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    // Chiede al browser di mescolare i suoni con la musica (dove supportato)
+    try { if ("audioSession" in navigator) navigator.audioSession.type = "ambient"; } catch (e) {}
+  }
+  if (ctx.state === "suspended") ctx.resume();
+}
+function tono(freq, durata, ritardo = 0, volume = 0.5) {
+  if (!ctx) return;
+  const t = ctx.currentTime + ritardo;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(volume, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + durata);
+  o.connect(g).connect(ctx.destination);
+  o.start(t); o.stop(t + durata + 0.02);
+}
+const SUONI = {
+  conta: () => tono(880, 0.12),
+  via: () => { tono(660, 0.18); tono(990, 0.35, 0.2); },
+  stop: () => { tono(990, 0.18); tono(660, 0.35, 0.2); },
+  fine: () => { tono(660, 0.18); tono(880, 0.18, 0.2); tono(1320, 0.5, 0.4); },
+  lato: () => { tono(1320, 0.1); tono(1320, 0.1, 0.15); },
+};
+const NUMERI = ["", "uno", "due", "tre", "quattro", "cinque"];
+const PAROLE = { via: "via", stop: "pausa", fine: "fine", lato: "cambia lato" };
+
+let voceItaliana = null;
+function cercaVoce() {
+  if (!("speechSynthesis" in window)) return;
+  const v = speechSynthesis.getVoices();
+  voceItaliana = v.find((x) => x.lang && x.lang.toLowerCase().startsWith("it")) || null;
+  aggiornaStato();
+}
+function parla(testo) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(testo);
+  u.lang = "it-IT"; u.rate = 1.15;
+  if (voceItaliana) u.voice = voceItaliana;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+function suona(ev) {
+  registro.push({ fase: idx, tipo: ev.tipo, n: ev.n ?? null,
+    t: Math.round(tempoTotalePassato()), atteso: ev.t });
+  if ($("opt-bip").checked) SUONI[ev.tipo === "conta" ? "conta" : ev.tipo]();
+  if ($("opt-voce").checked) parla(ev.tipo === "conta" ? NUMERI[ev.n] : PAROLE[ev.tipo]);
+}
+
+// ---------------- Schermo acceso ----------------
+async function chiediWakeLock() {
+  if (!("wakeLock" in navigator)) return false;
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    return true;
+  } catch (e) { return false; }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && attivo) chiediWakeLock();
+});
+
+// ---------------- Stato delle funzioni ----------------
+let statoWake = null;
+function aggiornaStato() {
+  const righe = [];
+  const wl = "wakeLock" in navigator;
+  righe.push([statoWake === false ? "no" : wl ? (statoWake ? "ok" : "forse") : "no",
+    wl ? (statoWake === false ? "Schermo sempre acceso: rifiutato dal browser"
+      : statoWake ? "Schermo sempre acceso: attivo" : "Schermo sempre acceso: si attiva con Inizia")
+      : "Schermo sempre acceso: non supportato, alza il timeout dello schermo"]);
+  righe.push(["speechSynthesis" in window ? (voceItaliana ? "ok" : "forse") : "no",
+    !("speechSynthesis" in window) ? "Voce: non supportata, restano i bip"
+      : voceItaliana ? `Voce italiana: ${voceItaliana.name}` : "Voce italiana: non trovata (ancora)"]);
+  righe.push(["audioSession" in navigator ? "ok" : "forse",
+    "audioSession" in navigator ? "Mescolare con la musica: supportato"
+      : "Mescolare con la musica: non supportato, verifica con Prova audio"]);
+  $("stato").innerHTML = righe.map(([c, t]) => `<li class="${c}">${t}</li>`).join("");
+}
+
+// ---------------- Tempo ----------------
+function tempoTotalePassato() {
+  let s = 0;
+  for (let i = 0; i < idx; i++) s += fasi[i].durata;
+  return s + trascorso / 1000;
+}
+function vaiAFase(i) {
+  idx = i; trascorso = 0; emessi = new Set();
+  if (idx >= fasi.length) return termina(true);
+  disegna();
+}
+function tick() {
+  const ora = performance.now();
+  const dt = (ora - ultimoTick) * VELOCE;
+  ultimoTick = ora;
+  if (!attivo || inPausa) return;
+  trascorso += dt;
+  // suoni della fase corrente (salta quelli in ritardo di oltre 1,5 s, es. dopo il secondo piano)
+  let f = fasi[idx];
+  while (f) {
+    const sec = trascorso / 1000;
+    for (const ev of eventiAudio(fasi, idx)) {
+      const chiave = ev.tipo + ev.t;
+      if (!emessi.has(chiave) && sec >= ev.t) {
+        emessi.add(chiave);
+        if (sec - ev.t < 1.5) suona(ev);
+      }
+    }
+    if (sec >= f.durata) {
+      const resto = trascorso - f.durata * 1000;
+      vaiAFase(idx + 1);
+      if (idx >= fasi.length) return;
+      trascorso = resto; f = fasi[idx];
+    } else break;
+  }
+  disegnaTempo();
+}
+
+// ---------------- Disegno ----------------
+const ETICHETTE = { lavoro: "Lavoro", pausa: "Pausa", transizione: "Preparati",
+  prep: "Preparati", defaticamento: "Defaticamento" };
+function disegna() {
+  const f = fasi[idx];
+  const e = f.ex ? esercizi[f.ex] : null;
+  const sez = $("allenamento");
+  sez.className = "schermata attiva " + f.tipo;
+  $("a-parte").textContent = f.parte;
+  $("a-posizione").textContent = f.posizione || "";
+  $("a-etichetta").textContent = ETICHETTE[f.tipo];
+  $("a-prossimo").classList.toggle("visibile", !!f.prossimo);
+  $("a-nome").textContent = f.titolo || (e ? e.nome : "");
+  $("a-nota").textContent = f.nota || "";
+  $("a-disegno").innerHTML = e ? e.disegno : "";
+  $("a-lato").classList.remove("visibile");
+  disegnaTempo();
+}
+function disegnaTempo() {
+  const f = fasi[idx];
+  const resto = Math.max(0, Math.ceil(f.durata - trascorso / 1000));
+  const s = $("a-secondi");
+  s.textContent = resto >= 60 ? `${Math.floor(resto / 60)}:${String(resto % 60).padStart(2, "0")}` : resto;
+  s.classList.toggle("ultimi", resto <= 5);
+  const sec = trascorso / 1000;
+  $("a-lato").classList.toggle("visibile", !!f.cambio_lato && sec >= f.durata / 2 && sec < f.durata / 2 + 4);
+  const tot = durataTotale(fasi), fatto = tempoTotalePassato();
+  $("a-barra").style.width = `${(100 * fatto / tot).toFixed(2)}%`;
+  const r = Math.max(0, Math.round(tot - fatto));
+  $("a-resto").textContent = `Mancano ${Math.floor(r / 60)}′${String(r % 60).padStart(2, "0")}″ alla fine`;
+}
+function mostra(id) {
+  document.querySelectorAll(".schermata").forEach((x) => x.classList.remove("attiva"));
+  $(id).classList.add("attiva");
+}
+
+// ---------------- Comandi ----------------
+async function inizia() {
+  sbloccaAudio();
+  statoWake = await chiediWakeLock();
+  aggiornaStato();
+  attivo = true; inPausa = false; inizioReale = Date.now();
+  $("btn-pausa").textContent = "Pausa";
+  mostra("allenamento");
+  vaiAFase(0);
+  ultimoTick = performance.now();
+  clearInterval(timer);
+  timer = setInterval(tick, 100);
+}
+function termina(completata) {
+  attivo = false; clearInterval(timer);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  $("conferma").classList.remove("visibile");
+  const min = Math.round((Date.now() - inizioReale) / 60000 * VELOCE);
+  $("f-titolo").textContent = completata ? "Seduta completata" : "Seduta interrotta";
+  $("f-durata").textContent = `Durata: ${min} minuti`;
+  mostra("fine");
+}
+$("btn-inizia").onclick = inizia;
+$("btn-pausa").onclick = () => {
+  inPausa = !inPausa;
+  $("btn-pausa").textContent = inPausa ? "Riprendi" : "Pausa";
+  if (inPausa && "speechSynthesis" in window) speechSynthesis.cancel();
+  ultimoTick = performance.now();
+};
+$("btn-avanti").onclick = () => vaiAFase(idx + 1);
+$("btn-indietro").onclick = () => vaiAFase(trascorso > 3000 || idx === 0 ? idx : idx - 1);
+$("btn-termina").onclick = () => $("conferma").classList.add("visibile");
+$("btn-no").onclick = () => $("conferma").classList.remove("visibile");
+$("btn-si").onclick = () => termina(false);
+$("btn-ricomincia").onclick = () => mostra("inizio");
+$("btn-prova").onclick = () => {
+  sbloccaAudio();
+  for (let n = 5; n >= 1; n--) setTimeout(() => suona({ tipo: "conta", n, t: -n }), (5 - n) * 1000);
+  setTimeout(() => suona({ tipo: "via", t: 0 }), 5000);
+};
+
+// ---------------- Avvio ----------------
+async function avvia() {
+  catalogo = await (await fetch("sedute.json")).json();
+  esercizi = catalogo.esercizi;
+  const id = parametri.get("seduta") || SEDUTA_PROVA;
+  seduta = catalogo.sedute.find((s) => s.id === id);
+  fasi = costruisciSequenza(seduta);
+  window.__fasi = fasi;
+  $("i-data").textContent = seduta.data;
+  $("i-titolo").textContent = seduta.titolo;
+  const tot = durataTotale(fasi);
+  $("i-durata").textContent = `Durata: ${Math.floor(tot / 60)}′${tot % 60 ? String(tot % 60).padStart(2, "0") + "″" : ""} · ${seduta.giri} giri per blocco`;
+  const parti = [];
+  for (const f of fasi) {
+    const p = f.parte.startsWith("Prepara") ? null : f.parte;
+    if (p && parti[parti.length - 1]?.nome !== p) parti.push({ nome: p, s: 0 });
+    if (p) parti[parti.length - 1].s += f.durata;
+  }
+  $("i-parti").innerHTML = parti.map((p) =>
+    `<li>${p.nome} · ${Math.floor(p.s / 60)}′${p.s % 60 ? String(p.s % 60).padStart(2, "0") + "″" : ""}</li>`).join("");
+  if ("speechSynthesis" in window) {
+    cercaVoce();
+    speechSynthesis.addEventListener?.("voiceschanged", cercaVoce);
+  }
+  aggiornaStato();
+  window.__pronto = true;
+}
+avvia();

@@ -1,0 +1,1601 @@
+{
+ "versione": 1,
+ "sedute": [
+  {
+   "id": "2026-12-16_A",
+   "data_iso": "2026-12-16",
+   "tipo": "A",
+   "titolo": "Seduta A · Quadricipiti e spinta",
+   "data": "Mercoledì 16 dicembre 2026",
+   "settimana": 1,
+   "giri": 2,
+   "nota": "Settimana 1: impari i movimenti. Versioni facili, nessuna serie fino al cedimento, fatica circa 7 su 10. Se un esercizio è troppo duro usa la versione più facile (sul retro).",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "squat_lento",
+       "lavoro": 40,
+       "nota": "ritmo 3-1-1, circa 8 ripetizioni",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_indietro",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "wall_sit",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "piegamento_inclinato",
+       "lavoro": 40,
+       "nota": "mani sul tavolo, circa 8 ripetizioni",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "rematore_trx",
+       "lavoro": 40,
+       "nota": "corpo in linea, gomiti vicini",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      },
+      {
+       "ex": "dead_bug",
+       "lavoro": 40,
+       "nota": "lento, schiena bassa a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "squat_veloce",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "mountain_climber",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18_B",
+   "data_iso": "2026-12-18",
+   "tipo": "B",
+   "titolo": "Seduta B · Glutei, femorali e trazione",
+   "data": "Venerdì 18 dicembre 2026",
+   "settimana": 1,
+   "giri": 2,
+   "nota": "Settimana 1: impari i movimenti. Versioni facili, nessuna serie fino al cedimento, fatica circa 7 su 10. Se un esercizio è troppo duro usa la versione più facile (sul retro).",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "stacco_una_gamba",
+       "lavoro": 40,
+       "nota": "20 s per lato, una mano al muro",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "ponte_terra",
+       "lavoro": 40,
+       "nota": "a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_laterale",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali, alterna",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "pike_sedia",
+       "lavoro": 40,
+       "nota": "mani su una sedia o un tavolo, 5-6 ripetizioni",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "face_pull",
+       "lavoro": 40,
+       "nota": "elastico leggero, ancoraggio controllato",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank_laterale",
+       "lavoro": 40,
+       "nota": "20 s per lato",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "pallof",
+       "lavoro": 40,
+       "nota": "20 s per lato, circa 5 ripetizioni lente",
+       "pausa": 20,
+       "cambio_lato": true
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "pattinatore",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "plank_tocco_spalla",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19_M",
+   "data_iso": "2026-12-19",
+   "tipo": "M",
+   "titolo": "Seduta M · Mobilità e core leggero (opzionale)",
+   "data": "Sabato 19 dicembre 2026",
+   "settimana": 1,
+   "giri": 3,
+   "nota": "Fatica bassa, circa 4 su 10. Falla solo se non hai dolori muscolari forti: se sei stanco la salti, il piano non cambia.",
+   "stazioni": [
+    {
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "squat_profondo",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "dead_bug",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "bird_dog",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "ponte_pausa",
+     "lavoro": 40,
+     "pausa": 20
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21_A",
+   "data_iso": "2026-12-21",
+   "tipo": "A",
+   "titolo": "Seduta A · Quadricipiti e spinta",
+   "data": "Lunedì 21 dicembre 2026",
+   "settimana": 2,
+   "giri": 3,
+   "nota": "Settimana 2: costruzione. 3 giri per blocco, ritmo 3-1-1. Fatica circa 7 su 10: ogni serie si ferma 2-3 ripetizioni prima del cedimento.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "squat_lento",
+       "lavoro": 40,
+       "nota": "ritmo 3-1-1, circa 8 ripetizioni",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_indietro",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "wall_sit",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "piegamento_basso",
+       "lavoro": 40,
+       "nota": "più basso del tavolo, o a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "rematore_trx",
+       "lavoro": 40,
+       "nota": "corpo in linea, gomiti vicini",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      },
+      {
+       "ex": "dead_bug",
+       "lavoro": 40,
+       "nota": "lento, schiena bassa a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "squat_veloce",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "mountain_climber",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23_B",
+   "data_iso": "2026-12-23",
+   "tipo": "B",
+   "titolo": "Seduta B · Glutei, femorali e trazione",
+   "data": "Mercoledì 23 dicembre 2026",
+   "settimana": 2,
+   "giri": 3,
+   "nota": "Settimana 2: costruzione. 3 giri per blocco, ritmo 3-1-1. Fatica circa 7 su 10: ogni serie si ferma 2-3 ripetizioni prima del cedimento. Novità: ponte con i talloni sulla palla.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "stacco_una_gamba",
+       "lavoro": 40,
+       "nota": "20 s per lato, una mano al muro",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "ponte_palla",
+       "lavoro": 40,
+       "nota": "talloni sulla palla",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_laterale",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali, alterna",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "pike_terra",
+       "lavoro": 40,
+       "nota": "mani a terra; se è troppo, ancora sulla sedia",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "face_pull",
+       "lavoro": 40,
+       "nota": "elastico leggero, ancoraggio controllato",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank_laterale",
+       "lavoro": 40,
+       "nota": "20 s per lato",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "pallof",
+       "lavoro": 40,
+       "nota": "20 s per lato, circa 5 ripetizioni lente",
+       "pausa": 20,
+       "cambio_lato": true
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "pattinatore",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "plank_tocco_spalla",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26_A",
+   "data_iso": "2026-12-26",
+   "tipo": "A",
+   "titolo": "Seduta A · Quadricipiti e spinta",
+   "data": "Sabato 26 dicembre 2026",
+   "settimana": 2,
+   "giri": 3,
+   "nota": "Settimana 2: costruzione. 3 giri per blocco, ritmo 3-1-1. Fatica circa 7 su 10: ogni serie si ferma 2-3 ripetizioni prima del cedimento.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "squat_lento",
+       "lavoro": 40,
+       "nota": "ritmo 3-1-1, circa 8 ripetizioni",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_indietro",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "wall_sit",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "piegamento_basso",
+       "lavoro": 40,
+       "nota": "più basso del tavolo, o a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "rematore_trx",
+       "lavoro": 40,
+       "nota": "corpo in linea, gomiti vicini",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      },
+      {
+       "ex": "dead_bug",
+       "lavoro": 40,
+       "nota": "lento, schiena bassa a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "squat_veloce",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "mountain_climber",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27_M",
+   "data_iso": "2026-12-27",
+   "tipo": "M",
+   "titolo": "Seduta M · Mobilità e core leggero (opzionale)",
+   "data": "Domenica 27 dicembre 2026",
+   "settimana": 2,
+   "giri": 3,
+   "nota": "Fatica bassa, circa 4 su 10. Falla solo se non hai dolori muscolari forti: se sei stanco la salti, il piano non cambia.",
+   "stazioni": [
+    {
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "squat_profondo",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "dead_bug",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "bird_dog",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "ponte_pausa",
+     "lavoro": 40,
+     "pausa": 20
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28_B",
+   "data_iso": "2026-12-28",
+   "tipo": "B",
+   "titolo": "Seduta B · Glutei, femorali e trazione",
+   "data": "Lunedì 28 dicembre 2026",
+   "settimana": 3,
+   "giri": 3,
+   "nota": "Settimana 3: carico. Passa alla versione più difficile solo se chiudi tutte le serie con tecnica pulita e almeno 3 ripetizioni di riserva. Novità: ponte con curl, pattinatore con salto basso.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "stacco_una_gamba",
+       "lavoro": 40,
+       "nota": "20 s per lato, una mano al muro",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "ponte_curl",
+       "lavoro": 40,
+       "nota": "con curl sulla palla",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_laterale",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali, alterna",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "pike_terra",
+       "lavoro": 40,
+       "nota": "mani a terra; se è troppo, ancora sulla sedia",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "face_pull",
+       "lavoro": 40,
+       "nota": "elastico leggero, ancoraggio controllato",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank_laterale",
+       "lavoro": 40,
+       "nota": "20 s per lato",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "pallof",
+       "lavoro": 40,
+       "nota": "20 s per lato, circa 5 ripetizioni lente",
+       "pausa": 20,
+       "cambio_lato": true
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "pattinatore_salto",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "plank_tocco_spalla",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30_A",
+   "data_iso": "2026-12-30",
+   "tipo": "A",
+   "titolo": "Seduta A · Quadricipiti e spinta",
+   "data": "Mercoledì 30 dicembre 2026",
+   "settimana": 3,
+   "giri": 3,
+   "nota": "Settimana 3: carico. Passa alla versione più difficile solo se chiudi tutte le serie con tecnica pulita e almeno 3 ripetizioni di riserva. Novità: wall sit 45 s, squat con elastico.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "squat_elastico",
+       "lavoro": 40,
+       "nota": "ritmo 3-1-1, circa 8 ripetizioni",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_indietro",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "wall_sit_45",
+       "lavoro": 45,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "piegamento_basso",
+       "lavoro": 40,
+       "nota": "più basso del tavolo, o a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "rematore_trx",
+       "lavoro": 40,
+       "nota": "corpo in linea, gomiti vicini",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      },
+      {
+       "ex": "dead_bug",
+       "lavoro": 40,
+       "nota": "lento, schiena bassa a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "squat_veloce",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "mountain_climber",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02_B",
+   "data_iso": "2027-01-02",
+   "tipo": "B",
+   "titolo": "Seduta B · Glutei, femorali e trazione",
+   "data": "Sabato 2 gennaio 2027",
+   "settimana": 3,
+   "giri": 3,
+   "nota": "Settimana 3: carico. Passa alla versione più difficile solo se chiudi tutte le serie con tecnica pulita e almeno 3 ripetizioni di riserva. Novità: ponte con curl, pattinatore con salto basso.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "stacco_una_gamba",
+       "lavoro": 40,
+       "nota": "20 s per lato, una mano al muro",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "ponte_curl",
+       "lavoro": 40,
+       "nota": "con curl sulla palla",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_laterale",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali, alterna",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "pike_terra",
+       "lavoro": 40,
+       "nota": "mani a terra; se è troppo, ancora sulla sedia",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "face_pull",
+       "lavoro": 40,
+       "nota": "elastico leggero, ancoraggio controllato",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank_laterale",
+       "lavoro": 40,
+       "nota": "20 s per lato",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "pallof",
+       "lavoro": 40,
+       "nota": "20 s per lato, circa 5 ripetizioni lente",
+       "pausa": 20,
+       "cambio_lato": true
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "pattinatore_salto",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "plank_tocco_spalla",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-03_M",
+   "data_iso": "2027-01-03",
+   "tipo": "M",
+   "titolo": "Seduta M · Mobilità e core leggero (opzionale)",
+   "data": "Domenica 3 gennaio 2027",
+   "settimana": 3,
+   "giri": 3,
+   "nota": "Fatica bassa, circa 4 su 10. Falla solo se non hai dolori muscolari forti: se sei stanco la salti, il piano non cambia.",
+   "stazioni": [
+    {
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "squat_profondo",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "dead_bug",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "bird_dog",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "ponte_pausa",
+     "lavoro": 40,
+     "pausa": 20
+    }
+   ]
+  },
+  {
+   "id": "2027-01-04_A",
+   "data_iso": "2027-01-04",
+   "tipo": "A",
+   "titolo": "Seduta A · Quadricipiti e spinta",
+   "data": "Lunedì 4 gennaio 2027",
+   "settimana": 4,
+   "giri": 2,
+   "nota": "Settimana 4: scarico prima dello sci. 2 giri, nessun esercizio nuovo, stessa fatica per giro. L'obiettivo è partire con le gambe fresche. Wall sit di nuovo a 30 s.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "squat_elastico",
+       "lavoro": 40,
+       "nota": "ritmo 3-1-1, circa 8 ripetizioni",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_indietro",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "wall_sit",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "piegamento_basso",
+       "lavoro": 40,
+       "nota": "più basso del tavolo, o a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "rematore_trx",
+       "lavoro": 40,
+       "nota": "corpo in linea, gomiti vicini",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank",
+       "lavoro": 30,
+       "nota": "poi 30 s di pausa",
+       "pausa": 30,
+       "cambio_lato": false
+      },
+      {
+       "ex": "dead_bug",
+       "lavoro": 40,
+       "nota": "lento, schiena bassa a terra",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "squat_veloce",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "mountain_climber",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-06_B",
+   "data_iso": "2027-01-06",
+   "tipo": "B",
+   "titolo": "Seduta B · Glutei, femorali e trazione",
+   "data": "Mercoledì 6 gennaio 2027",
+   "settimana": 4,
+   "giri": 2,
+   "nota": "Ultima seduta con le gambe prima dello sci. 2 giri, nessun esercizio nuovo, stessa fatica per giro. Poi solo la mobilità leggera dell'8 gennaio.",
+   "riscaldamento": [
+    {
+     "nome": "Gatto-cammello",
+     "nota": "a quattro zampe, arrotonda espirando e inarca inspirando",
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Affondo con rotazione",
+     "nota": "passo avanti, mano interna a terra, apri l'altro braccio al soffitto; cambia lato a metà",
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "cambio_lato": true
+    },
+    {
+     "nome": "Ponte glutei",
+     "nota": "supino, spingi sui talloni e alza il bacino",
+     "ex": "ponte_terra",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Squat lento",
+     "nota": "scendi in 3 s come per sederti e risali",
+     "ex": "squat_lento",
+     "lavoro": 40,
+     "cambio_lato": false
+    },
+    {
+     "nome": "Cerchi con le braccia",
+     "nota": "",
+     "ex": null,
+     "lavoro": 40,
+     "cambio_lato": false
+    }
+   ],
+   "blocchi": [
+    {
+     "nome": "Blocco 1 · Gambe",
+     "pausa_giri": 90,
+     "stazioni": [
+      {
+       "ex": "stacco_una_gamba",
+       "lavoro": 40,
+       "nota": "20 s per lato, una mano al muro",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "ponte_curl",
+       "lavoro": 40,
+       "nota": "con curl sulla palla",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "affondo_laterale",
+       "lavoro": 40,
+       "nota": "circa 10 ripetizioni totali, alterna",
+       "pausa": 20,
+       "cambio_lato": false
+      }
+     ]
+    },
+    {
+     "nome": "Blocco 2 · Parte alta e core",
+     "pausa_giri": 60,
+     "stazioni": [
+      {
+       "ex": "pike_terra",
+       "lavoro": 40,
+       "nota": "mani a terra; se è troppo, ancora sulla sedia",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "face_pull",
+       "lavoro": 40,
+       "nota": "elastico leggero, ancoraggio controllato",
+       "pausa": 20,
+       "cambio_lato": false
+      },
+      {
+       "ex": "plank_laterale",
+       "lavoro": 40,
+       "nota": "20 s per lato",
+       "pausa": 20,
+       "cambio_lato": true
+      },
+      {
+       "ex": "pallof",
+       "lavoro": 40,
+       "nota": "20 s per lato, circa 5 ripetizioni lente",
+       "pausa": 20,
+       "cambio_lato": true
+      }
+     ]
+    }
+   ],
+   "tabata": [
+    {
+     "ex": "pattinatore_salto",
+     "round": "round 1, 3, 5, 7"
+    },
+    {
+     "ex": "plank_tocco_spalla",
+     "round": "round 2, 4, 6, 8"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-08_M",
+   "data_iso": "2027-01-08",
+   "tipo": "M",
+   "titolo": "Seduta M · Mobilità e core leggero (opzionale)",
+   "data": "Venerdì 8 gennaio 2027",
+   "settimana": 4,
+   "giri": 2,
+   "nota": "Leggera, solo mobilità, niente forza. 2 giri. Fatica bassa, circa 4 su 10. Domenica si parte.",
+   "stazioni": [
+    {
+     "ex": "gatto_cammello",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "affondo_rotazione",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "squat_profondo",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "dead_bug",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "bird_dog",
+     "lavoro": 40,
+     "pausa": 20
+    },
+    {
+     "ex": "ponte_pausa",
+     "lavoro": 40,
+     "pausa": 20
+    }
+   ]
+  }
+ ],
+ "esercizi": {
+  "affondo_indietro": {
+   "nome": "Affondo indietro alternato",
+   "come": "Passo lungo indietro. Scendi finché il ginocchio dietro sfiora il pavimento, con le due gambe a circa 90°. Busto dritto. Risali spingendo sul piede davanti e alterna.",
+   "errori": "Passo troppo corto, ginocchio davanti che crolla verso l'interno, busto inclinato avanti, rimbalzo sul ginocchio dietro.",
+   "facile": "Mano appoggiata al muro e discesa più corta.",
+   "difficile": "Pausa di 2 s in basso.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"120.0\" y1=\"24.0\" x2=\"120.0\" y2=\"40.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.0\" y1=\"40.0\" x2=\"120.0\" y2=\"55.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.0\" y1=\"24.0\" x2=\"120.0\" y2=\"40.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"40.0\" x2=\"120.0\" y2=\"55.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"52.0\" x2=\"120.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.0\" y1=\"76.0\" x2=\"120.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"126.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.0\" y1=\"52.0\" x2=\"120.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"76.0\" x2=\"120.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"126.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"52.0\" x2=\"120.0\" y2=\"20.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"120.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"96.4\" y1=\"43.8\" x2=\"96.4\" y2=\"59.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.4\" y1=\"59.8\" x2=\"96.4\" y2=\"74.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.4\" y1=\"43.8\" x2=\"96.4\" y2=\"59.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.4\" y1=\"59.8\" x2=\"96.4\" y2=\"74.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.4\" y1=\"71.8\" x2=\"91.4\" y2=\"95.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"91.4\" y1=\"95.3\" x2=\"67.5\" y2=\"93.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"67.5\" y1=\"93.2\" x2=\"66.9\" y2=\"99.2\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.4\" y1=\"71.8\" x2=\"120.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"76.0\" x2=\"120.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"126.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.4\" y1=\"71.8\" x2=\"96.4\" y2=\"39.8\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"96.4\" cy=\"30.8\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"132.0\" y=\"74.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">90°</text><text x=\"30.0\" y=\"80.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">ginocchio</text><text x=\"30.0\" y=\"89.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">quasi a terra</text>\n<path d=\"M120.0,96.0 Q95.7,106.0 71.5,96.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"32.0\" y=\"48.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">passo lungo</text><text x=\"32.0\" y=\"59.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">indietro</text><path d=\"M134.0,48.0 Q126.2,63.5 112.4,73.8\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/></svg>"
+  },
+  "affondo_laterale": {
+   "nome": "Affondo laterale",
+   "come": "Piedi larghi, punte avanti. Sposta il peso su una gamba, porta il bacino indietro e piega quel ginocchio. L'altra gamba resta tesa, il tallone che lavora resta a terra. Spingi per tornare.",
+   "errori": "Tallone che si stacca, busto che crolla in avanti, schiena arrotondata.",
+   "facile": "Ampiezza ridotta con una mano al muro.",
+   "difficile": "Pausa di 2 s in basso.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"100.0\" y1=\"28.0\" x2=\"113.8\" y2=\"36.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"113.8\" y1=\"36.1\" x2=\"100.0\" y2=\"42.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"100.0\" y1=\"28.0\" x2=\"86.2\" y2=\"36.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"86.2\" y1=\"36.1\" x2=\"100.0\" y2=\"42.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.0\" y1=\"56.0\" x2=\"82.3\" y2=\"72.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"82.3\" y1=\"72.2\" x2=\"64.6\" y2=\"88.4\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"64.6\" y1=\"88.4\" x2=\"58.6\" y2=\"88.4\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"100.0\" y1=\"56.0\" x2=\"117.7\" y2=\"72.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"117.7\" y1=\"72.2\" x2=\"135.4\" y2=\"88.4\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"135.4\" y1=\"88.4\" x2=\"141.4\" y2=\"88.4\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.0\" y1=\"56.0\" x2=\"100.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"100.0\" cy=\"15.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"124.0\" y1=\"44.0\" x2=\"137.8\" y2=\"52.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"137.8\" y1=\"52.1\" x2=\"124.0\" y2=\"58.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"124.0\" y1=\"44.0\" x2=\"110.2\" y2=\"52.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"110.2\" y1=\"52.1\" x2=\"124.0\" y2=\"58.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"124.0\" y1=\"72.0\" x2=\"101.6\" y2=\"80.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"101.6\" y1=\"80.7\" x2=\"79.3\" y2=\"89.4\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"79.3\" y1=\"89.4\" x2=\"73.3\" y2=\"89.4\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"124.0\" y1=\"72.0\" x2=\"147.7\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"147.7\" y1=\"76.0\" x2=\"148.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"148.0\" y1=\"100.0\" x2=\"154.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"124.0\" y1=\"72.0\" x2=\"124.0\" y2=\"40.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"124.0\" cy=\"31.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"196.0\" y=\"10.0\" font-size=\"7.5\" font-weight=\"500\" fill=\"#555\" text-anchor=\"end\">vista di fronte</text><text x=\"40.0\" y=\"88.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">gamba tesa</text><text x=\"168.0\" y=\"70.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">tallone a terra</text>\n<path d=\"M106.0,52.0 Q118.0,54.5 122.0,66.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"60.0\" y=\"16.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">bacino indietro e di lato</text></svg>"
+  },
+  "affondo_rotazione": {
+   "nome": "Affondo con rotazione del busto",
+   "come": "Passo lungo avanti, mano interna a terra, ruota il busto aprendo il braccio verso il soffitto. Cambia lato a metà.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"119.4\" y1=\"53.8\" x2=\"116.2\" y2=\"69.5\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"116.2\" y1=\"69.5\" x2=\"113.2\" y2=\"84.2\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"119.4\" y1=\"53.8\" x2=\"116.2\" y2=\"69.5\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"116.2\" y1=\"69.5\" x2=\"113.2\" y2=\"84.2\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"97.4\" y1=\"71.0\" x2=\"77.0\" y2=\"83.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.0\" y1=\"83.7\" x2=\"54.5\" y2=\"92.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"54.5\" y1=\"92.0\" x2=\"56.5\" y2=\"97.6\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"97.4\" y1=\"71.0\" x2=\"120.8\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.8\" y1=\"76.0\" x2=\"120.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"126.0\" y2=\"100.2\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"97.4\" y1=\"71.0\" x2=\"122.6\" y2=\"51.3\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"129.7\" cy=\"45.8\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"119.4\" y1=\"53.8\" x2=\"119.4\" y2=\"37.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"119.4\" y1=\"37.8\" x2=\"119.4\" y2=\"22.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"119.4\" y1=\"53.8\" x2=\"116.2\" y2=\"69.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"116.2\" y1=\"69.5\" x2=\"113.2\" y2=\"84.2\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"97.4\" y1=\"71.0\" x2=\"77.0\" y2=\"83.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.0\" y1=\"83.7\" x2=\"54.5\" y2=\"92.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"54.5\" y1=\"92.0\" x2=\"56.5\" y2=\"97.6\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"97.4\" y1=\"71.0\" x2=\"120.8\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.8\" y1=\"76.0\" x2=\"120.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"126.0\" y2=\"100.2\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"97.4\" y1=\"71.0\" x2=\"122.6\" y2=\"51.3\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"129.7\" cy=\"45.8\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"48.0\" y=\"29.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">braccio al soffitto</text><text x=\"48.0\" y=\"40.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">cambia lato a metà</text>\n<path d=\"M123.2,70.2 Q134.3,48.0 125.4,24.8\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"48.0\" y=\"18.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">ruota il busto,</text></svg>"
+  },
+  "bird_dog": {
+   "nome": "Bird-dog",
+   "come": "A quattro zampe, allunga un braccio e la gamba opposta in linea con la schiena. Tieni 1 s e alterna.",
+   "errori": "Bacino che ruota.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"97.5\" width=\"182\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"104.5\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"85.0\" x2=\"104.5\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"104.5\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.5\" y1=\"85.0\" x2=\"104.5\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"132.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"98.0\" x2=\"156.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"156.0\" y1=\"98.0\" x2=\"156.0\" y2=\"104.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"132.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"98.0\" x2=\"156.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"156.0\" y1=\"98.0\" x2=\"156.0\" y2=\"104.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"100.5\" y2=\"68.3\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"91.7\" cy=\"66.7\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"104.5\" y2=\"85.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"85.0\" x2=\"104.5\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"88.5\" y2=\"67.6\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"88.5\" y1=\"67.6\" x2=\"73.6\" y2=\"66.3\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"155.9\" y2=\"71.9\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"155.9\" y1=\"71.9\" x2=\"179.8\" y2=\"69.8\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"179.8\" y1=\"69.8\" x2=\"180.3\" y2=\"75.8\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"132.0\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"98.0\" x2=\"156.0\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"156.0\" y1=\"98.0\" x2=\"156.0\" y2=\"104.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"100.5\" y2=\"68.3\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"91.7\" cy=\"66.7\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"100.0\" y=\"12.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">in linea con la schiena, tieni 1 s</text>\n<path d=\"M102.5,90.0 Q96.1,70.0 77.6,60.3\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"48.0\" y=\"30.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">braccio avanti</text><path d=\"M138.0,94.0 Q151.9,72.7 175.8,63.8\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"150.0\" y=\"30.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">gamba opposta dietro</text></svg>"
+  },
+  "dead_bug": {
+   "nome": "Dead bug",
+   "come": "Supino, braccia verso il soffitto, anche e ginocchia a 90°. Schiaccia la schiena bassa sul tappetino. Allunga un braccio dietro la testa e la gamba opposta avanti. Torna e alterna, lento.",
+   "errori": "Lombare che si inarca, movimento veloce, fiato trattenuto.",
+   "facile": "Muovi solo le gambe.",
+   "difficile": "Palla leggera tenuta tra mano e ginocchio.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"97.5\" width=\"182\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/>\n<line x1=\"84.0\" y1=\"91.0\" x2=\"84.0\" y2=\"75.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.0\" y1=\"75.0\" x2=\"84.0\" y2=\"60.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.0\" y1=\"91.0\" x2=\"84.0\" y2=\"75.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"84.0\" y1=\"75.0\" x2=\"84.0\" y2=\"60.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"91.0\" x2=\"112.0\" y2=\"67.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"112.0\" y1=\"67.0\" x2=\"136.0\" y2=\"67.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"136.0\" y1=\"67.0\" x2=\"136.0\" y2=\"61.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"112.0\" y1=\"91.0\" x2=\"112.0\" y2=\"67.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"67.0\" x2=\"136.0\" y2=\"67.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"136.0\" y1=\"67.0\" x2=\"136.0\" y2=\"61.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"91.0\" x2=\"80.0\" y2=\"91.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"71.0\" cy=\"91.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"84.0\" y1=\"91.0\" x2=\"84.0\" y2=\"75.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.0\" y1=\"75.0\" x2=\"84.0\" y2=\"60.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.0\" y1=\"91.0\" x2=\"68.1\" y2=\"89.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"68.1\" y1=\"89.1\" x2=\"53.2\" y2=\"87.2\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"91.0\" x2=\"135.8\" y2=\"88.1\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"135.8\" y1=\"88.1\" x2=\"159.6\" y2=\"85.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"159.6\" y1=\"85.2\" x2=\"158.9\" y2=\"79.2\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"112.0\" y1=\"91.0\" x2=\"112.0\" y2=\"67.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"67.0\" x2=\"136.0\" y2=\"67.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"136.0\" y1=\"67.0\" x2=\"136.0\" y2=\"61.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"91.0\" x2=\"80.0\" y2=\"91.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"71.0\" cy=\"91.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"112.0\" y=\"106.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">schiena bassa schiacciata sul tappetino</text>\n<path d=\"M80.0,62.0 Q61.5,63.7 55.2,81.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"48.0\" y=\"40.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">braccio</text><path d=\"M140.0,65.0 Q155.1,64.3 157.6,79.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"160.0\" y=\"40.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">gamba opposta</text></svg>"
+  },
+  "face_pull": {
+   "nome": "Face pull con elastico",
+   "come": "Elastico ancorato all'altezza del viso, palmi uno di fronte all'altro. Tira verso il viso aprendo i gomiti ai lati, mani verso le orecchie, chiudi le scapole 1 s. Torna lento.",
+   "errori": "Spalle alzate verso le orecchie, busto che si piega indietro, elastico troppo duro che costringe a compensare.",
+   "facile": "Elastico più leggero.",
+   "difficile": "Pausa di 3 s con le scapole chiuse.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><line x1=\"190.0\" y1=\"20.0\" x2=\"100.0\" y2=\"23.0\" stroke=\"#bdbdbd\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"190.0\" y1=\"20.0\" x2=\"72.0\" y2=\"14.0\" stroke=\"#333\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"192.0\" y1=\"4.0\" x2=\"192.0\" y2=\"100.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><circle cx=\"190\" cy=\"20\" r=\"2.5\" fill=\"#333\"/>\n<line x1=\"70.0\" y1=\"24.0\" x2=\"85.4\" y2=\"19.6\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"85.4\" y1=\"19.6\" x2=\"100.0\" y2=\"23.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"24.0\" x2=\"85.4\" y2=\"19.6\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"85.4\" y1=\"19.6\" x2=\"100.0\" y2=\"23.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"52.0\" x2=\"70.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"76.0\" x2=\"70.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"100.0\" x2=\"76.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"52.0\" x2=\"70.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"76.0\" x2=\"70.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"100.0\" x2=\"76.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"52.0\" x2=\"70.0\" y2=\"20.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"70.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"70.0\" y1=\"24.0\" x2=\"85.6\" y2=\"20.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"85.6\" y1=\"20.4\" x2=\"72.0\" y2=\"14.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"24.0\" x2=\"85.6\" y2=\"20.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"85.6\" y1=\"20.4\" x2=\"72.0\" y2=\"14.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"52.0\" x2=\"70.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"76.0\" x2=\"70.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"100.0\" x2=\"76.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"52.0\" x2=\"70.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"76.0\" x2=\"70.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"100.0\" x2=\"76.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"70.0\" y1=\"52.0\" x2=\"70.0\" y2=\"20.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"70.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"128.0\" y=\"70.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">gomiti alti e aperti,</text><text x=\"128.0\" y=\"80.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">chiudi le scapole 1 s</text>\n<path d=\"M102.0,31.0 Q88.3,33.3 78.0,24.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"128.0\" y=\"58.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">mani verso le orecchie</text></svg>"
+  },
+  "gatto_cammello": {
+   "nome": "Gatto-cammello",
+   "come": "A quattro zampe, arrotonda la schiena espirando e poi inarcala inspirando. Movimento lento.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"20\" y=\"97.5\" width=\"160\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"104.5\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"85.0\" x2=\"104.5\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"104.5\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.5\" y1=\"85.0\" x2=\"104.5\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"132.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"98.0\" x2=\"156.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"156.0\" y1=\"98.0\" x2=\"156.0\" y2=\"104.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"132.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"98.0\" x2=\"156.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"156.0\" y1=\"98.0\" x2=\"156.0\" y2=\"104.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<path d=\"M132.0,74.0 Q115.2,77.0 100.5,68.3\" fill=\"none\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\"/>\n<circle cx=\"91.7\" cy=\"66.7\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"104.5\" y2=\"85.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"85.0\" x2=\"104.5\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.5\" y1=\"69.0\" x2=\"104.5\" y2=\"85.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.5\" y1=\"85.0\" x2=\"104.5\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"132.0\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"98.0\" x2=\"156.0\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"156.0\" y1=\"98.0\" x2=\"156.0\" y2=\"104.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"74.0\" x2=\"132.0\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"98.0\" x2=\"156.0\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"156.0\" y1=\"98.0\" x2=\"156.0\" y2=\"104.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<path d=\"M132.0,74.0 Q118.0,61.3 100.5,68.3\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\"/>\n<circle cx=\"91.7\" cy=\"66.7\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"70.0\" y=\"16.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">espira: schiena arrotondata</text><text x=\"70.0\" y=\"27.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#777\" text-anchor=\"middle\">inspira: schiena inarcata</text>\n</svg>"
+  },
+  "mountain_climber": {
+   "nome": "Mountain climber",
+   "come": "Plank con le mani a terra. Porta alternate le ginocchia verso il petto, con il bacino basso.",
+   "errori": "Bacino che sale, spalle che vanno indietro.",
+   "facile": "Mani su un piano alto.",
+   "difficile": "Non indicata nella scheda.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"52.0\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"85.0\" x2=\"52.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"52.0\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"52.0\" y1=\"85.0\" x2=\"52.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"99.7\" y2=\"89.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"99.7\" y1=\"89.7\" x2=\"121.7\" y2=\"99.3\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"121.7\" y1=\"99.3\" x2=\"115.7\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"99.7\" y2=\"89.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"99.7\" y1=\"89.7\" x2=\"121.7\" y2=\"99.3\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"121.7\" y1=\"99.3\" x2=\"115.7\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"48.3\" y2=\"67.4\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"40.1\" cy=\"63.8\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"52.0\" y2=\"85.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"85.0\" x2=\"52.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"52.0\" y2=\"85.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"52.0\" y1=\"85.0\" x2=\"52.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"99.7\" y2=\"89.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"99.7\" y1=\"89.7\" x2=\"121.7\" y2=\"99.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"121.7\" y1=\"99.3\" x2=\"115.7\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"59.3\" y2=\"95.6\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"59.3\" y1=\"95.6\" x2=\"67.5\" y2=\"118.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"67.5\" y1=\"118.2\" x2=\"61.5\" y2=\"118.8\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"48.3\" y2=\"67.4\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"40.1\" cy=\"63.8\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"120.0\" y=\"34.0\" font-size=\"8\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">ginocchio al petto, alterna</text><text x=\"120.0\" y=\"46.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">bacino basso, mani sotto le spalle</text>\n<path d=\"M101.7,96.7 Q81.1,93.7 62.3,102.6\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/></svg>"
+  },
+  "pallof": {
+   "nome": "Pallof press con elastico",
+   "come": "Elastico ancorato di lato all'altezza del petto. In piedi di fianco, mani al petto: spingi le braccia avanti e resisti alla rotazione. Tieni 1 s e torna.",
+   "errori": "Busto che ruota verso l'ancoraggio, fianchi che si spostano, elastico che trascina le braccia.",
+   "facile": "Elastico più leggero.",
+   "difficile": "Pausa di 3 s a braccia tese.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"8.0\" y1=\"10.0\" x2=\"8.0\" y2=\"98.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"12\" cy=\"56\" r=\"2.5\" fill=\"#333\"/>\n<line x1=\"12.0\" y1=\"56.0\" x2=\"110.0\" y2=\"58.0\" stroke=\"#bdbdbd\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"93.0\" y1=\"46.0\" x2=\"110.0\" y2=\"58.0\" stroke=\"#b4b4b4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"127.0\" y1=\"46.0\" x2=\"110.0\" y2=\"58.0\" stroke=\"#b4b4b4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"12.0\" y1=\"56.0\" x2=\"110.0\" y2=\"90.0\" stroke=\"#333\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"93.0\" y1=\"46.0\" x2=\"110.0\" y2=\"90.0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"127.0\" y1=\"46.0\" x2=\"110.0\" y2=\"90.0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<ellipse cx=\"110\" cy=\"46\" rx=\"20\" ry=\"6.5\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.6\"/>\n<circle cx=\"110\" cy=\"46\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.6\"/>\n<path d=\"M107,52 L110,55 L113,52\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.4\"/>\n<path d=\"M118.0,60.0 Q118.0,74.0 118.0,88.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/>\n<text x=\"154.0\" y=\"78.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">spingi avanti</text>\n<text x=\"154.0\" y=\"89.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">e tieni 1 s</text>\n<text x=\"60.0\" y=\"18.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">il busto non ruota</text>\n<text x=\"60.0\" y=\"28.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">verso l'elastico</text>\n<text x=\"196.0\" y=\"10.0\" font-size=\"7.5\" font-weight=\"500\" fill=\"#555\" text-anchor=\"end\">vista dall'alto</text></svg>"
+  },
+  "pattinatore": {
+   "nome": "Pattinatore, senza salto",
+   "come": "Passo laterale lungo su una gamba, l'altra dietro, busto poco inclinato avanti. Tocca il piede con la mano opposta.",
+   "errori": "Non indicati nella scheda.",
+   "facile": "È già la versione facile.",
+   "difficile": "Salto basso (dalla settimana 3).",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"58.0\" y1=\"36.0\" x2=\"72.0\" y2=\"46.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"72.0\" y1=\"46.0\" x2=\"86.0\" y2=\"38.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"58.0\" y1=\"36.0\" x2=\"44.0\" y2=\"58.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"44.0\" y1=\"58.0\" x2=\"34.0\" y2=\"80.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"54.0\" y1=\"63.0\" x2=\"44.0\" y2=\"80.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"44.0\" y1=\"80.0\" x2=\"29.0\" y2=\"92.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"29.0\" y1=\"92.0\" x2=\"24.0\" y2=\"96.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"54.0\" y1=\"63.0\" x2=\"43.0\" y2=\"80.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"43.0\" y1=\"80.0\" x2=\"50.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"50.0\" y1=\"100.0\" x2=\"43.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"54.0\" y1=\"63.0\" x2=\"59.0\" y2=\"32.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"60.0\" cy=\"23.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"142.0\" y1=\"36.0\" x2=\"128.0\" y2=\"46.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"128.0\" y1=\"46.0\" x2=\"114.0\" y2=\"38.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"142.0\" y1=\"36.0\" x2=\"156.0\" y2=\"58.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"156.0\" y1=\"58.0\" x2=\"166.0\" y2=\"80.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"146.0\" y1=\"63.0\" x2=\"156.0\" y2=\"80.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"156.0\" y1=\"80.0\" x2=\"171.0\" y2=\"92.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"171.0\" y1=\"92.0\" x2=\"176.0\" y2=\"96.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"146.0\" y1=\"63.0\" x2=\"157.0\" y2=\"80.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"157.0\" y1=\"80.0\" x2=\"150.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"150.0\" y1=\"100.0\" x2=\"157.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"146.0\" y1=\"63.0\" x2=\"141.0\" y2=\"32.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"140.0\" cy=\"23.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"196.0\" y=\"10.0\" font-size=\"7.5\" font-weight=\"500\" fill=\"#555\" text-anchor=\"end\">vista di fronte</text><text x=\"100.0\" y=\"107.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">mano opposta verso il piede d'appoggio</text>\n<path d=\"M76.0,58.0 Q100.0,60.0 124.0,58.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"100.0\" y=\"80.0\" font-size=\"8\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">passo laterale</text><text x=\"100.0\" y=\"90.0\" font-size=\"8\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">lungo</text></svg>"
+  },
+  "pattinatore_salto": {
+   "nome": "Pattinatore, salto basso",
+   "come": "Salto basso di lato su una gamba, l'altra dietro, busto poco inclinato avanti, mano opposta verso il piede. Atterra morbido, prima la punta e poi il tallone.",
+   "errori": "Non indicati nella scheda.",
+   "facile": "Senza salto, come nelle settimane 1-2.",
+   "difficile": "Non indicata nella scheda.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"58.0\" y1=\"36.0\" x2=\"72.0\" y2=\"46.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"72.0\" y1=\"46.0\" x2=\"86.0\" y2=\"38.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"58.0\" y1=\"36.0\" x2=\"44.0\" y2=\"58.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"44.0\" y1=\"58.0\" x2=\"34.0\" y2=\"80.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"54.0\" y1=\"63.0\" x2=\"44.0\" y2=\"80.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"44.0\" y1=\"80.0\" x2=\"29.0\" y2=\"92.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"29.0\" y1=\"92.0\" x2=\"24.0\" y2=\"96.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"54.0\" y1=\"63.0\" x2=\"43.0\" y2=\"80.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"43.0\" y1=\"80.0\" x2=\"50.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"50.0\" y1=\"100.0\" x2=\"43.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"54.0\" y1=\"63.0\" x2=\"59.0\" y2=\"32.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"60.0\" cy=\"23.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"142.0\" y1=\"36.0\" x2=\"128.0\" y2=\"46.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"128.0\" y1=\"46.0\" x2=\"114.0\" y2=\"38.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"142.0\" y1=\"36.0\" x2=\"156.0\" y2=\"58.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"156.0\" y1=\"58.0\" x2=\"166.0\" y2=\"80.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"146.0\" y1=\"63.0\" x2=\"156.0\" y2=\"80.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"156.0\" y1=\"80.0\" x2=\"171.0\" y2=\"92.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"171.0\" y1=\"92.0\" x2=\"176.0\" y2=\"96.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"146.0\" y1=\"63.0\" x2=\"157.0\" y2=\"80.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"157.0\" y1=\"80.0\" x2=\"150.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"150.0\" y1=\"100.0\" x2=\"157.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"146.0\" y1=\"63.0\" x2=\"141.0\" y2=\"32.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"140.0\" cy=\"23.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"196.0\" y=\"10.0\" font-size=\"7.5\" font-weight=\"500\" fill=\"#555\" text-anchor=\"end\">vista di fronte</text><text x=\"100.0\" y=\"107.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">mano opposta verso il piede d'appoggio</text>\n<path d=\"M76.0,58.0 Q100.0,70.0 124.0,58.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"100.0\" y=\"80.0\" font-size=\"8\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">salto basso di</text><text x=\"100.0\" y=\"90.0\" font-size=\"8\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">lato</text></svg>"
+  },
+  "piegamento_basso": {
+   "nome": "Piegamento, piano basso",
+   "come": "Mani su un piano più basso del tavolo (sedia stabile contro il muro) o a terra. Corpo in linea, gomiti a circa 45° dal busto. Scendi in 2 s e spingi.",
+   "errori": "Bacino che cede o sale, testa che cade avanti, gomiti molto larghi (a T), mezze ripetizioni.",
+   "facile": "Mani sul tavolo, come nella settimana 1, o ginocchia a terra.",
+   "difficile": "Mani a terra, discesa in 4 s.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><line x1=\"124.0\" y1=\"78.0\" x2=\"150.0\" y2=\"78.0\" stroke=\"#555\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"126.0\" y1=\"78.0\" x2=\"126.0\" y2=\"100.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"148.0\" y1=\"78.0\" x2=\"148.0\" y2=\"100.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"125.0\" y1=\"78.0\" x2=\"125.0\" y2=\"48.0\" stroke=\"#555\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"124.5\" y1=\"49.2\" x2=\"128.0\" y2=\"64.8\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"128.0\" y1=\"64.8\" x2=\"138.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"124.5\" y1=\"49.2\" x2=\"128.0\" y2=\"64.8\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"128.0\" y1=\"64.8\" x2=\"138.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"103.7\" y1=\"67.9\" x2=\"85.8\" y2=\"84.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"85.8\" y1=\"84.0\" x2=\"68.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"68.0\" y1=\"100.0\" x2=\"72.0\" y2=\"104.5\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"103.7\" y1=\"67.9\" x2=\"85.8\" y2=\"84.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"85.8\" y1=\"84.0\" x2=\"68.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"68.0\" y1=\"100.0\" x2=\"72.0\" y2=\"104.5\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"103.7\" y1=\"67.9\" x2=\"127.5\" y2=\"46.5\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"134.2\" cy=\"40.5\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"134.6\" y1=\"63.4\" x2=\"123.1\" y2=\"74.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"123.1\" y1=\"74.5\" x2=\"138.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"134.6\" y1=\"63.4\" x2=\"123.1\" y2=\"74.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"123.1\" y1=\"74.5\" x2=\"138.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"110.1\" y1=\"76.9\" x2=\"89.0\" y2=\"88.5\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.0\" y1=\"88.5\" x2=\"68.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"68.0\" y1=\"100.0\" x2=\"70.9\" y2=\"105.3\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"110.1\" y1=\"76.9\" x2=\"89.0\" y2=\"88.5\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"89.0\" y1=\"88.5\" x2=\"68.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"68.0\" y1=\"100.0\" x2=\"70.9\" y2=\"105.3\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"110.1\" y1=\"76.9\" x2=\"138.1\" y2=\"61.5\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"146.0\" cy=\"57.2\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"60.0\" y=\"30.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">piano più basso,</text><text x=\"60.0\" y=\"40.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">o mani a terra</text>\n<path d=\"M123.5,34.5 Q133.1,40.4 134.1,51.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"150.0\" y=\"16.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">petto verso il bordo</text></svg>"
+  },
+  "piegamento_inclinato": {
+   "nome": "Piegamento inclinato",
+   "come": "Mani su un tavolo stabile, poco più larghe delle spalle. Corpo in linea, glutei e addome contratti. Gomiti a circa 45° dal busto, scendi in 2 s col petto verso il bordo e spingi.",
+   "errori": "Bacino che cede o sale, testa che cade avanti, gomiti molto larghi (a T), mezze ripetizioni.",
+   "facile": "Mani su un piano più alto, o ginocchia a terra.",
+   "difficile": "Mani a terra, discesa in 4 s.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"128\" y=\"62\" width=\"62\" height=\"3.5\" fill=\"#cfcfcf\" stroke=\"#555\" stroke-width=\"0.8\"/><line x1=\"132.0\" y1=\"65.5\" x2=\"132.0\" y2=\"100.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"186.0\" y1=\"65.5\" x2=\"186.0\" y2=\"100.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"112.6\" y1=\"45.1\" x2=\"124.2\" y2=\"56.2\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"124.2\" y1=\"56.2\" x2=\"138.0\" y2=\"62.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"112.6\" y1=\"45.1\" x2=\"124.2\" y2=\"56.2\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"124.2\" y1=\"56.2\" x2=\"138.0\" y2=\"62.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"93.2\" y1=\"65.3\" x2=\"76.6\" y2=\"82.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"76.6\" y1=\"82.7\" x2=\"60.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"60.0\" y1=\"100.0\" x2=\"64.3\" y2=\"104.2\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"93.2\" y1=\"65.3\" x2=\"76.6\" y2=\"82.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"76.6\" y1=\"82.7\" x2=\"60.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"60.0\" y1=\"100.0\" x2=\"64.3\" y2=\"104.2\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"93.2\" y1=\"65.3\" x2=\"115.4\" y2=\"42.2\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"121.6\" cy=\"35.7\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"125.1\" y1=\"60.7\" x2=\"131.3\" y2=\"75.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"131.3\" y1=\"75.4\" x2=\"138.0\" y2=\"62.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"125.1\" y1=\"60.7\" x2=\"131.3\" y2=\"75.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"131.3\" y1=\"75.4\" x2=\"138.0\" y2=\"62.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"101.1\" y1=\"75.2\" x2=\"80.5\" y2=\"87.6\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.5\" y1=\"87.6\" x2=\"60.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"60.0\" y1=\"100.0\" x2=\"63.1\" y2=\"105.1\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"101.1\" y1=\"75.2\" x2=\"80.5\" y2=\"87.6\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.5\" y1=\"87.6\" x2=\"60.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"60.0\" y1=\"100.0\" x2=\"63.1\" y2=\"105.1\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"101.1\" y1=\"75.2\" x2=\"128.5\" y2=\"58.7\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"136.2\" cy=\"54.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"40.0\" y=\"30.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">corpo</text><text x=\"40.0\" y=\"40.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">in linea</text>\n<path d=\"M111.4,30.2 Q122.0,36.5 124.5,48.7\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"150.0\" y=\"22.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">petto verso il tavolo</text></svg>"
+  },
+  "pike_sedia": {
+   "nome": "Pike push-up, mani in alto",
+   "come": "Mani su una sedia o un tavolo stabile, piedi a terra, bacino alto a V rovesciata. Piega i gomiti portando la testa verso le mani e spingi per tornare.",
+   "errori": "Gomiti troppo larghi, schiena arrotondata, bacino che scende invece di restare alto.",
+   "facile": "Mani su un piano ancora più alto.",
+   "difficile": "Mani a terra; poi piedi su una sedia.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><line x1=\"70.0\" y1=\"76.0\" x2=\"96.0\" y2=\"76.0\" stroke=\"#555\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"72.0\" y1=\"76.0\" x2=\"72.0\" y2=\"100.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"94.0\" y1=\"76.0\" x2=\"94.0\" y2=\"100.0\" stroke=\"#555\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"71.0\" y1=\"76.0\" x2=\"71.0\" y2=\"46.0\" stroke=\"#555\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"102.1\" y1=\"51.7\" x2=\"94.6\" y2=\"65.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"94.6\" y1=\"65.9\" x2=\"82.0\" y2=\"74.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"102.1\" y1=\"51.7\" x2=\"94.6\" y2=\"65.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"94.6\" y1=\"65.9\" x2=\"82.0\" y2=\"74.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"130.0\" y1=\"54.0\" x2=\"137.9\" y2=\"76.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"137.9\" y1=\"76.7\" x2=\"145.8\" y2=\"99.3\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"145.8\" y1=\"99.3\" x2=\"140.6\" y2=\"96.3\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"130.0\" y1=\"54.0\" x2=\"137.9\" y2=\"76.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"137.9\" y1=\"76.7\" x2=\"145.8\" y2=\"99.3\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"145.8\" y1=\"99.3\" x2=\"140.6\" y2=\"96.3\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"130.0\" y1=\"54.0\" x2=\"98.1\" y2=\"51.4\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"89.1\" cy=\"50.7\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"94.1\" y1=\"60.7\" x2=\"96.8\" y2=\"76.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.8\" y1=\"76.5\" x2=\"82.0\" y2=\"74.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"94.1\" y1=\"60.7\" x2=\"96.8\" y2=\"76.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.8\" y1=\"76.5\" x2=\"82.0\" y2=\"74.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"122.0\" y1=\"58.0\" x2=\"133.9\" y2=\"78.8\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"133.9\" y1=\"78.8\" x2=\"145.8\" y2=\"99.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"145.8\" y1=\"99.7\" x2=\"140.6\" y2=\"96.7\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"122.0\" y1=\"58.0\" x2=\"133.9\" y2=\"78.8\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"133.9\" y1=\"78.8\" x2=\"145.8\" y2=\"99.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"145.8\" y1=\"99.7\" x2=\"140.6\" y2=\"96.7\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"122.0\" y1=\"58.0\" x2=\"90.1\" y2=\"61.1\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"81.2\" cy=\"62.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"60.0\" y=\"18.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">mani su una sedia stabile</text><text x=\"150.0\" y=\"20.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">bacino alto, a V</text>\n<path d=\"M79.1,48.7 Q69.8,53.5 71.2,64.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"4.0\" y=\"34.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"start\">testa verso</text><text x=\"4.0\" y=\"44.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"start\">le mani</text></svg>"
+  },
+  "pike_terra": {
+   "nome": "Pike push-up",
+   "come": "Mani e piedi a terra, bacino alto a V rovesciata, mani larghe come le spalle. Piega i gomiti portando la testa tra le mani e spingi per tornare.",
+   "errori": "Gomiti troppo larghi, schiena arrotondata, bacino che scende invece di restare alto.",
+   "facile": "Mani su un piano alto.",
+   "difficile": "Piedi su una sedia.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"87.1\" y1=\"70.9\" x2=\"87.2\" y2=\"86.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"87.2\" y1=\"86.9\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"87.1\" y1=\"70.9\" x2=\"87.2\" y2=\"86.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"87.2\" y1=\"86.9\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"58.0\" x2=\"116.7\" y2=\"81.5\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"116.7\" y1=\"81.5\" x2=\"132.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"132.0\" y1=\"100.0\" x2=\"126.8\" y2=\"97.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"112.0\" y1=\"58.0\" x2=\"116.7\" y2=\"81.5\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"116.7\" y1=\"81.5\" x2=\"132.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"132.0\" y1=\"100.0\" x2=\"126.8\" y2=\"97.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.0\" y1=\"58.0\" x2=\"83.6\" y2=\"72.7\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"75.6\" cy=\"76.8\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"85.1\" y1=\"80.7\" x2=\"93.8\" y2=\"94.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"93.8\" y1=\"94.1\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"85.1\" y1=\"80.7\" x2=\"93.8\" y2=\"94.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"93.8\" y1=\"94.1\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.0\" y1=\"60.0\" x2=\"117.8\" y2=\"79.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"117.8\" y1=\"79.7\" x2=\"131.5\" y2=\"99.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"131.5\" y1=\"99.3\" x2=\"126.3\" y2=\"96.3\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.0\" y1=\"60.0\" x2=\"117.8\" y2=\"79.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"117.8\" y1=\"79.7\" x2=\"131.5\" y2=\"99.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"131.5\" y1=\"99.3\" x2=\"126.3\" y2=\"96.3\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.0\" y1=\"60.0\" x2=\"82.4\" y2=\"83.6\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"76.3\" cy=\"90.3\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"60.0\" y=\"18.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">mani a terra</text><text x=\"150.0\" y=\"20.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">bacino alto, a V</text>\n<path d=\"M65.6,74.8 Q60.0,83.8 66.3,92.3\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"4.0\" y=\"34.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"start\">testa verso</text><text x=\"4.0\" y=\"44.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"start\">le mani</text></svg>"
+  },
+  "plank": {
+   "nome": "Plank su avambracci",
+   "come": "Gomiti sotto le spalle, corpo in linea, glutei e addome contratti, sguardo tra le mani. Respira normalmente.",
+   "errori": "Bacino troppo alto o troppo basso, lombare incavata, spalle che affondano, fiato trattenuto.",
+   "facile": "Ginocchia a terra, o mani su un piano alto.",
+   "difficile": "Avambracci sulla palla.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"10\" y=\"97.5\" width=\"180\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/>\n<line x1=\"103.3\" y1=\"82.5\" x2=\"103.3\" y2=\"98.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"103.3\" y1=\"98.5\" x2=\"88.3\" y2=\"98.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"103.3\" y1=\"82.5\" x2=\"103.3\" y2=\"98.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"103.3\" y1=\"98.5\" x2=\"88.3\" y2=\"98.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"130.7\" y1=\"88.3\" x2=\"154.2\" y2=\"93.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"154.2\" y1=\"93.2\" x2=\"177.7\" y2=\"98.1\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"177.7\" y1=\"98.1\" x2=\"172.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"130.7\" y1=\"88.3\" x2=\"154.2\" y2=\"93.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"154.2\" y1=\"93.2\" x2=\"177.7\" y2=\"98.1\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"177.7\" y1=\"98.1\" x2=\"172.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"130.7\" y1=\"88.3\" x2=\"99.4\" y2=\"81.7\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"90.6\" cy=\"79.8\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<line x1=\"82.6\" y1=\"79.8\" x2=\"185.7\" y2=\"98.1\" stroke=\"#777\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-opacity=\"1.0\" stroke-dasharray=\"3 3\"/><text x=\"100.0\" y=\"30.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">fermo 30 s, respira</text><text x=\"100.0\" y=\"42.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">gomiti sotto le spalle, corpo in linea</text>\n</svg>"
+  },
+  "plank_laterale": {
+   "nome": "Plank laterale",
+   "come": "Su un avambraccio, gomito sotto la spalla, piedi uno sull'altro o sfalsati. Alza il bacino in linea con spalle e caviglie.",
+   "errori": "Bacino che cade, spalla che affonda, busto che ruota avanti o indietro.",
+   "facile": "Ginocchia piegate a terra.",
+   "difficile": "Gamba superiore alzata.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"10\" y=\"97.5\" width=\"180\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/>\n<line x1=\"48.0\" y1=\"82.0\" x2=\"63.8\" y2=\"79.8\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"63.8\" y1=\"79.8\" x2=\"73.8\" y2=\"91.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"48.0\" y1=\"82.0\" x2=\"32.0\" y2=\"83.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"32.0\" y1=\"83.1\" x2=\"34.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"72.8\" y1=\"95.0\" x2=\"96.7\" y2=\"97.4\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"96.7\" y1=\"97.4\" x2=\"120.6\" y2=\"99.9\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"120.6\" y1=\"99.9\" x2=\"126.6\" y2=\"99.9\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"72.8\" y1=\"95.0\" x2=\"96.7\" y2=\"97.4\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.7\" y1=\"97.4\" x2=\"120.6\" y2=\"99.9\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.6\" y1=\"99.9\" x2=\"126.6\" y2=\"99.9\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"72.8\" y1=\"95.0\" x2=\"44.5\" y2=\"80.1\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"36.5\" cy=\"76.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"48.0\" y1=\"82.0\" x2=\"63.2\" y2=\"77.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"63.2\" y1=\"77.1\" x2=\"76.2\" y2=\"84.6\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"48.0\" y1=\"82.0\" x2=\"32.0\" y2=\"83.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"32.0\" y1=\"83.1\" x2=\"34.0\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"75.2\" y1=\"88.6\" x2=\"98.5\" y2=\"94.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"98.5\" y1=\"94.3\" x2=\"121.8\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"121.8\" y1=\"100.0\" x2=\"127.8\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"75.2\" y1=\"88.6\" x2=\"98.5\" y2=\"94.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"98.5\" y1=\"94.3\" x2=\"121.8\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"121.8\" y1=\"100.0\" x2=\"127.8\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"75.2\" y1=\"88.6\" x2=\"44.1\" y2=\"81.1\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"35.4\" cy=\"78.9\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"196.0\" y=\"10.0\" font-size=\"7.5\" font-weight=\"500\" fill=\"#555\" text-anchor=\"end\">vista di fronte</text><text x=\"100.0\" y=\"24.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">spalle, bacino e caviglie in linea</text>\n<path d=\"M74.8,97.0 Q70.1,88.8 77.2,82.6\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"100.0\" y=\"60.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">alza il bacino</text></svg>"
+  },
+  "plank_tocco_spalla": {
+   "nome": "Plank con tocco spalla",
+   "come": "Plank alto con i piedi larghi. Tocca la spalla opposta con una mano senza muovere il bacino, poi alterna.",
+   "errori": "Non indicati nella scheda (il punto chiave è il bacino fermo).",
+   "facile": "Ginocchia a terra.",
+   "difficile": "Non indicata nella scheda.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"52.0\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"85.0\" x2=\"52.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"52.0\" y2=\"85.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"52.0\" y1=\"85.0\" x2=\"52.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"99.7\" y2=\"89.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"99.7\" y1=\"89.7\" x2=\"121.7\" y2=\"99.3\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"121.7\" y1=\"99.3\" x2=\"115.7\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"99.7\" y2=\"89.7\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"99.7\" y1=\"89.7\" x2=\"121.7\" y2=\"99.3\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"121.7\" y1=\"99.3\" x2=\"115.7\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"48.3\" y2=\"67.4\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"40.1\" cy=\"63.8\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"52.0\" y2=\"85.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"85.0\" x2=\"52.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"52.0\" y1=\"69.0\" x2=\"46.7\" y2=\"53.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"46.7\" y1=\"53.9\" x2=\"54.0\" y2=\"67.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"99.7\" y2=\"89.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"99.7\" y1=\"89.7\" x2=\"121.7\" y2=\"99.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"121.7\" y1=\"99.3\" x2=\"115.7\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"99.7\" y2=\"89.7\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"99.7\" y1=\"89.7\" x2=\"121.7\" y2=\"99.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"121.7\" y1=\"99.3\" x2=\"115.7\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.7\" y1=\"80.2\" x2=\"48.3\" y2=\"67.4\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"40.1\" cy=\"63.8\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"118.0\" y=\"42.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">bacino fermo, piedi larghi</text>\n<path d=\"M46.0,96.0 Q38.0,82.5 46.0,69.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"118.0\" y=\"30.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">tocca la spalla opposta</text></svg>"
+  },
+  "ponte_curl": {
+   "nome": "Ponte con curl sulla palla",
+   "come": "Dal ponte con i talloni sulla palla, fai rotolare la palla verso i glutei e poi riallungala, tenendo il bacino sempre alto.",
+   "errori": "Schiena troppo inarcata, spinta sulle punte, ginocchia che si aprono, bacino che cede nel curl.",
+   "facile": "Ponte a terra (o talloni sulla palla senza curl).",
+   "difficile": "Una gamba sola.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"97.5\" width=\"182\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/><circle cx=\"178\" cy=\"87\" r=\"13\" fill=\"none\" stroke=\"#b4b4b4\" stroke-width=\"1.2\"/><circle cx=\"148\" cy=\"87\" r=\"13\" fill=\"#e4e4e4\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"107.8\" y1=\"95.0\" x2=\"123.0\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"123.0\" y1=\"90.1\" x2=\"135.8\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"107.8\" y1=\"95.0\" x2=\"123.0\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"123.0\" y1=\"90.1\" x2=\"135.8\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"130.0\" y1=\"78.0\" x2=\"152.6\" y2=\"69.8\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"152.6\" y1=\"69.8\" x2=\"176.0\" y2=\"75.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"176.0\" y1=\"75.0\" x2=\"177.3\" y2=\"69.1\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"130.0\" y1=\"78.0\" x2=\"152.6\" y2=\"69.8\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"152.6\" y1=\"69.8\" x2=\"176.0\" y2=\"75.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"176.0\" y1=\"75.0\" x2=\"177.3\" y2=\"69.1\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"130.0\" y1=\"78.0\" x2=\"103.8\" y2=\"94.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"94.8\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"96.7\" y1=\"95.0\" x2=\"111.9\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"111.9\" y1=\"90.1\" x2=\"124.7\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.7\" y1=\"95.0\" x2=\"111.9\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"111.9\" y1=\"90.1\" x2=\"124.7\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"114.0\" y1=\"73.0\" x2=\"131.1\" y2=\"56.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"131.1\" y1=\"56.2\" x2=\"146.0\" y2=\"75.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"146.0\" y1=\"75.0\" x2=\"150.7\" y2=\"71.3\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"114.0\" y1=\"73.0\" x2=\"131.1\" y2=\"56.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"131.1\" y1=\"56.2\" x2=\"146.0\" y2=\"75.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"146.0\" y1=\"75.0\" x2=\"150.7\" y2=\"71.3\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"114.0\" y1=\"73.0\" x2=\"92.7\" y2=\"94.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"83.7\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"100.0\" y=\"22.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">bacino sempre alto:</text><text x=\"100.0\" y=\"33.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">rotola la palla verso i glutei e riallunga</text>\n<path d=\"M176.0,68.0 Q163.0,62.0 150.0,68.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/></svg>"
+  },
+  "ponte_palla": {
+   "nome": "Ponte glutei, talloni sulla palla",
+   "come": "Supino, talloni sulla palla, ginocchia a 90°. Spingi sui talloni e alza il bacino in linea con spalle e ginocchia. Stringi 1 s, scendi in 2 s.",
+   "errori": "Schiena troppo inarcata, spinta sulle punte, ginocchia che si aprono.",
+   "facile": "Ponte a terra.",
+   "difficile": "Una gamba sola.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"97.5\" width=\"176\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/><circle cx=\"152\" cy=\"87\" r=\"13\" fill=\"#e4e4e4\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"70.0\" y1=\"95.0\" x2=\"85.2\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"85.2\" y1=\"90.1\" x2=\"98.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"70.0\" y1=\"95.0\" x2=\"85.2\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"85.2\" y1=\"90.1\" x2=\"98.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"98.0\" y1=\"95.0\" x2=\"120.4\" y2=\"86.4\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.4\" y1=\"86.4\" x2=\"142.8\" y2=\"77.8\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"142.8\" y1=\"77.8\" x2=\"140.6\" y2=\"72.2\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"98.0\" y1=\"95.0\" x2=\"120.4\" y2=\"86.4\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.4\" y1=\"86.4\" x2=\"142.8\" y2=\"77.8\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"142.8\" y1=\"77.8\" x2=\"140.6\" y2=\"72.2\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"98.0\" y1=\"95.0\" x2=\"66.0\" y2=\"94.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"57.0\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"84.4\" y1=\"95.0\" x2=\"99.6\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"99.6\" y1=\"90.1\" x2=\"112.4\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.4\" y1=\"95.0\" x2=\"99.6\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"99.6\" y1=\"90.1\" x2=\"112.4\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.0\" y1=\"75.0\" x2=\"127.0\" y2=\"68.1\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"127.0\" y1=\"68.1\" x2=\"150.0\" y2=\"75.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"150.0\" y1=\"75.0\" x2=\"151.7\" y2=\"69.2\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.0\" y1=\"75.0\" x2=\"127.0\" y2=\"68.1\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"127.0\" y1=\"68.1\" x2=\"150.0\" y2=\"75.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"150.0\" y1=\"75.0\" x2=\"151.7\" y2=\"69.2\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.0\" y1=\"75.0\" x2=\"80.4\" y2=\"94.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"71.4\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"150.0\" y=\"30.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">talloni sulla palla</text><text x=\"150.0\" y=\"41.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">stringi i glutei 1 s</text>\n<path d=\"M96.0,89.0 Q99.0,78.0 102.0,67.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/></svg>"
+  },
+  "ponte_pausa": {
+   "nome": "Ponte glutei con pausa",
+   "come": "Come il ponte glutei a terra, ma resta 3 s in alto stringendo i glutei, poi scendi in 2 s.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"97.5\" width=\"176\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/>\n<line x1=\"72.0\" y1=\"95.0\" x2=\"87.2\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"87.2\" y1=\"90.1\" x2=\"100.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"72.0\" y1=\"95.0\" x2=\"87.2\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"87.2\" y1=\"90.1\" x2=\"100.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.0\" y1=\"95.0\" x2=\"122.3\" y2=\"86.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"122.3\" y1=\"86.2\" x2=\"142.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"145.4\" y2=\"95.1\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"100.0\" y1=\"95.0\" x2=\"122.3\" y2=\"86.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"122.3\" y1=\"86.2\" x2=\"142.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"145.4\" y2=\"95.1\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.0\" y1=\"95.0\" x2=\"68.0\" y2=\"94.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"59.0\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"81.8\" y1=\"95.0\" x2=\"97.0\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"97.0\" y1=\"90.1\" x2=\"109.8\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"81.8\" y1=\"95.0\" x2=\"97.0\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"97.0\" y1=\"90.1\" x2=\"109.8\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"106.0\" y1=\"81.0\" x2=\"129.9\" y2=\"79.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"129.9\" y1=\"79.3\" x2=\"142.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"147.2\" y2=\"97.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"106.0\" y1=\"81.0\" x2=\"129.9\" y2=\"79.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"129.9\" y1=\"79.3\" x2=\"142.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"147.2\" y2=\"97.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"106.0\" y1=\"81.0\" x2=\"77.8\" y2=\"94.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"68.8\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"150.0\" y=\"30.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">3 s fermo in alto</text>\n<path d=\"M98.0,89.0 Q101.0,81.0 104.0,73.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/></svg>"
+  },
+  "ponte_terra": {
+   "nome": "Ponte glutei",
+   "come": "Supino, ginocchia piegate, piedi a larghezza anca. Spingi sui talloni e alza il bacino fino alla linea spalle-ginocchia. Stringi i glutei 1 s, scendi in 2 s.",
+   "errori": "Schiena troppo inarcata, spinta sulle punte, ginocchia che si aprono.",
+   "facile": "È già la versione facile.",
+   "difficile": "Una gamba sola.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><rect x=\"14\" y=\"97.5\" width=\"176\" height=\"2.5\" fill=\"#d6d6d6\" stroke=\"#888\" stroke-width=\"0.6\"/>\n<line x1=\"72.0\" y1=\"95.0\" x2=\"87.2\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"87.2\" y1=\"90.1\" x2=\"100.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"72.0\" y1=\"95.0\" x2=\"87.2\" y2=\"90.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"87.2\" y1=\"90.1\" x2=\"100.0\" y2=\"98.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.0\" y1=\"95.0\" x2=\"122.3\" y2=\"86.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"122.3\" y1=\"86.2\" x2=\"142.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"145.4\" y2=\"95.1\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"100.0\" y1=\"95.0\" x2=\"122.3\" y2=\"86.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"122.3\" y1=\"86.2\" x2=\"142.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"145.4\" y2=\"95.1\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.0\" y1=\"95.0\" x2=\"68.0\" y2=\"94.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"59.0\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"81.8\" y1=\"95.0\" x2=\"97.0\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"97.0\" y1=\"90.1\" x2=\"109.8\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"81.8\" y1=\"95.0\" x2=\"97.0\" y2=\"90.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"97.0\" y1=\"90.1\" x2=\"109.8\" y2=\"98.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"106.0\" y1=\"81.0\" x2=\"129.9\" y2=\"79.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"129.9\" y1=\"79.3\" x2=\"142.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"147.2\" y2=\"97.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"106.0\" y1=\"81.0\" x2=\"129.9\" y2=\"79.3\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"129.9\" y1=\"79.3\" x2=\"142.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"142.0\" y1=\"100.0\" x2=\"147.2\" y2=\"97.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"106.0\" y1=\"81.0\" x2=\"77.8\" y2=\"94.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"68.8\" cy=\"92.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"150.0\" y=\"30.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">stringi i glutei 1 s</text>\n<path d=\"M98.0,89.0 Q101.0,81.0 104.0,73.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/></svg>"
+  },
+  "rematore_trx": {
+   "nome": "Rematore TRX",
+   "come": "<b>Prima tira forte il TRX con tutto il peso per verificare l'ancoraggio.</b> Corpo inclinato indietro, in linea, talloni a terra. Tira le maniglie ai lati del petto, gomiti vicini, chiudi le scapole. Su in 1 s, giù in 2 s.",
+   "errori": "Bacino che cede, spalle verso le orecchie, tirare solo con i bicipiti senza chiudere le scapole, slancio.",
+   "facile": "Corpo più verticale, piedi più vicini all'ancoraggio.",
+   "difficile": "Corpo più inclinato, piedi più lontani.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><line x1=\"186.0\" y1=\"6.0\" x2=\"102.9\" y2=\"31.1\" stroke=\"#bdbdbd\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"186.0\" y1=\"6.0\" x2=\"103.5\" y2=\"34.4\" stroke=\"#333\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><circle cx=\"186\" cy=\"6\" r=\"2.5\" fill=\"#333\"/>\n<line x1=\"73.2\" y1=\"40.1\" x2=\"88.5\" y2=\"35.5\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"88.5\" y1=\"35.5\" x2=\"102.9\" y2=\"31.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"73.2\" y1=\"40.1\" x2=\"88.5\" y2=\"35.5\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"88.5\" y1=\"35.5\" x2=\"102.9\" y2=\"31.1\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"90.4\" y1=\"62.2\" x2=\"105.2\" y2=\"81.1\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"105.2\" y1=\"81.1\" x2=\"120.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"124.7\" y2=\"96.3\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"90.4\" y1=\"62.2\" x2=\"105.2\" y2=\"81.1\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"105.2\" y1=\"81.1\" x2=\"120.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"124.7\" y2=\"96.3\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"90.4\" y1=\"62.2\" x2=\"70.7\" y2=\"37.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"65.2\" cy=\"29.9\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"95.8\" y1=\"28.0\" x2=\"91.4\" y2=\"43.3\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"91.4\" y1=\"43.3\" x2=\"103.5\" y2=\"34.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"95.8\" y1=\"28.0\" x2=\"91.4\" y2=\"43.3\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"91.4\" y1=\"43.3\" x2=\"103.5\" y2=\"34.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.7\" y1=\"54.5\" x2=\"112.4\" y2=\"77.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"112.4\" y1=\"77.2\" x2=\"120.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"125.7\" y2=\"98.1\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"104.7\" y1=\"54.5\" x2=\"112.4\" y2=\"77.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"112.4\" y1=\"77.2\" x2=\"120.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"120.0\" y1=\"100.0\" x2=\"125.7\" y2=\"98.1\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"104.7\" y1=\"54.5\" x2=\"94.5\" y2=\"24.2\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"91.7\" cy=\"15.6\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"168.0\" y=\"68.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">gomiti vicini,</text><text x=\"168.0\" y=\"78.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">chiudi le scapole</text>\n<path d=\"M62.7,27.0 Q71.5,14.5 86.5,12.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"70.0\" y=\"18.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">tira</text></svg>"
+  },
+  "squat_elastico": {
+   "nome": "Squat lento con elastico",
+   "come": "Come lo squat lento, con l'elastico sotto i piedi tenuto alle spalle. Giù in 3 s, fermo 1 s, su in 1 s.",
+   "errori": "Ginocchia che cadono verso l'interno, talloni che si sollevano, schiena arrotondata in fondo, discesa troppo veloce.",
+   "facile": "Senza elastico, come nelle settimane 1-2.",
+   "difficile": "Non indicata nella scheda.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"82.5\" y2=\"39.8\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"82.5\" y1=\"39.8\" x2=\"85.0\" y2=\"25.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"82.5\" y2=\"39.8\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"82.5\" y1=\"39.8\" x2=\"85.0\" y2=\"25.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"20.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"80.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"84.5\" y1=\"52.6\" x2=\"87.0\" y2=\"68.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"87.0\" y1=\"68.4\" x2=\"89.5\" y2=\"53.6\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.5\" y1=\"52.6\" x2=\"87.0\" y2=\"68.4\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"87.0\" y1=\"68.4\" x2=\"89.5\" y2=\"53.6\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"90.1\" y2=\"78.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"90.1\" y1=\"78.2\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"85.4\" y2=\"102.5\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"90.1\" y2=\"78.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"90.1\" y1=\"78.2\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"85.4\" y2=\"102.5\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"87.1\" y2=\"49.6\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"92.9\" cy=\"42.7\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<line x1=\"82.0\" y1=\"99.0\" x2=\"85.0\" y2=\"25.0\" stroke=\"#bbb\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-opacity=\"1.0\" stroke-dasharray=\"3 2\"/><line x1=\"82.0\" y1=\"99.0\" x2=\"89.5\" y2=\"53.6\" stroke=\"#333\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-opacity=\"1.0\" stroke-dasharray=\"3 2\"/><text x=\"160.0\" y=\"60.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">elastico sotto i piedi,</text><text x=\"160.0\" y=\"70.0\" font-size=\"8\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">tenuto alle spalle</text><text x=\"160.0\" y=\"84.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">fermo 1 s · su in 1 s</text>\n<path d=\"M66.0,52.0 Q53.8,61.1 56.5,76.1\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"40.0\" y=\"40.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">giù in 3 s</text></svg>"
+  },
+  "squat_lento": {
+   "nome": "Squat lento",
+   "come": "Piedi larghi come le spalle, punte poco aperte. Porta il bacino indietro come per sederti e scendi in 3 s fino a cosce quasi parallele. Fermo 1 s, su in 1 s. Braccia tese avanti.",
+   "errori": "Ginocchia che cadono verso l'interno, talloni che si sollevano, schiena arrotondata in fondo, discesa troppo veloce.",
+   "facile": "Siediti su una sedia e ti alzi.",
+   "difficile": "Elastico sotto i piedi, tenuto alle spalle.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"96.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.0\" y1=\"24.0\" x2=\"111.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"96.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.0\" y1=\"24.0\" x2=\"111.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"20.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"80.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"84.5\" y1=\"52.6\" x2=\"100.3\" y2=\"49.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"100.3\" y1=\"49.9\" x2=\"115.2\" y2=\"48.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.5\" y1=\"52.6\" x2=\"100.3\" y2=\"49.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.3\" y1=\"49.9\" x2=\"115.2\" y2=\"48.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"90.1\" y2=\"78.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"90.1\" y1=\"78.2\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"85.4\" y2=\"102.5\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"90.1\" y2=\"78.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"90.1\" y1=\"78.2\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"85.4\" y2=\"102.5\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"87.1\" y2=\"49.6\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"92.9\" cy=\"42.7\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"165.0\" y=\"78.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">fermo 1 s</text><text x=\"165.0\" y=\"88.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">su in 1 s</text>\n<path d=\"M66.0,52.0 Q53.8,61.1 56.5,76.1\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"40.0\" y=\"40.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">giù in 3 s</text></svg>"
+  },
+  "squat_profondo": {
+   "nome": "Squat profondo con pausa",
+   "come": "Piedi larghi, scendi in basso con la schiena dritta e resta 3 s, spingendo le ginocchia in fuori.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"96.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.0\" y1=\"24.0\" x2=\"111.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"96.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.0\" y1=\"24.0\" x2=\"111.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"20.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"80.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"84.3\" y1=\"60.5\" x2=\"100.2\" y2=\"59.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"100.2\" y1=\"59.1\" x2=\"115.2\" y2=\"57.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.3\" y1=\"60.5\" x2=\"100.2\" y2=\"59.1\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.2\" y1=\"59.1\" x2=\"115.2\" y2=\"57.8\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"71.1\" y1=\"85.3\" x2=\"94.8\" y2=\"81.1\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"94.8\" y1=\"81.1\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"84.7\" y2=\"103.7\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"71.1\" y1=\"85.3\" x2=\"94.8\" y2=\"81.1\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"94.8\" y1=\"81.1\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"84.7\" y2=\"103.7\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"71.1\" y1=\"85.3\" x2=\"86.2\" y2=\"57.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"90.4\" cy=\"49.1\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"160.0\" y=\"70.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">fermo 3 s,</text><text x=\"160.0\" y=\"81.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">ginocchia in fuori</text>\n<path d=\"M66.0,52.0 Q55.6,68.5 61.1,87.3\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"40.0\" y=\"40.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">scendi in basso</text></svg>"
+  },
+  "squat_veloce": {
+   "nome": "Squat veloce, senza salto",
+   "come": "Lo stesso squat, ma 1 s giù e 1 s su. Talloni a terra.",
+   "errori": "Ginocchia verso l'interno, talloni sollevati.",
+   "facile": "Non indicata nella scheda.",
+   "difficile": "Non indicata nella scheda.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"96.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"96.0\" y1=\"24.0\" x2=\"111.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"24.0\" x2=\"96.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"96.0\" y1=\"24.0\" x2=\"111.0\" y2=\"24.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"76.0\" x2=\"80.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"86.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"52.0\" x2=\"80.0\" y2=\"20.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"80.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"84.5\" y1=\"52.6\" x2=\"100.3\" y2=\"49.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"100.3\" y1=\"49.9\" x2=\"115.2\" y2=\"48.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"84.5\" y1=\"52.6\" x2=\"100.3\" y2=\"49.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"100.3\" y1=\"49.9\" x2=\"115.2\" y2=\"48.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"90.1\" y2=\"78.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"90.1\" y1=\"78.2\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"85.4\" y2=\"102.5\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"90.1\" y2=\"78.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"90.1\" y1=\"78.2\" x2=\"80.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"80.0\" y1=\"100.0\" x2=\"85.4\" y2=\"102.5\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"66.5\" y1=\"74.1\" x2=\"87.1\" y2=\"49.6\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"92.9\" cy=\"42.7\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n\n<path d=\"M66.0,52.0 Q53.8,61.1 56.5,76.1\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"40.0\" y=\"40.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">1 s giù · 1 s su</text></svg>"
+  },
+  "stacco_una_gamba": {
+   "nome": "Stacco su una gamba",
+   "come": "Su una gamba, ginocchio poco piegato, una mano al muro. Inclina il busto avanti e porta la gamba libera indietro in linea, schiena piatta. Scendi finché tira dietro la coscia, risali spingendo il tallone.",
+   "errori": "Schiena arrotondata, bacino che ruota verso l'alto, ginocchio piegato come in uno squat, gamba libera troppo alta.",
+   "facile": "Punta del piede libero appoggiata a terra.",
+   "difficile": "Senza appoggio alla mano.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><line x1=\"130.0\" y1=\"20.0\" x2=\"130.0\" y2=\"100.0\" stroke=\"#444\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"20.0\" x2=\"135.0\" y2=\"25.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"27.0\" x2=\"135.0\" y2=\"32.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"34.0\" x2=\"135.0\" y2=\"39.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"41.0\" x2=\"135.0\" y2=\"46.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"48.0\" x2=\"135.0\" y2=\"53.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"55.0\" x2=\"135.0\" y2=\"60.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"62.0\" x2=\"135.0\" y2=\"67.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"69.0\" x2=\"135.0\" y2=\"74.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"76.0\" x2=\"135.0\" y2=\"81.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"83.0\" x2=\"135.0\" y2=\"88.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"130.0\" y1=\"90.0\" x2=\"135.0\" y2=\"95.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"92.0\" y1=\"24.0\" x2=\"92.0\" y2=\"40.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"92.0\" y1=\"40.0\" x2=\"92.0\" y2=\"55.0\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"92.0\" y1=\"24.0\" x2=\"105.9\" y2=\"31.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"105.9\" y1=\"31.9\" x2=\"118.9\" y2=\"39.4\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"92.0\" y1=\"52.0\" x2=\"89.5\" y2=\"75.9\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.5\" y1=\"75.9\" x2=\"74.1\" y2=\"94.3\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"74.1\" y1=\"94.3\" x2=\"78.7\" y2=\"98.1\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"92.0\" y1=\"52.0\" x2=\"92.0\" y2=\"76.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"92.0\" y1=\"76.0\" x2=\"92.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"92.0\" y1=\"100.0\" x2=\"98.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"92.0\" y1=\"52.0\" x2=\"92.0\" y2=\"20.0\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"92.0\" cy=\"11.0\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"119.6\" y1=\"47.6\" x2=\"119.6\" y2=\"63.6\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"119.6\" y1=\"63.6\" x2=\"119.6\" y2=\"78.6\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"119.6\" y1=\"47.6\" x2=\"118.5\" y2=\"31.6\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"118.5\" y1=\"31.6\" x2=\"127.0\" y2=\"44.0\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"92.0\" y1=\"52.5\" x2=\"68.4\" y2=\"56.6\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"68.4\" y1=\"56.6\" x2=\"44.7\" y2=\"60.8\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"44.7\" y1=\"60.8\" x2=\"45.8\" y2=\"66.7\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"92.0\" y1=\"52.5\" x2=\"95.3\" y2=\"76.2\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"95.3\" y1=\"76.2\" x2=\"92.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"92.0\" y1=\"100.0\" x2=\"97.9\" y2=\"100.8\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"92.0\" y1=\"52.5\" x2=\"123.5\" y2=\"46.9\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"132.4\" cy=\"45.3\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"165.0\" y=\"80.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">schiena piatta</text><text x=\"165.0\" y=\"90.0\" font-size=\"8.5\" font-weight=\"500\" fill=\"#111111\" text-anchor=\"middle\">spingi sul tallone</text>\n<path d=\"M88.0,2.0 Q104.3,28.0 134.4,34.3\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"150.0\" y=\"14.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">busto avanti</text><path d=\"M74.7,100.1 Q55.1,94.4 49.8,74.7\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"36.0\" y=\"84.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">gamba dietro</text><text x=\"36.0\" y=\"94.0\" font-size=\"8.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">in linea</text></svg>"
+  },
+  "wall_sit": {
+   "nome": "Wall sit",
+   "come": "Schiena al muro, piedi avanti a larghezza anca. Scivola giù finché le ginocchia sono a 90°, sopra le caviglie. Braccia incrociate sul petto, respiro regolare.",
+   "errori": "Mani appoggiate sulle cosce, ginocchia oltre le punte, fiato trattenuto, posizione troppo alta.",
+   "facile": "Scendi solo fino a circa 120°.",
+   "difficile": "45 s, poi elastico attorno alle ginocchia spinto in fuori.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"8.0\" x2=\"60.0\" y2=\"100.0\" stroke=\"#444\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"8.0\" x2=\"55.0\" y2=\"13.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"15.0\" x2=\"55.0\" y2=\"20.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"22.0\" x2=\"55.0\" y2=\"27.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"29.0\" x2=\"55.0\" y2=\"34.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"36.0\" x2=\"55.0\" y2=\"41.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"43.0\" x2=\"55.0\" y2=\"48.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"50.0\" x2=\"55.0\" y2=\"55.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"57.0\" x2=\"55.0\" y2=\"62.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"64.0\" x2=\"55.0\" y2=\"69.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"71.0\" x2=\"55.0\" y2=\"76.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"78.0\" x2=\"55.0\" y2=\"83.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"85.0\" x2=\"55.0\" y2=\"90.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"92.0\" x2=\"55.0\" y2=\"97.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"65.0\" y1=\"30.4\" x2=\"71.8\" y2=\"44.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"71.8\" y1=\"44.9\" x2=\"65.4\" y2=\"31.3\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"30.4\" x2=\"71.8\" y2=\"44.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"71.8\" y1=\"44.9\" x2=\"65.4\" y2=\"31.3\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"58.4\" x2=\"77.0\" y2=\"79.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.0\" y1=\"79.2\" x2=\"89.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"94.2\" y2=\"97.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"58.4\" x2=\"77.0\" y2=\"79.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.0\" y1=\"79.2\" x2=\"89.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"94.2\" y2=\"97.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"58.4\" x2=\"65.0\" y2=\"26.4\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"65.0\" cy=\"17.4\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"65.0\" y1=\"48.0\" x2=\"71.8\" y2=\"62.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"71.8\" y1=\"62.5\" x2=\"65.4\" y2=\"48.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"48.0\" x2=\"71.8\" y2=\"62.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"71.8\" y1=\"62.5\" x2=\"65.4\" y2=\"48.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"76.0\" x2=\"89.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.0\" y1=\"76.0\" x2=\"89.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"95.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"76.0\" x2=\"89.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"89.0\" y1=\"76.0\" x2=\"89.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"95.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"76.0\" x2=\"65.0\" y2=\"44.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"65.0\" cy=\"35.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"93.0\" y=\"70.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">90°</text><text x=\"150.0\" y=\"60.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">30 s fermo</text>\n<path d=\"M72.0,38.4 Q72.0,46.2 72.0,54.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"102.0\" y=\"36.4\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">scivola giù</text></svg>"
+  },
+  "wall_sit_45": {
+   "nome": "Wall sit",
+   "come": "Schiena al muro, piedi avanti a larghezza anca. Scivola giù finché le ginocchia sono a 90°, sopra le caviglie. Braccia incrociate sul petto, respiro regolare.",
+   "errori": "Mani appoggiate sulle cosce, ginocchia oltre le punte, fiato trattenuto, posizione troppo alta.",
+   "facile": "Scendi solo fino a circa 120°.",
+   "difficile": "45 s, poi elastico attorno alle ginocchia spinto in fuori.",
+   "disegno": "<svg viewBox=\"0 0 200 108\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#111111\"/></marker></defs><line x1=\"4\" y1=\"100\" x2=\"196\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"8.0\" x2=\"60.0\" y2=\"100.0\" stroke=\"#444\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"8.0\" x2=\"55.0\" y2=\"13.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"15.0\" x2=\"55.0\" y2=\"20.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"22.0\" x2=\"55.0\" y2=\"27.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"29.0\" x2=\"55.0\" y2=\"34.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"36.0\" x2=\"55.0\" y2=\"41.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"43.0\" x2=\"55.0\" y2=\"48.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"50.0\" x2=\"55.0\" y2=\"55.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"57.0\" x2=\"55.0\" y2=\"62.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"64.0\" x2=\"55.0\" y2=\"69.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"71.0\" x2=\"55.0\" y2=\"76.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"78.0\" x2=\"55.0\" y2=\"83.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"85.0\" x2=\"55.0\" y2=\"90.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/><line x1=\"60.0\" y1=\"92.0\" x2=\"55.0\" y2=\"97.0\" stroke=\"#777\" stroke-width=\"0.8\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<line x1=\"65.0\" y1=\"30.4\" x2=\"71.8\" y2=\"44.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"71.8\" y1=\"44.9\" x2=\"65.4\" y2=\"31.3\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"30.4\" x2=\"71.8\" y2=\"44.9\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"71.8\" y1=\"44.9\" x2=\"65.4\" y2=\"31.3\" stroke=\"#b4b4b4\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"58.4\" x2=\"77.0\" y2=\"79.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"77.0\" y1=\"79.2\" x2=\"89.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"94.2\" y2=\"97.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"58.4\" x2=\"77.0\" y2=\"79.2\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"77.0\" y1=\"79.2\" x2=\"89.0\" y2=\"100.0\" stroke=\"#b4b4b4\" stroke-width=\"3.0\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"94.2\" y2=\"97.0\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"58.4\" x2=\"65.0\" y2=\"26.4\" stroke=\"#b4b4b4\" stroke-width=\"3.4499999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"65.0\" cy=\"17.4\" r=\"7\" fill=\"white\" stroke=\"#b4b4b4\" stroke-width=\"2.4000000000000004\"/>\n<line x1=\"65.0\" y1=\"48.0\" x2=\"71.8\" y2=\"62.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"71.8\" y1=\"62.5\" x2=\"65.4\" y2=\"48.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"48.0\" x2=\"71.8\" y2=\"62.5\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"71.8\" y1=\"62.5\" x2=\"65.4\" y2=\"48.9\" stroke=\"#111111\" stroke-width=\"2.8800000000000003\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"76.0\" x2=\"89.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.0\" y1=\"76.0\" x2=\"89.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"95.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"0.45\"/>\n<line x1=\"65.0\" y1=\"76.0\" x2=\"89.0\" y2=\"76.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"89.0\" y1=\"76.0\" x2=\"89.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"89.0\" y1=\"100.0\" x2=\"95.0\" y2=\"100.0\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\" stroke-linecap=\"round\" stroke-opacity=\"1\"/>\n<line x1=\"65.0\" y1=\"76.0\" x2=\"65.0\" y2=\"44.0\" stroke=\"#111111\" stroke-width=\"3.6799999999999997\" stroke-linecap=\"round\" stroke-opacity=\"1.0\"/>\n<circle cx=\"65.0\" cy=\"35.0\" r=\"7\" fill=\"white\" stroke=\"#111111\" stroke-width=\"2.5600000000000005\"/>\n<text x=\"93.0\" y=\"70.0\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">90°</text><text x=\"150.0\" y=\"60.0\" font-size=\"9\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">45 s fermo</text>\n<path d=\"M72.0,38.4 Q72.0,46.2 72.0,54.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.6\" marker-end=\"url(#ah)\"/><text x=\"102.0\" y=\"36.4\" font-size=\"9.5\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">scivola giù</text></svg>"
+  }
+ }
+}
