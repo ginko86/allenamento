@@ -1,6 +1,6 @@
 import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata, giriFatti } from "./sequenza.js";
-import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso } from "./viste.js";
-import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza } from "./diario.js";
+import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso, vistaDiario, vistaParere, seduteSenzaParere } from "./viste.js";
+import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza, scriviFile } from "./diario.js";
 
 const parametri = new URLSearchParams(location.search);
 const VELOCE = Number(parametri.get("veloce")) || 1; // solo per le prove: accelera il tempo
@@ -258,7 +258,9 @@ $("btn-prova").onclick = () => {
 };
 
 // ---------------- Navigazione ----------------
-let fatte = {}; // dal diario (tappa 3)
+let diario = { fatte: {}, pareri: [], richieste: [], coach: { automatico: false } };
+let fatte = {}; // sedute salvate nel diario
+const CLAUDE = "https://claude.ai/code/project/chan_01DnZ2zZDrYf32zy12crTwhV";
 function preparaTimer(id) {
   seduta = catalogo.sedute.find((s) => s.id === id);
   if (!seduta) { location.hash = "#/"; return; }
@@ -292,6 +294,15 @@ function instrada() {
     return;
   }
   if (vista === "impostazioni") { mostraImpostazioni(); return; }
+  if (vista === "diario") {
+    $("di-contenuto").innerHTML = vistaDiario(catalogo, diario, oggiIso());
+    collegaDiario();
+    mostra("diario"); return;
+  }
+  if (vista === "parere") {
+    $("pa-contenuto").innerHTML = vistaParere(diario, decodeURIComponent(id || ""));
+    mostra("parere"); window.scrollTo(0, 0); return;
+  }
   if (vista === "seduta") {
     $("s-contenuto").innerHTML = vistaScheda(catalogo, id, fatte);
     mostra("scheda"); window.scrollTo(0, 0);
@@ -315,9 +326,9 @@ function avvisi() {
   return a;
 }
 async function aggiornaDiario() {
-  fatte = await caricaDiario();
-  window.__fatte = fatte;
-  if (!attivo && (["", "#", "#/"].includes(location.hash) || location.hash.startsWith("#/seduta/"))) instrada();
+  diario = await caricaDiario(); fatte = diario.fatte;
+  window.__fatte = fatte; window.__diario = diario;
+  if (!attivo && (["", "#", "#/", "#/diario"].includes(location.hash) || location.hash.startsWith("#/seduta/") || location.hash.startsWith("#/parere/"))) instrada();
 }
 function collegaFormDopo() {
   const form = $("f-dopo");
@@ -334,7 +345,7 @@ function collegaFormDopo() {
     form.querySelector('button[type="submit"]').disabled = true;
     const r = await salva(dati);
     ultimaSessione = null;
-    fatte = await caricaDiario(); window.__fatte = fatte; window.__ultimoSalvataggio = { dati, r };
+    diario = await caricaDiario(); fatte = diario.fatte; window.__fatte = fatte; window.__ultimoSalvataggio = { dati, r };
     if (r.in_coda) {
       esito.className = "esito no";
       esito.textContent = `Salvata sul telefono, non ancora nel diario. ${r.errore || ""}`;
@@ -344,16 +355,64 @@ function collegaFormDopo() {
     setTimeout(() => { location.hash = `#/seduta/${dati.seduta}`; }, 1200);
   });
 }
+async function impostaCoach(acceso, esito) {
+  esito.className = "esito"; esito.textContent = "Salvo...";
+  try {
+    await scriviFile("impostazioni/coach.json", { automatico: acceso, aggiornato: new Date().toISOString() },
+      `Parere automatico ${acceso ? "acceso" : "spento"}`);
+    diario.coach = { automatico: acceso };
+    esito.className = "esito ok"; esito.textContent = acceso ? "Acceso: alle 22:40 guardo il diario." : "Spento.";
+    return true;
+  } catch (e) {
+    esito.className = "esito no"; esito.textContent = impostazioni.chiave ? "Non salvato: serve la connessione." : "Prima collega il diario nelle impostazioni.";
+    return false;
+  }
+}
+function collegaDiario() {
+  const sw = $("coach-auto");
+  sw.onchange = async () => {
+    const ok = await impostaCoach(sw.checked, $("parere-esito"));
+    if (!ok) sw.checked = !sw.checked;
+    sw.nextElementSibling.textContent = `Parere automatico la sera (22:40): ${sw.checked ? "acceso" : "spento"}`;
+  };
+  $("btn-parere").onclick = async () => {
+    const esito = $("parere-esito"), d = new Date();
+    const hhmm = `${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
+    const nome = `${oggiIso()}-${hhmm}`;
+    const richiesta = { creata: `${oggiIso()}T${hhmm.slice(0, 2)}:${hhmm.slice(2)}`, stato: "in attesa",
+      sedute: seduteSenzaParere(fatte, diario.pareri) };
+    esito.className = "esito"; esito.textContent = "Salvo la richiesta...";
+    try {
+      await scriviFile(`richieste/${nome}.json`, richiesta, "Richiesta di parere al coach");
+    } catch (e) {
+      esito.className = "esito no"; esito.textContent = impostazioni.chiave ? "Richiesta non salvata: serve la connessione." : "Prima collega il diario nelle impostazioni.";
+      return;
+    }
+    const msg = "Coach: controlla il diario e dammi il tuo parere";
+    let copiato = false;
+    try { await navigator.clipboard.writeText(msg); copiato = true; } catch (e) {}
+    window.__richiesta = { nome, richiesta, copiato };
+    diario = await caricaDiario({ rete: false }); fatte = diario.fatte;
+    $("di-contenuto").innerHTML = vistaDiario(catalogo, diario, oggiIso());
+    collegaDiario();
+    const e2 = $("parere-esito");
+    e2.className = "esito ok";
+    e2.innerHTML = (copiato ? "Richiesta salvata e messaggio copiato. " : `Richiesta salvata. Copia questo messaggio: «${msg}». `)
+      + `<a class="bottone secondario" href="${CLAUDE}" target="_blank" rel="noopener">Apri Claude e incolla ›</a>`;
+  };
+}
 function mostraImpostazioni() {
   const f = $("f-imp");
   f.chiave.value = impostazioni.chiave; f.repo.value = impostazioni.repo; f.scadenza.value = impostazioni.scadenza;
   const audio = JSON.parse(localStorage.getItem("audio") || '{"bip":true,"voce":true,"abbassa":false}');
+  f.coach_auto.checked = !!diario.coach.automatico;
   f.a_bip.checked = audio.bip; f.a_voce.checked = audio.voce; f.a_abbassa.checked = audio.abbassa;
   mostra("impostazioni"); window.scrollTo(0, 0);
 }
 $("mostra-chiave").onchange = (e) => { $("f-imp").chiave.type = e.target.checked ? "text" : "password"; };
 $("f-imp").addEventListener("change", (e) => {
   const f = $("f-imp");
+  if (e.target.name === "coach_auto") impostaCoach(e.target.checked, $("coach-esito")).then((ok) => { if (!ok) e.target.checked = !e.target.checked; });
   if (e.target.name?.startsWith("a_")) localStorage.setItem("audio", JSON.stringify({ bip: f.a_bip.checked, voce: f.a_voce.checked, abbassa: f.a_abbassa.checked }));
 });
 $("f-imp").addEventListener("submit", async (ev) => {
@@ -384,7 +443,7 @@ async function avvia() {
     speechSynthesis.addEventListener?.("voiceschanged", cercaVoce);
   }
   window.addEventListener("hashchange", instrada);
-  fatte = await caricaDiario({ rete: false }); // prima la copia locale, poi GitHub
+  diario = await caricaDiario({ rete: false }); fatte = diario.fatte; window.__diario = diario; // prima la copia locale, poi GitHub
   window.__fatte = fatte;
   instrada();
   window.__pronto = true;

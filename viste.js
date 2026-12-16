@@ -197,3 +197,90 @@ export function riassuntoNote(d) {
   if (d.note) r.push(`Note: ${esc(d.note)}`);
   return `<div class="mie-note"><h2>Le tue note</h2>${r.map((x) => `<p>${x}</p>`).join("")}</div>`;
 }
+
+// ---------------- Diario e pareri ----------------
+const giorni = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+
+export function riepilogoDiario(catalogo, fatte, oggi) {
+  const previste = catalogo.sedute.filter((s) => s.data_iso <= oggi);
+  const voci = Object.values(fatte).sort((a, b) => (a.data_vera || "").localeCompare(b.data_vera || ""));
+  const fatteFinora = previste.filter((s) => fatte[s.id]).length;
+  const conFatica = voci.filter((v) => v.fatica).slice(-5);
+  const media = conFatica.length ? +(conFatica.reduce((a, v) => a + v.fatica, 0) / conFatica.length).toFixed(1) : null;
+  const dolori = voci.filter((v) => v.dolori?.presenti);
+  const ultima = voci.length ? voci[voci.length - 1].data_vera : null;
+  return { fatte: fatteFinora, previste: previste.length, fatica_media: media, n_fatica: conFatica.length,
+    dolori: dolori.length, ultimo_dolore: dolori[dolori.length - 1] || null,
+    giorni_ultima: ultima ? giorni(ultima, oggi) : null };
+}
+
+// Sedute non ancora coperte da un parere
+export function seduteSenzaParere(fatte, pareri) {
+  const coperte = new Set(pareri.flatMap((p) => p.sedute));
+  return Object.values(fatte).filter((v) => !v.da_inviare && !coperte.has(v.seduta)).map((v) => v.seduta).sort();
+}
+
+export function vistaDiario(catalogo, diario, oggi) {
+  const { fatte, pareri, richieste, coach } = diario;
+  const r = riepilogoDiario(catalogo, fatte, oggi);
+  const titolo = (id) => catalogo.sedute.find((s) => s.id === id);
+  const voci = [];
+  for (const v of Object.values(fatte)) {
+    const s = titolo(v.seduta);
+    voci.push({ data: v.data_vera, ord: 1, html: `<a class="voce seduta" href="#/seduta/${v.seduta}" data-tipo="seduta" data-id="${v.seduta}">
+      <span class="lettera">${s?.tipo || "?"}</span>
+      <span class="testo"><span class="d">${dataBreve(v.data_vera)}${v.data_vera !== v.data_prevista ? ` (prevista ${dataBreve(v.data_prevista)})` : ""}${v.da_inviare ? " · da inviare" : ""}</span>
+      <span class="t">${esc(s ? s.titolo.split(" · ")[1] : v.seduta)}</span>
+      <span class="d">${v.stato === "interrotta" ? "interrotta" : v.stato === "segnata" ? "segnata a mano" : "completata"}${v.fatica ? ` · fatica ${v.fatica}/10` : ""}${v.dolori?.presenti ? ` · <b class="warn">⚠ dolore ${esc(v.dolori.dove)}</b>` : ""}</span></span></a>` });
+  }
+  for (const p of pareri) voci.push({ data: p.data, ord: 2, html: `<a class="voce parere" href="#/parere/${encodeURIComponent(p.nome)}" data-tipo="parere">
+      <span class="lettera">🧑‍🏫</span><span class="testo"><span class="d">Parere del coach · ${dataBreve(p.data)}</span>
+      <span class="t2">${esc(p.primaRiga)}</span></span></a>` });
+  for (const q of richieste.filter((x) => x.stato !== "evasa")) voci.push({ data: q.creata.slice(0, 10), ord: 3, html: `<div class="voce attesa" data-tipo="richiesta">
+      <span class="lettera">⏳</span><span class="testo"><span class="d">Parere richiesto ${dataBreve(q.creata.slice(0, 10))}</span>
+      <span class="t2">In attesa · ${q.sedute.length} ${q.sedute.length === 1 ? "seduta" : "sedute"}</span></span></div>` });
+  voci.sort((a, b) => b.data.localeCompare(a.data) || b.ord - a.ord);
+  const nuove = seduteSenzaParere(fatte, pareri);
+  const inAttesa = richieste.some((x) => x.stato !== "evasa");
+  return `
+  <a class="indietro" href="#/">‹ Elenco</a>
+  <h1>Diario</h1>
+  <div class="riepilogo">
+    <div><b>${r.fatte} su ${r.previste}</b><span>sedute fatte finora</span></div>
+    <div><b>${r.fatica_media ?? "—"}</b><span>fatica media${r.n_fatica ? ` (ultime ${r.n_fatica})` : ""}</span></div>
+    <div><b>${r.dolori}</b><span>dolori segnalati${r.ultimo_dolore ? `<br>ultimo: ${esc(r.ultimo_dolore.dolori.dove)}, ${dataBreve(r.ultimo_dolore.data_vera)}` : ""}</span></div>
+    <div><b>${r.giorni_ultima ?? "—"}</b><span>giorni dall'ultima</span></div>
+  </div>
+  <label class="chip largo interruttore-coach"><input type="checkbox" id="coach-auto" ${coach.automatico ? "checked" : ""}><span>Parere automatico la sera (22:40): ${coach.automatico ? "acceso" : "spento"}</span></label>
+  <div class="fila">${voci.map((v) => v.html).join("") || `<p class="mini">Ancora nessuna seduta nel diario.</p>`}</div>
+  <div class="azioni">
+    <button id="btn-parere" class="primario" ${nuove.length && !inAttesa ? "" : "disabled"}>Chiedi il parere del coach${nuove.length ? ` (${nuove.length})` : ""}</button>
+    <p id="parere-esito" class="esito">${inAttesa ? `Richiesta già inviata: incolla in Claude «Coach: controlla il diario e dammi il tuo parere». <a class="bottone secondario" href="https://claude.ai/code/project/chan_01DnZ2zZDrYf32zy12crTwhV" target="_blank" rel="noopener">Apri Claude ›</a>` : nuove.length ? "" : "Nessuna seduta nuova da guardare."}</p>
+  </div>`;
+}
+
+// Markdown semplice: titoli, elenchi, grassetto, corsivo, link
+function md(testo) {
+  const inl = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\W)_(.+?)_(?=\W|$)/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const out = []; let lista = null;
+  const chiudi = () => { if (lista) { out.push(`</${lista}>`); lista = null; } };
+  for (const r of testo.split("\n")) {
+    let m;
+    if ((m = r.match(/^(#{1,3})\s+(.*)/))) { chiudi(); out.push(`<h${m[1].length + 1}>${inl(m[2])}</h${m[1].length + 1}>`); }
+    else if ((m = r.match(/^\s*[-*]\s+(.*)/))) { if (lista !== "ul") { chiudi(); out.push("<ul>"); lista = "ul"; } out.push(`<li>${inl(m[1])}</li>`); }
+    else if ((m = r.match(/^\s*\d+\.\s+(.*)/))) { if (lista !== "ol") { chiudi(); out.push("<ol>"); lista = "ol"; } out.push(`<li>${inl(m[1])}</li>`); }
+    else if (!r.trim()) chiudi();
+    else { chiudi(); out.push(`<p>${inl(r)}</p>`); }
+  }
+  chiudi();
+  return out.join("");
+}
+
+export function vistaParere(diario, nome) {
+  const p = diario.pareri.find((x) => x.nome === nome);
+  if (!p) return `<a class="indietro" href="#/diario">‹ Diario</a><p>Parere non trovato.</p>`;
+  return `<a class="indietro" href="#/diario">‹ Diario</a>
+    <div class="data">Parere del coach · ${dataBreve(p.data)}${p.sedute.length ? ` · ${p.sedute.length} ${p.sedute.length === 1 ? "seduta" : "sedute"}` : ""}</div>
+    <article class="parere-testo">${md(p.corpo)}</article>`;
+}

@@ -51,30 +51,66 @@ export async function provaConnessione() {
   }
 }
 
-// Scarica le schede del diario. Usa la cache: riscarica solo i file cambiati.
+// File del diario che l'app legge
+const TIPI = [
+  [/^\d{4}\/.+\.json$/, "seduta"], [/^pareri\/.+\.md$/, "parere"],
+  [/^richieste\/.+\.json$/, "richiesta"], [/^impostazioni\/coach\.json$/, "coach"],
+];
+const tipo = (p) => TIPI.find(([r]) => r.test(p))?.[1];
+
+// Scarica il diario. Usa la cache: riscarica solo i file cambiati.
 export async function caricaDiario({ rete = true } = {}) {
   const cache = leggi(K.cache, {});
-  if (!impostazioni.chiave || !rete) return voci(cache);
+  if (!impostazioni.chiave || !rete) return contenuti(cache);
   try {
     const albero = await chiama("GET", `/repos/${impostazioni.repo}/git/trees/HEAD?recursive=1`);
-    const file = albero.tree.filter((x) => x.type === "blob" && /^\d{4}\/.+\.json$/.test(x.path));
+    const file = albero.tree.filter((x) => x.type === "blob" && tipo(x.path));
     const nuova = {};
     for (const f of file) {
       if (cache[f.path]?.sha === f.sha) { nuova[f.path] = cache[f.path]; continue; }
       const blob = await chiama("GET", `/repos/${impostazioni.repo}/git/blobs/${f.sha}`);
-      nuova[f.path] = { sha: f.sha, dati: JSON.parse(da64(blob.content)) };
+      const testo = da64(blob.content);
+      nuova[f.path] = { sha: f.sha, dati: f.path.endsWith(".json") ? JSON.parse(testo) : testo };
     }
     scrivi(K.cache, nuova);
-    return voci(nuova);
+    return contenuti(nuova);
   } catch (e) {
-    return voci(cache); // senza rete: ultima copia nota
+    return contenuti(cache); // senza rete: ultima copia nota
   }
 }
-function voci(cache) {
-  const fatte = {};
-  for (const { dati } of Object.values(cache)) fatte[dati.seduta] = dati;
+// Intestazione "--- chiave: valore ---" in cima ai pareri
+export function leggiParere(path, testo) {
+  const m = testo.match(/^---\n([\s\S]*?)\n---\n?/);
+  const meta = {};
+  if (m) m[1].split("\n").forEach((r) => { const i = r.indexOf(":"); if (i > 0) meta[r.slice(0, i).trim()] = r.slice(i + 1).trim(); });
+  const corpo = m ? testo.slice(m[0].length) : testo;
+  const sedute = (meta.sedute || "").replace(/[\[\]]/g, "").split(",").map((x) => x.trim()).filter(Boolean);
+  const primaRiga = corpo.split("\n").find((r) => r.trim() && !r.startsWith("#"))?.replace(/[*_#>-]/g, "").trim() || "";
+  return { path, nome: path.split("/").pop().replace(/\.md$/, ""), data: meta.data || path.match(/\d{4}-\d{2}-\d{2}/)?.[0] || "", sedute, corpo, primaRiga };
+}
+function contenuti(cache) {
+  const fatte = {}, pareri = [], richieste = [];
+  let coach = { automatico: false };
+  for (const [p, { dati }] of Object.entries(cache)) {
+    const t = tipo(p);
+    if (t === "seduta") fatte[dati.seduta] = dati;
+    else if (t === "parere") pareri.push(leggiParere(p, dati));
+    else if (t === "richiesta") richieste.push({ path: p, ...dati });
+    else if (t === "coach") coach = dati;
+  }
   for (const d of leggi(K.coda, [])) fatte[d.seduta] = { ...d, da_inviare: true };
-  return fatte;
+  return { fatte, pareri, richieste, coach };
+}
+
+// Scrive subito un file (richiesta di parere, interruttore): serve la rete.
+export async function scriviFile(path, dati, messaggio) {
+  const cache = leggi(K.cache, {});
+  let sha = cache[path]?.sha;
+  if (!sha) { try { sha = (await chiama("GET", `/repos/${impostazioni.repo}/contents/${path}`)).sha; } catch (e) { if (e.stato !== 404) throw e; } }
+  const r = await chiama("PUT", `/repos/${impostazioni.repo}/contents/${path}`, {
+    message: messaggio, content: b64(JSON.stringify(dati, null, 2) + "\n"), ...(sha ? { sha } : {}) });
+  cache[path] = { sha: r.content.sha, dati };
+  scrivi(K.cache, cache);
 }
 
 // Salva una scheda. Se non c'è rete la mette in coda e riprova dopo.

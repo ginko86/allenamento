@@ -165,3 +165,23 @@ input[type=text], input[type=number], input[type=date], input[type=time], input[
 form .azioni button { font-size: 20px; padding: 16px; }
 .riga-giri { flex-direction: row !important; align-items: center; gap: 8px !important; }
 .riga-giri span { flex: 1; } .riga-giri input { width: 72px !important; text-align: center; }
+
+/* Diario */
+.ingranaggio + .ingranaggio { margin-left: 2px; }
+#diario, #parere { gap: 8px; }
+.riepilogo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.riepilogo div { background: #1f2937; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; }
+.riepilogo b { font-size: 24px; } .riepilogo span { font-size: 13px; color: #9ca3af; }
+.interruttore-coach span { text-align: left !important; }
+.fila { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.voce { display: flex; gap: 12px; align-items: center; text-decoration: none; background: #1f2937; border-radius: 14px; padding: 12px; }
+.voce .lettera { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 20px; background: #4ade80; color: #111827; }
+.voce .testo { flex: 1; min-width: 0; } .voce .d { display: block; font-size: 14px; color: #9ca3af; }
+.voce .t { display: block; font-size: 16px; font-weight: 600; } .voce .t2 { display: block; font-size: 15px; color: #e5e7eb; }
+.voce.parere { background: #1e3a5f; } .voce.parere .lettera { background: #93c5fd; }
+.voce.attesa { background: transparent; border: 1px dashed #6b7280; } .voce.attesa .lettera { background: #374151; }
+.warn { color: #fca5a5; }
+button:disabled { opacity: .5; }
+.parere-testo { background: #1f2937; border-radius: 14px; padding: 4px 14px; line-height: 1.5; font-size: 16px; }
+.parere-testo h2 { font-size: 21px; } .parere-testo h3 { font-size: 18px; color: #fbbf24; } .parere-testo a { color: #93c5fd; }
+#parere-esito .bottone { margin-top: 8px; }

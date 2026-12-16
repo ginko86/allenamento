@@ -13,7 +13,7 @@
 
 <!-- Elenco -->
 <section id="elenco" class="schermata">
-  <div class="testata"><h1 class="titolo-app">Allenamento</h1><a href="#/impostazioni" class="ingranaggio" aria-label="Impostazioni">⚙</a></div>
+  <div class="testata"><h1 class="titolo-app">Allenamento</h1><span><a href="#/diario" class="ingranaggio" aria-label="Diario">📒</a><a href="#/impostazioni" class="ingranaggio" aria-label="Impostazioni">⚙</a></span></div>
   <div id="e-oggi"></div>
   <div id="e-lista"></div>
   <p class="legenda"><span class="pallino fatta"></span> fatta <span class="pallino saltata"></span> non fatta
@@ -28,6 +28,12 @@
 
 <!-- Dopo la seduta -->
 <section id="dopo" class="schermata"><div id="d-contenuto"></div></section>
+
+<!-- Diario -->
+<section id="diario" class="schermata"><div id="di-contenuto"></div></section>
+
+<!-- Parere del coach -->
+<section id="parere" class="schermata"><div id="pa-contenuto"></div></section>
 
 <!-- Impostazioni -->
 <section id="impostazioni" class="schermata">
@@ -44,6 +50,10 @@
         solo il repository del diario, permesso <b>Contents: Read and write</b>.</p>
       <button type="submit" class="primario">Salva e prova la connessione</button>
       <p id="imp-esito" class="esito"></p>
+    </fieldset>
+    <fieldset><legend>Coach</legend>
+      <label class="chip largo"><input type="checkbox" name="coach_auto"><span>Parere automatico la sera (22:40)</span></label>
+      <p id="coach-esito" class="esito"></p>
     </fieldset>
     <fieldset><legend>Audio di partenza</legend>
       <label class="chip largo"><input type="checkbox" name="a_bip"><span>Bip</span></label>
