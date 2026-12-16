@@ -17,7 +17,7 @@ const controlli = [];
 const p = await ctx.newPage();
 p.on("pageerror", (e) => errori.push(String(e)));
 p.on("console", (m) => m.type() === "error" && errori.push(m.text()));
-await p.goto(base);
+await p.goto(base + "#/timer/2026-12-16_A");
 await p.waitForFunction(() => window.__pronto);
 await p.screenshot({ path: `${out}/1_inizio.png`, fullPage: true });
 await p.click("#btn-inizia");
@@ -49,7 +49,7 @@ if (accelerata !== "si") { console.log(JSON.stringify({ controlli, errori })); a
 // 2) Prova accelerata x10 della seduta intera
 const q = await ctx.newPage();
 q.on("pageerror", (e) => errori.push(String(e)));
-await q.goto(base + "?veloce=10");
+await q.goto(base + "?veloce=10#/timer/2026-12-16_A");
 await q.waitForFunction(() => window.__pronto);
 if (accelerata === "si" && process.env.ABBASSA) await q.check("#opt-abbassa");
 await q.click("#btn-inizia");

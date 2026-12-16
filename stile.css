@@ -76,3 +76,60 @@ h1 { margin: 0; font-size: 26px; line-height: 1.15; }
 
 /* Fine */
 #fine { justify-content: center; gap: 16px; text-align: center; font-size: 18px; }
+
+/* Elenco */
+a { color: inherit; }
+.indietro { display: inline-block; font-size: 18px; text-decoration: none; padding: 4px 0 10px; color: #d1d5db; }
+.bottone { display: block; text-align: center; text-decoration: none; border-radius: 14px; padding: 14px 18px; }
+.bottone.primario { background: #f9fafb; color: #111827; font-weight: 700; }
+.bottone.secondario { background: rgba(255,255,255,.14); }
+.titolo-app { font-size: 24px; margin-bottom: 12px; }
+#elenco { gap: 6px; }
+.oggi-card { background: #1f2937; border: 2px solid #fbbf24; border-radius: 18px; padding: 16px; margin-bottom: 10px;
+  display: flex; flex-direction: column; gap: 8px; }
+.oggi-card .etich { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #fbbf24; }
+.oggi-card h2 { margin: 0; font-size: 22px; }
+.oggi-card .bottone.primario { font-size: 22px; padding: 16px; }
+.settimana { margin: 14px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: #9ca3af; }
+.riga { display: flex; align-items: center; gap: 12px; text-decoration: none; background: #1f2937;
+  border-radius: 14px; padding: 12px; margin-bottom: 6px; border: 2px solid transparent; }
+.riga .lettera { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  font-weight: 800; font-size: 20px; color: #111827; background: #9ca3af; }
+.riga .testo { flex: 1; min-width: 0; }
+.riga .d { display: block; font-size: 14px; color: #9ca3af; }
+.riga .t { display: block; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.riga .min { flex: none; font-size: 14px; color: #d1d5db; }
+.riga.fatta .lettera { background: #4ade80; }
+.riga.saltata .lettera { background: #fb923c; }
+.riga.futura { opacity: .75; }
+.riga.oggi { border-color: #fbbf24; opacity: 1; }
+.legenda { font-size: 13px; color: #9ca3af; margin-top: 12px; }
+.pallino { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin: 0 4px 0 8px; vertical-align: -1px; }
+.pallino.fatta { background: #4ade80; } .pallino.saltata { background: #fb923c; }
+.pallino.futura { background: #9ca3af; } .pallino.oggi { border: 2px solid #fbbf24; }
+
+/* Scheda */
+#scheda { gap: 8px; }
+#s-contenuto { display: flex; flex-direction: column; gap: 12px; }
+#s-contenuto .sett { color: #fbbf24; font-weight: 600; }
+#s-contenuto .nota-sett { background: #1f2937; border-left: 4px solid #fbbf24; padding: 10px 12px; border-radius: 8px; margin: 0; }
+.flusso { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.flusso span { background: #1f2937; border-radius: 8px; padding: 6px 8px; }
+.blocco h2 { font-size: 19px; margin: 8px 0 4px; }
+.blocco .sotto { font-size: 14px; color: #9ca3af; margin: 0 0 8px; }
+.carta { background: #1f2937; border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+.carta .pic { background: #fff; border-radius: 10px; padding: 2px; }
+.carta .pic svg { width: 100%; height: auto; display: block; }
+.carta .n { font-size: 18px; font-weight: 700; margin-top: 6px; }
+.carta .tm { font-size: 15px; color: #fbbf24; }
+.carta .come { font-size: 15px; color: #e5e7eb; line-height: 1.4; }
+.carta details { margin-top: 6px; font-size: 14px; color: #d1d5db; }
+.carta summary { cursor: pointer; color: #93c5fd; }
+.carta dl { margin: 6px 0 0; } .carta dt { font-weight: 700; } .carta dd { margin: 0 0 6px; }
+.risc { padding-left: 20px; line-height: 1.5; margin: 0; }
+.azioni { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 8px;
+  background: #111827; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); }
+.azioni .bottone.primario { font-size: 22px; }
+.azioni .riga2 { display: flex; gap: 8px; } .azioni .riga2 > * { flex: 1; }
+.disattivo { opacity: .45; pointer-events: none; }
+.fermati { font-size: 14px; color: #fecaca; background: #3f1d1d; border-radius: 10px; padding: 10px; }

@@ -115,3 +115,26 @@ export function eventiAudio(fasi, i) {
   ev.push({ t: x.durata, tipo: !succ ? "fine" : succ.tipo === "lavoro" || succ.tipo === "defaticamento" ? "via" : "stop" });
   return ev.sort((a, b) => a.t - b.t);
 }
+
+// Parti della seduta con la loro durata (le transizioni "Prepara..." non contano)
+export function riepilogoParti(fasi) {
+  const parti = [];
+  for (const f of fasi) {
+    if (f.parte.startsWith("Prepara")) continue;
+    if (parti[parti.length - 1]?.nome !== f.parte) parti.push({ nome: f.parte, s: 0 });
+    parti[parti.length - 1].s += f.durata;
+  }
+  return parti;
+}
+
+export function fmtDurata(s) {
+  return `${Math.floor(s / 60)}′${s % 60 ? String(s % 60).padStart(2, "0") + "″" : ""}`;
+}
+
+// Stato di una seduta per i colori dell'elenco.
+// fatte: { id: { data_vera } } dal diario
+export function statoSeduta(seduta, oggiIso, fatte = {}) {
+  if (fatte[seduta.id]) return "fatta";
+  if (seduta.data_iso === oggiIso) return "oggi";
+  return seduta.data_iso < oggiIso ? "saltata" : "futura";
+}

@@ -11,9 +11,24 @@
 </head>
 <body>
 
-<!-- 1. Inizio -->
-<section id="inizio" class="schermata attiva">
-  <p class="prova">Versione di prova · una sola seduta</p>
+<!-- Elenco -->
+<section id="elenco" class="schermata">
+  <h1 class="titolo-app">Allenamento</h1>
+  <div id="e-oggi"></div>
+  <div id="e-lista"></div>
+  <p class="legenda"><span class="pallino fatta"></span> fatta <span class="pallino saltata"></span> non fatta
+    <span class="pallino futura"></span> da fare <span class="pallino oggi"></span> oggi</p>
+</section>
+
+<!-- Scheda della seduta -->
+<section id="scheda" class="schermata">
+  <a class="indietro" href="#/">‹ Elenco</a>
+  <div id="s-contenuto"></div>
+</section>
+
+<!-- Inizio timer -->
+<section id="inizio" class="schermata">
+  <a id="i-indietro" class="indietro" href="#/">‹ Scheda</a>
   <p id="i-data" class="data"></p>
   <h1 id="i-titolo"></h1>
   <p id="i-durata" class="durata"></p>
@@ -65,7 +80,7 @@
   <h1 id="f-titolo">Seduta completata</h1>
   <p id="f-durata" class="durata"></p>
   <p>Ricordati di compilare il riquadro «Dopo la seduta» sulla scheda: fatica, dolori e note.</p>
-  <button id="btn-ricomincia" class="secondario">Torna all'inizio</button>
+  <a class="bottone secondario" href="#/">Torna all'elenco</a>
 </section>
 
 <script type="module" src="app.js"></script>

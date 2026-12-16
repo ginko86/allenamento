@@ -1,6 +1,6 @@
-import { costruisciSequenza, durataTotale, eventiAudio } from "./sequenza.js";
+import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata } from "./sequenza.js";
+import { vistaElenco, vistaScheda } from "./viste.js";
 
-const SEDUTA_PROVA = "2026-12-16_A";
 const parametri = new URLSearchParams(location.search);
 const VELOCE = Number(parametri.get("veloce")) || 1; // solo per le prove: accelera il tempo
 const $ = (id) => document.getElementById(id);
@@ -247,38 +247,61 @@ $("btn-indietro").onclick = () => vaiAFase(trascorso > 3000 || idx === 0 ? idx :
 $("btn-termina").onclick = () => $("conferma").classList.add("visibile");
 $("btn-no").onclick = () => $("conferma").classList.remove("visibile");
 $("btn-si").onclick = () => termina(false);
-$("btn-ricomincia").onclick = () => mostra("inizio");
 $("btn-prova").onclick = () => {
   sbloccaAudio();
   for (let n = 5; n >= 1; n--) setTimeout(() => suona({ tipo: "conta", n, t: -n }), (5 - n) * 1000);
   setTimeout(() => suona({ tipo: "via", t: 0 }), 5000);
 };
 
+// ---------------- Navigazione ----------------
+let fatte = {}; // dal diario (tappa 3)
+function preparaTimer(id) {
+  seduta = catalogo.sedute.find((s) => s.id === id);
+  if (!seduta) { location.hash = "#/"; return; }
+  fasi = costruisciSequenza(seduta);
+  window.__fasi = fasi;
+  $("i-indietro").href = `#/seduta/${id}`;
+  $("i-data").textContent = seduta.data;
+  $("i-titolo").textContent = seduta.titolo;
+  $("i-durata").textContent = `Durata: ${fmtDurata(durataTotale(fasi))} · ${seduta.giri} giri`;
+  $("i-parti").innerHTML = riepilogoParti(fasi).map((p) => `<li>${p.nome} · ${fmtDurata(p.s)}</li>`).join("");
+  aggiornaStato();
+  mostra("inizio");
+}
+function instrada() {
+  const [, vista, id] = (location.hash || "#/").split("/");
+  if (attivo) {
+    // durante l'allenamento il tasto indietro non chiude il timer: chiede conferma
+    if (vista !== "timer" || id !== seduta.id) {
+      history.replaceState(null, "", `#/timer/${seduta.id}`);
+      $("conferma").classList.add("visibile");
+    }
+    return;
+  }
+  if (vista === "seduta") {
+    $("s-contenuto").innerHTML = vistaScheda(catalogo, id, fatte);
+    mostra("scheda"); window.scrollTo(0, 0);
+  } else if (vista === "timer") {
+    preparaTimer(id);
+  } else {
+    const v = vistaElenco(catalogo, fatte);
+    $("e-oggi").innerHTML = v.card; $("e-lista").innerHTML = v.html;
+    mostra("elenco");
+  }
+}
+
 // ---------------- Avvio ----------------
 async function avvia() {
   catalogo = await (await fetch("sedute.json")).json();
   esercizi = catalogo.esercizi;
-  const id = parametri.get("seduta") || SEDUTA_PROVA;
-  seduta = catalogo.sedute.find((s) => s.id === id);
-  fasi = costruisciSequenza(seduta);
-  window.__fasi = fasi;
-  $("i-data").textContent = seduta.data;
-  $("i-titolo").textContent = seduta.titolo;
-  const tot = durataTotale(fasi);
-  $("i-durata").textContent = `Durata: ${Math.floor(tot / 60)}′${tot % 60 ? String(tot % 60).padStart(2, "0") + "″" : ""} · ${seduta.giri} giri per blocco`;
-  const parti = [];
-  for (const f of fasi) {
-    const p = f.parte.startsWith("Prepara") ? null : f.parte;
-    if (p && parti[parti.length - 1]?.nome !== p) parti.push({ nome: p, s: 0 });
-    if (p) parti[parti.length - 1].s += f.durata;
-  }
-  $("i-parti").innerHTML = parti.map((p) =>
-    `<li>${p.nome} · ${Math.floor(p.s / 60)}′${p.s % 60 ? String(p.s % 60).padStart(2, "0") + "″" : ""}</li>`).join("");
+  const vecchio = parametri.get("seduta"); // indirizzo della versione di prova
+  if (vecchio && !location.hash) location.hash = `#/timer/${vecchio}`;
   if ("speechSynthesis" in window) {
     cercaVoce();
     speechSynthesis.addEventListener?.("voiceschanged", cercaVoce);
   }
-  aggiornaStato();
+  window.addEventListener("hashchange", instrada);
+  instrada();
   window.__pronto = true;
 }
 avvia();

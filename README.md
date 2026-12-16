@@ -1,8 +1,8 @@
 # Allenamento
 
-Timer a intervalli per le sedute di allenamento a corpo libero. Versione di prova: seduta A del 16 dicembre 2026.
+App delle sedute di allenamento a corpo libero: elenco, scheda di ogni seduta, timer a intervalli.
 
-- `index.html`, `app.js`, `stile.css`: l'app (una pagina, nessuna installazione).
+- `index.html`, `app.js`, `viste.js`, `stile.css`: l'app (una pagina, nessuna installazione). Indirizzi: `#/` elenco, `#/seduta/ID` scheda, `#/timer/ID` timer.
 - `sequenza.js`: costruisce le fasi di una seduta dal catalogo.
 - `schede/codice/`: **catalogo unico** delle sedute (`genera.py`: esercizi, sedute, calendario) e codice dei PDF.
 - `pdf/`: schede A4 da stampare, una per seduta, più `tutte_le_schede.pdf`.
@@ -18,4 +18,4 @@ cd ../.. && python3 strumenti/esporta.py schede/codice sedute.json
 ```
 - `strumenti/verifica.mjs`: prova automatica (schermate e seduta accelerata x10).
 
-Parametri per le prove: `?veloce=10` accelera il tempo, `?seduta=ID` sceglie un'altra seduta.
+Parametri per le prove: `?veloce=10` accelera il tempo, `?oggi=AAAA-MM-GG` simula un altro giorno.
