@@ -90,7 +90,7 @@ export function totaliGiorno(dati, data) {
   const bev = Object.values(dati.bevande).filter((b) => b.data === data);
   const t = { kcal: 0, p: 0, c: 0, g: 0, alcol_g: 0, unita: 0, kcal_bevande: 0, da_stimare: 0 };
   for (const p of pasti) {
-    if (p.stato === "da stimare") { t.da_stimare++; continue; }
+    if (p.stato === "da stimare" || validaStima(p).length) { t.da_stimare++; continue; } // stima illeggibile: va rifatta
     const x = totaliPasto(p);
     t.kcal += x.kcal; t.p += x.p; t.c += x.c; t.g += x.g;
   }
@@ -102,6 +102,34 @@ export function totaliGiorno(dati, data) {
   t.p = arr(t.p); t.c = arr(t.c); t.g = arr(t.g);
   t.acqua_ml = dati.acqua[data]?.ml || 0;
   return t;
+}
+
+// ---------------- Controllo della stima scritta dal coach ----------------
+// Restituisce l'elenco dei problemi (vuoto = stima leggibile). Lo usano l'app e strumenti/valida_stime.mjs.
+export function validaStima(pasto) {
+  const err = [];
+  const numero = (x) => typeof x === "number" && isFinite(x) && x >= 0;
+  const valori = (v, dove) => { if (!v || !["kcal", "p", "c", "g"].every((k) => numero(v[k]))) err.push(`${dove}: per100 deve avere kcal, p, c, g numerici`);
+    else if (v.kcal > 900 || v.p + v.c + v.g > 100.5) err.push(`${dove}: valori per 100 g impossibili`); };
+  if (!pasto || typeof pasto !== "object") return ["pasto mancante"];
+  if (!["da stimare", "da controllare", "controllato"].includes(pasto.stato)) err.push(`stato sconosciuto: ${pasto.stato}`);
+  if (pasto.stato === "da stimare") return err;
+  const ing = pasto.stima?.ingredienti;
+  if (!Array.isArray(ing) || !ing.length) return [...err, "stima.ingredienti mancante o vuoto"];
+  const ids = new Set();
+  for (const [n, i] of ing.entries()) {
+    const dove = `ingrediente ${n + 1} (${i?.nome ?? "?"})`;
+    if (!i?.id || ids.has(i.id)) err.push(`${dove}: id mancante o ripetuto`); ids.add(i?.id);
+    if (!i?.nome) err.push(`${dove}: nome mancante`);
+    if (!numero(i?.grammi) || i.grammi > 3000) err.push(`${dove}: grammi non validi`);
+    if (!["alta", "media", "bassa"].includes(i?.sicurezza)) err.push(`${dove}: sicurezza deve essere alta, media o bassa`);
+    if (i?.alternative) {
+      if (!Array.isArray(i.alternative) || i.alternative.length < 2) err.push(`${dove}: alternative deve avere almeno 2 voci`);
+      else i.alternative.forEach((a, k) => { if (!a?.nome) err.push(`${dove}: alternativa ${k + 1} senza nome`); valori(a?.per100, `${dove}, alternativa ${k + 1}`); });
+      if (i.max_scelte != null && !(Number.isInteger(i.max_scelte) && i.max_scelte >= 1)) err.push(`${dove}: max_scelte non valido`);
+    } else valori(i?.per100, dove);
+  }
+  return err;
 }
 
 // ---------------- Percorsi nel diario privato ----------------

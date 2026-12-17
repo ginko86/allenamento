@@ -1,12 +1,14 @@
 // Schermate dei pasti, delle bevande e dell'acqua
 import { BEVANDE, ACQUA, MISURE_OLIO, TIPI_PASTO, totaliPasto, totaliGiorno, totaliBevanda,
-  per100, nomeIngrediente, grammi, domandeAperte } from "./cibo.js";
+  per100, nomeIngrediente, grammi, domandeAperte, validaStima } from "./cibo.js";
 import { dataBreve } from "./viste.js";
 
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const num = (x) => String(x).replace(".", ",");
 const STATI = { "da stimare": "grigio", "da controllare": "arancio", "controllato": "verde" };
 
+export const CLAUDE = "https://claude.ai/code/project/chan_01DnZ2zZDrYf32zy12crTwhV";
+export const MSG_STIMA = "Coach: stima i pasti in attesa nel diario";
 export function vistaPasti(dati, data, seduta) {
   const t = totaliGiorno(dati, data);
   const pasti = Object.values(dati.pasti).filter((p) => p.data === data).sort((a, b) => a.ora.localeCompare(b.ora));
@@ -40,14 +42,22 @@ export function vistaPasti(dati, data, seduta) {
     <a class="bottone secondario" href="#/bevanda/${data}">🍺 Bevanda</a>
   </div>
 
+  ${(() => {
+    const attesa = (dati.richieste || []).filter((r) => r.stato !== "evasa");
+    const daStimare = Object.values(dati.pasti).filter((p) => p.stato === "da stimare" && !p.da_inviare).length;
+    if (attesa.length) return `<div class="riquadro" id="stima-attesa">Stima richiesta ${esc(attesa.at(-1).creata.slice(11, 16))}, in attesa: incolla in Claude «${MSG_STIMA}». <a class="bottone secondario" href="${CLAUDE}" target="_blank" rel="noopener">Apri Claude ›</a></div>`;
+    if (daStimare) return `<button type="button" class="secondario" id="btn-stima">Chiedi la stima adesso (${daStimare} ${daStimare === 1 ? "pasto" : "pasti"})</button><p id="stima-esito" class="esito"></p>`;
+    return "";
+  })()}
   <h2 class="sez">Pasti</h2>
   ${pasti.length ? pasti.map((p) => {
-    const x = p.stato === "da stimare" ? null : totaliPasto(p);
+    const rotta = p.stato !== "da stimare" && validaStima(p).length > 0;
+    const x = p.stato === "da stimare" || rotta ? null : totaliPasto(p);
     return `<a class="voce pasto ${STATI[p.stato]}" href="#/pasto/${p.id}" data-id="${p.id}">
       <span class="miniatura">${p.anteprima ? `<img src="${p.anteprima}" alt="">` : "🍽"}</span>
       <span class="testo"><span class="d">${esc(p.ora)} · ${esc(p.tipo)}</span>
         <span class="t">${esc(p.titolo || p.testo || "Pasto")}</span></span>
-      <span class="stato-pasto">${x ? `${x.kcal} kcal` : ""}<em>${p.stato}</em></span></a>`;
+      <span class="stato-pasto">${x ? `${x.kcal} kcal` : ""}<em>${rotta ? "stima non leggibile" : p.stato}${p.da_inviare ? " · da inviare" : ""}</em></span></a>`;
   }).join("") : `<p class="mini">Nessun pasto registrato.</p>`}
 
   <h2 class="sez">Bevande</h2>
@@ -116,6 +126,8 @@ export function vistaPasto(pasto) {
     return `${testa}<div class="riquadro">La stima arriva con il parere della sera (22:40), oppure subito con "Chiedi la stima adesso" (tappa 3).</div>
       <p class="mini">Olio: ${pasto.olio?.presente === "si" ? `sì, ${pasto.olio.misura} (${pasto.olio.grammi} g)` : esc(pasto.olio?.presente || "non so")}${pasto.testo ? ` · Hai scritto: «${esc(pasto.testo)}»` : ""}</p>`;
   }
+  const problemi = validaStima(pasto);
+  if (problemi.length) return `${testa}<div class="riquadro">La stima di questo pasto non è leggibile: chiedimela di nuovo in chat.</div><p class="mini">${problemi.map(esc).join("<br>")}</p>`;
   const corr = pasto.correzioni || {};
   const domande = domandeAperte(pasto);
   const ingr = pasto.stima.ingredienti;

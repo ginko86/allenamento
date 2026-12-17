@@ -58,7 +58,7 @@ const TIPI = [
   [/^controlli\/\d{4}-\d{2}-\d{2}\.json$/, "controllo"],
   [/^cibo\/\d{4}\/\d{4}-\d{2}-\d{2}\/bevande\.json$/, "bevande"],
   [/^cibo\/\d{4}\/\d{4}-\d{2}-\d{2}\/\d{4}(-\d+)?\.json$/, "pasto"],
-  [/^quaderno\/abituali\.json$/, "abituali"], [/^quaderno\/porzioni\.json$/, "porzioni"],
+  [/^richieste_stima\/.+\.json$/, "richiesta_stima"], [/^quaderno\/abituali\.json$/, "abituali"], [/^quaderno\/porzioni\.json$/, "porzioni"],
 ];
 const tipo = (p) => TIPI.find(([r]) => r.test(p))?.[1];
 
@@ -94,7 +94,7 @@ export function leggiParere(path, testo) {
 }
 function contenuti(cache) {
   const fatte = {}, pareri = [], richieste = [], controlli = [];
-  const cibo = { pasti: {}, bevande: {}, acqua: {}, abituali: [], porzioni: { voci: {} } };
+  const cibo = { pasti: {}, bevande: {}, acqua: {}, abituali: [], porzioni: { voci: {} }, richieste: [] };
   let coach = { automatico: false };
   // i file in attesa di invio (pasti, bevande, quaderno) valgono più della copia scaricata
   const tutti = { ...cache };
@@ -107,6 +107,7 @@ function contenuti(cache) {
       if (dati.acqua_ml != null) cibo.acqua[dati.data] = { ml: dati.acqua_ml };
     } else if (t === "abituali") cibo.abituali = dati.piatti || [];
     else if (t === "porzioni") cibo.porzioni = dati;
+    else if (t === "richiesta_stima") cibo.richieste.push({ path: p, ...dati });
   }
   for (const [p, { dati }] of Object.entries(cache)) {
     const t = tipo(p);

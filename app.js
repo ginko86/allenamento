@@ -1,8 +1,8 @@
 import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata, giriFatti } from "./sequenza.js";
 import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso, vistaDiario, vistaParere, seduteSenzaParere, vistaControllo, daFare, testoPromemoria } from "./viste.js";
 import { riduciFoto } from "./controlli.js";
-import { nuovoId, totaliPasto, totaliBevanda, BEVANDE, percorsoPasto, percorsoFoto, percorsoBevande, fileBevande, aggiornaPorzioni, anteprime, salvaAnteprima } from "./cibo.js";
-import { vistaPasti, vistaNuovoPasto, vistaPasto, vistaBevanda, tipoPerOra } from "./vistecibo.js";
+import { validaStima, nuovoId, totaliPasto, totaliBevanda, BEVANDE, percorsoPasto, percorsoFoto, percorsoBevande, fileBevande, aggiornaPorzioni, anteprime, salvaAnteprima } from "./cibo.js";
+import { vistaPasti, vistaNuovoPasto, vistaPasto, vistaBevanda, tipoPerOra, MSG_STIMA } from "./vistecibo.js";
 import { DATI_PROVA } from "./cibo_prova.js";
 import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza, scriviFile, scriviFoto, leggiFoto, mettiInCoda, inviaCodaFile, fileInCoda } from "./diario.js";
 
@@ -542,7 +542,7 @@ function instradaCibo(vista, id, extra) {
     if (!p) { location.hash = "#/pasti"; return; }
     if (!p.anteprima && anteprime()[p.id]) p.anteprima = anteprime()[p.id];
     c.innerHTML = vistaPasto(p);
-    if (p.stato !== "da stimare") collegaRisultato(p);
+    if (p.stato !== "da stimare" && !validaStima(p).length) collegaRisultato(p);
     if (!p.anteprima && p.foto && impostazioni.chiave && !PROVA_CIBO) leggiFoto(p.foto).then((u) => {
       p.anteprima = u; const img = document.createElement("img"); img.className = "foto-pasto"; img.src = u;
       c.querySelector("h1 + p")?.after(img);
@@ -555,6 +555,25 @@ function instradaCibo(vista, id, extra) {
   mostra("cibo"); window.scrollTo(0, 0);
 }
 function collegaPasti(data) {
+  const bs = $("btn-stima");
+  if (bs) bs.onclick = async () => {
+    const esito = $("stima-esito"), d = new Date();
+    const hhmm = `${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
+    const pasti = Object.values(cibo.pasti).filter((p) => p.stato === "da stimare" && !p.da_inviare).map((p) => p.id).sort();
+    const richiesta = { versione: 1, creata: `${oggiIso()}T${hhmm.slice(0, 2)}:${hhmm.slice(2)}`, stato: "in attesa", pasti };
+    esito.className = "esito"; esito.textContent = "Salvo la richiesta...";
+    try {
+      await scriviFile(`richieste_stima/${oggiIso()}-${hhmm}.json`, richiesta, "Richiesta di stima dei pasti");
+    } catch (e) {
+      esito.className = "esito no"; esito.textContent = impostazioni.chiave ? "Richiesta non salvata: serve la connessione." : "Prima collega il diario nelle impostazioni.";
+      return;
+    }
+    let copiato = false;
+    try { await navigator.clipboard.writeText(MSG_STIMA); copiato = true; } catch (e) {}
+    window.__richiestaStima = { richiesta, copiato };
+    diario = await caricaDiario({ rete: false }); fatte = diario.fatte; ciboDalDiario();
+    instradaCibo("pasti", data);
+  };
   document.querySelectorAll("[data-acqua]").forEach((b) => b.onclick = () => {
     const ml = Math.max(0, (cibo.acqua[data]?.ml || 0) + Number(b.dataset.acqua));
     cibo.acqua[data] = { ml }; salvaBevande(data);
