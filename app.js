@@ -1,6 +1,9 @@
 import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata, giriFatti } from "./sequenza.js";
 import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso, vistaDiario, vistaParere, seduteSenzaParere, vistaControllo, daFare, testoPromemoria } from "./viste.js";
 import { riduciFoto } from "./controlli.js";
+import { caricaCibo, salvaCibo, nuovoId, totaliPasto, totaliBevanda, BEVANDE, alcolPorzione, kcalPorzione, UNITA_G, MISURE_OLIO } from "./cibo.js";
+import { vistaPasti, vistaNuovoPasto, vistaPasto, vistaBevanda, tipoPerOra } from "./vistecibo.js";
+import { DATI_PROVA } from "./cibo_prova.js";
 import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza, scriviFile, scriviFoto, leggiFoto } from "./diario.js";
 
 const parametri = new URLSearchParams(location.search);
@@ -278,7 +281,7 @@ function preparaTimer(id) {
   mostra("inizio");
 }
 function instrada() {
-  const [, vista, id] = (location.hash || "#/").split("/");
+  const [, vista, id, extra] = (location.hash || "#/").split("/");
   if (attivo) {
     // durante l'allenamento il tasto indietro non chiude il timer: chiede conferma
     if (vista !== "timer" || id !== seduta.id) {
@@ -295,6 +298,7 @@ function instrada() {
     return;
   }
   if (vista === "impostazioni") { mostraImpostazioni(); return; }
+  if (vista === "pasti" || vista === "pasto" || vista === "bevanda") { instradaCibo(vista, id, extra); return; }
   if (vista === "diario") {
     $("di-contenuto").innerHTML = vistaDiario(catalogo, diario, oggiIso());
     collegaDiario();
@@ -487,6 +491,157 @@ $("f-imp").addEventListener("submit", async (ev) => {
 });
 window.addEventListener("online", async () => { await inviaCoda(); aggiornaDiario(); });
 
+
+// ---------------- Pasti, bevande, acqua ----------------
+let cibo = caricaCibo();
+window.__cibo = () => cibo;
+const oraAdesso = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const numero = (v) => (v === "" || v == null ? null : Number(String(v).replace(",", ".")));
+function salvaEaggiorna() { salvaCibo(cibo); }
+function instradaCibo(vista, id, extra) {
+  const c = $("ci-contenuto");
+  if (vista === "pasti") {
+    const data = /^\d{4}-\d{2}-\d{2}$/.test(id || "") ? id : oggiIso();
+    const sed = catalogo.sedute.find((s) => s.data_iso === data);
+    c.innerHTML = vistaPasti(cibo, data, sed);
+    collegaPasti(data);
+  } else if (vista === "pasto" && id === "nuovo") {
+    c.innerHTML = vistaNuovoPasto(extra === "testo" ? "testo" : "foto", oggiIso(), oraAdesso(), cibo.abituali);
+    collegaNuovoPasto();
+  } else if (vista === "pasto") {
+    const p = cibo.pasti[decodeURIComponent(id || "")];
+    if (!p) { location.hash = "#/pasti"; return; }
+    c.innerHTML = vistaPasto(p);
+    if (p.stato !== "da stimare") collegaRisultato(p);
+  } else {
+    const data = /^\d{4}-\d{2}-\d{2}$/.test(id || "") ? id : oggiIso();
+    c.innerHTML = vistaBevanda(data, oraAdesso());
+    collegaBevanda();
+  }
+  mostra("cibo"); window.scrollTo(0, 0);
+}
+function collegaPasti(data) {
+  document.querySelectorAll("[data-acqua]").forEach((b) => b.onclick = () => {
+    const ml = Math.max(0, (cibo.acqua[data]?.ml || 0) + Number(b.dataset.acqua));
+    cibo.acqua[data] = { ml, aggiornato: new Date().toISOString() }; salvaEaggiorna();
+    instradaCibo("pasti", data);
+  });
+  document.querySelectorAll("[data-togli-bevanda]").forEach((b) => b.onclick = () => {
+    delete cibo.bevande[b.dataset.togliBevanda]; salvaEaggiorna(); instradaCibo("pasti", data);
+  });
+}
+function collegaNuovoPasto() {
+  const f = $("f-pasto");
+  const dett = () => $("olio-dett").classList.toggle("nascosto", f.olio.value !== "si");
+  let tipoScelto = false; // finché non scegli tu, il tipo di pasto segue l'ora
+  f.addEventListener("change", (e) => {
+    dett();
+    if (e.target.name === "tipo") tipoScelto = true;
+    if (e.target.name === "ora" && !tipoScelto) f.querySelector(`[name="tipo"][value="${tipoPerOra(e.target.value)}"]`).checked = true;
+    if (e.target.name === "olio_misura") f.olio_g.value = e.target.dataset.g;
+    if (e.target.name === "foto" && e.target.files[0]) {
+      const img = $("foto-anteprima"); img.src = URL.createObjectURL(e.target.files[0]); img.classList.remove("nascosto");
+    }
+  });
+  f.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const d = new FormData(f), data = d.get("data"), ora = d.get("ora") || oraAdesso();
+    const id = nuovoId(data, ora, cibo.pasti);
+    const ab = d.get("abituale");
+    let pasto;
+    if (ab != null) {
+      const a = cibo.abituali[Number(ab)];
+      pasto = { ...structuredClone(a), id, data, ora, tipo: d.get("tipo"), stato: "controllato", abituale: true, salvato_il: new Date().toISOString() };
+    } else {
+      const olio = d.get("olio");
+      pasto = { versione: 1, id, data, ora, tipo: d.get("tipo"), testo: d.get("testo") || "", stato: "da stimare",
+        olio: { presente: olio, ...(olio === "si" ? { misura: d.get("olio_misura"), grammi: numero(d.get("olio_g")) } : {}) },
+        foto: null, salvato_il: new Date().toISOString() };
+      const file = d.get("foto");
+      if (file && file.size) {
+        $("p-esito").textContent = "Riduco la foto...";
+        const grande = await riduciFoto(file, 1092);
+        const piccola = await riduciFoto(file, 320, 0.7);
+        pasto.foto = `cibo/${data.slice(0, 4)}/${data}/${ora.replace(":", "")}.jpg`;
+        pasto.anteprima = "data:image/jpeg;base64," + piccola.base64;
+        window.__fotoPasto = { larghezza: grande.larghezza, altezza: grande.altezza, byte: grande.byte }; // tappa 2: va nel diario
+      } else if (!pasto.testo) {
+        $("p-esito").className = "esito no"; $("p-esito").textContent = "Serve una foto o una riga su cosa c'è."; return;
+      }
+    }
+    cibo.pasti[id] = pasto; salvaEaggiorna();
+    location.hash = `#/pasti/${data}`;
+  };
+}
+function collegaRisultato(p) {
+  const f = $("f-risultato");
+  const corr = (p.correzioni ||= {});
+  const ridisegna = () => { $("ci-contenuto").innerHTML = vistaPasto(p); collegaRisultato(p); };
+  f.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.name === "olio") { p.olio = { ...p.olio, presente: t.value, grammi: p.olio?.grammi ?? 10 }; ridisegna(); return; }
+    if (t.name === "olio_g") { p.olio.grammi = numero(t.value); ridisegna(); return; }
+    if (t.dataset.alt) {
+      const ing = p.stima.ingredienti.find((i) => i.id === t.dataset.alt), max = ing.max_scelte || 1;
+      let sc = [...f.querySelectorAll(`[data-alt="${ing.id}"]:checked`)].map((x) => Number(x.value));
+      if (sc.length > max) { t.checked = false; sc = sc.filter((x) => x !== Number(t.value)); }
+      (corr[ing.id] ||= {}).scelte = sc; ridisegna(); return;
+    }
+    if (t.dataset.grammi) {
+      const v = numero(t.value); const c = (corr[t.dataset.grammi] ||= {});
+      if (v == null) delete c.grammi; else c.grammi = v;
+      ridisegna(); return;
+    }
+  });
+  f.querySelectorAll("[data-togli]").forEach((b) => b.onclick = () => { const c = (corr[b.dataset.togli] ||= {}); c.tolto = !c.tolto; ridisegna(); });
+  $("btn-abituale").onclick = () => {
+    const nome = prompt("Nome del piatto abituale", p.titolo || p.testo || "");
+    if (!nome) return;
+    const { id, data, ora, stato, anteprima, foto, salvato_il, ...resto } = structuredClone(p);
+    cibo.abituali.push({ ...resto, titolo: nome }); salvaEaggiorna();
+    $("r-esito").className = "esito ok"; $("r-esito").textContent = `Salvato tra i piatti abituali: ${nome}`;
+  };
+  f.onsubmit = (ev) => {
+    ev.preventDefault();
+    p.stato = "controllato"; p.controllato_il = new Date().toISOString(); p.totali = totaliPasto(p);
+    cibo.pasti[p.id] = p; salvaEaggiorna();
+    location.hash = `#/pasti/${p.data}`;
+  };
+}
+function collegaBevanda() {
+  const f = $("f-bevanda"); let q = 1;
+  const voce = () => BEVANDE.find((b) => b.voce === f.voce.value);
+  const imposta = () => {
+    const b = voce(); f.ml.value = b.ml;
+    f.gradazione.value = b.gradazione ?? ""; $("b-grad-l").classList.toggle("nascosto", b.gradazione == null);
+    $("b-nota").textContent = b.nota || ""; calcola();
+  };
+  const attuale = () => {
+    const b = voce();
+    return { voce: b.voce, nome: b.nome, ml: numero(f.ml.value) ?? b.ml,
+      gradazione: b.gradazione == null ? null : (numero(f.gradazione.value) ?? b.gradazione), quantita: q };
+  };
+  const calcola = () => {
+    $("b-q").textContent = q;
+    const x = totaliBevanda(attuale());
+    $("b-calcolo").innerHTML = `<b>${x.kcal} kcal</b> · alcol ${String(x.alcol_g).replace(".", ",")} g · ${String(x.unita).replace(".", ",")} unità`;
+  };
+  f.querySelectorAll("[data-q]").forEach((b) => b.onclick = () => { q = Math.max(1, q + Number(b.dataset.q)); calcola(); });
+  f.addEventListener("change", (e) => { if (e.target.name === "voce") imposta(); else calcola(); });
+  f.addEventListener("input", calcola);
+  imposta();
+  f.onsubmit = (ev) => {
+    ev.preventDefault();
+    const d = new FormData(f), data = d.get("data"), ora = d.get("ora") || oraAdesso();
+    const id = "b-" + nuovoId(data, ora, Object.fromEntries(Object.keys(cibo.bevande).map((k) => [k.slice(2), 1])));
+    const b = attuale();
+    if (b.gradazione == null) delete b.gradazione;
+    cibo.bevande[id] = { versione: 1, id, data, ora, occasione: d.get("occasione"), ...b, ...totaliBevanda(attuale()), salvato_il: new Date().toISOString() };
+    salvaEaggiorna();
+    location.hash = `#/pasti/${data}`;
+  };
+}
+
 // ---------------- Avvio ----------------
 async function avvia() {
   catalogo = await (await fetch("sedute.json")).json();
@@ -498,6 +653,7 @@ async function avvia() {
     speechSynthesis.addEventListener?.("voiceschanged", cercaVoce);
   }
   window.addEventListener("hashchange", instrada);
+  if (parametri.get("prova") === "cibo") { cibo = structuredClone(DATI_PROVA); salvaCibo(cibo); } // solo per le prove
   diario = await caricaDiario({ rete: false }); fatte = diario.fatte; window.__diario = diario; // prima la copia locale, poi GitHub
   window.__fatte = fatte;
   instrada();

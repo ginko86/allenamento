@@ -208,3 +208,39 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
   background: url(icona/soggetto.webp) center bottom / contain no-repeat; opacity: .22; }
 .titolo-app { display: flex; align-items: center; gap: 10px; }
 .logo { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+
+/* Pasti, bevande, acqua */
+#ci-contenuto { display: flex; flex-direction: column; gap: 8px; }
+.sez { font-size: 18px; margin: 10px 0 0; }
+.cibo-tot { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cibo-tot div { padding: 8px 6px; } .cibo-tot b { font-size: 20px; } .cibo-tot span { font-size: 11px; }
+.acqua { background: #0c4a6e; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.acqua-tot { font-size: 18px; } .acqua-tot b { font-size: 24px; }
+.acqua-btn { display: flex; gap: 6px; } .acqua-btn button { flex: 1; padding: 10px 6px; font-size: 15px; }
+.acqua-btn button:last-child { flex: none; width: 48px; }
+.cibo-azioni { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.cibo-azioni .bottone { margin: 0; padding: 12px 4px; font-size: 15px; text-align: center; }
+.voce .miniatura { flex: none; width: 48px; height: 48px; border-radius: 10px; background: #111827; display: grid; place-items: center; font-size: 24px; overflow: hidden; }
+.voce .miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.stato-pasto { text-align: right; font-weight: 700; font-size: 15px; } .stato-pasto em { display: block; font-style: normal; font-weight: 400; font-size: 12px; color: #9ca3af; }
+.voce.pasto.grigio { border-left: 6px solid #9ca3af; } .voce.pasto.arancio { border-left: 6px solid #fb923c; } .voce.pasto.verde { border-left: 6px solid #4ade80; }
+.voce .togli, .tabella-ing .togli { background: transparent; padding: 6px 8px; color: #9ca3af; }
+.st-grigio { color: #d1d5db; } .st-arancio { color: #fb923c; } .st-verde { color: #4ade80; }
+.foto-pasto { width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; }
+.riquadro { background: var(--riquadro); border-radius: 12px; padding: 12px; font-size: 15px; }
+.scelte { display: flex; flex-wrap: wrap; gap: 6px; }
+.domanda p { margin: 0 0 6px; font-size: 15px; } .domanda.aperta p { color: #fbbf24; font-weight: 700; }
+.tabella-ing { overflow-x: auto; background: var(--riquadro); border-radius: 12px; }
+.tabella-ing table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabella-ing th, .tabella-ing td { padding: 6px 3px; text-align: right; border-bottom: 1px solid #1f2937; }
+.tabella-ing th:first-child, .tabella-ing td.nome { text-align: left; }
+.tabella-ing td.nome { font-size: 14px; } .tabella-ing tfoot th { font-size: 14px; border: 0; }
+.tabella-ing .gr { white-space: nowrap; } .tabella-ing .gr .stima { color: #9ca3af; margin-right: 3px; }
+.tabella-ing .gr input { width: 54px; padding: 6px 4px; font-size: 15px; text-align: right; }
+.tabella-ing tr.tolto td { opacity: .4; text-decoration: line-through; }
+.sic { display: block; font-size: 11px; color: #9ca3af; } .sic.bassa { color: #fbbf24; }
+.quantita { display: flex; align-items: center; gap: 16px; } .quantita b { font-size: 28px; min-width: 30px; text-align: center; }
+.quantita button { width: 56px; font-size: 24px; padding: 8px; }
+.foto-scelta input { position: absolute; opacity: 0; width: 1px; }
+.foto-scelta span { display: block; text-align: center; padding: 16px; border: 2px dashed #6b7280; border-radius: 12px; font-size: 17px; }
+.foto-scelta .anteprima { aspect-ratio: auto; max-height: 240px; }
