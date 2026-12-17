@@ -1,10 +1,10 @@
 import { costruisciSequenza, durataTotale, eventiAudio, riepilogoParti, fmtDurata, giriFatti } from "./sequenza.js";
 import { vistaElenco, vistaScheda, vistaDopo, leggiFormDopo, oggiIso, vistaDiario, vistaParere, seduteSenzaParere, vistaControllo, daFare, testoPromemoria } from "./viste.js";
 import { riduciFoto } from "./controlli.js";
-import { caricaCibo, salvaCibo, nuovoId, totaliPasto, totaliBevanda, BEVANDE, alcolPorzione, kcalPorzione, UNITA_G, MISURE_OLIO } from "./cibo.js";
+import { nuovoId, totaliPasto, totaliBevanda, BEVANDE, percorsoPasto, percorsoFoto, percorsoBevande, fileBevande, aggiornaPorzioni, anteprime, salvaAnteprima } from "./cibo.js";
 import { vistaPasti, vistaNuovoPasto, vistaPasto, vistaBevanda, tipoPerOra } from "./vistecibo.js";
 import { DATI_PROVA } from "./cibo_prova.js";
-import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza, scriviFile, scriviFoto, leggiFoto } from "./diario.js";
+import { impostazioni, provaConnessione, caricaDiario, salva, inviaCoda, giorniAllaScadenza, scriviFile, scriviFoto, leggiFoto, mettiInCoda, inviaCodaFile, fileInCoda } from "./diario.js";
 
 const parametri = new URLSearchParams(location.search);
 const VELOCE = Number(parametri.get("veloce")) || 1; // solo per le prove: accelera il tempo
@@ -334,14 +334,15 @@ function avvisi() {
   if (g !== null && g <= 30) a.push({ testo: g < 0 ? "La chiave del diario è scaduta: rinnovala ›" : `La chiave del diario scade tra ${g} giorni: rinnovala ›`, link: "#/impostazioni" });
   const prom = testoPromemoria(daFare(diario.controlli, oggiIso()), oggiIso());
   if (prom) a.push({ testo: prom, link: `#/controllo/${oggiIso()}` });
-  const daInviare = Object.values(fatte).filter((x) => x.da_inviare).length;
-  if (daInviare) a.push({ testo: `${daInviare} ${daInviare === 1 ? "scheda" : "schede"} da inviare al diario: riprovo appena c'è connessione ›`, link: "#/impostazioni" });
+  const daInviare = Object.values(fatte).filter((x) => x.da_inviare).length + fileInCoda();
+  if (daInviare) a.push({ testo: `${daInviare} ${daInviare === 1 ? "voce" : "voci"} da inviare al diario: riprovo appena c'è connessione ›`, link: "#/impostazioni" });
   return a;
 }
 async function aggiornaDiario() {
   diario = await caricaDiario(); fatte = diario.fatte;
   window.__fatte = fatte; window.__diario = diario;
-  if (!attivo && (["", "#", "#/", "#/diario"].includes(location.hash) || location.hash.startsWith("#/seduta/") || location.hash.startsWith("#/parere/"))) instrada();
+  ciboDalDiario();
+  if (!attivo && (["", "#", "#/", "#/diario", "#/pasti"].includes(location.hash) || location.hash.startsWith("#/seduta/") || location.hash.startsWith("#/parere/") || location.hash.startsWith("#/pasti/"))) instrada();
 }
 function collegaFormDopo() {
   const form = $("f-dopo");
@@ -493,17 +494,45 @@ window.addEventListener("online", async () => { await inviaCoda(); aggiornaDiari
 
 
 // ---------------- Pasti, bevande, acqua ----------------
-let cibo = caricaCibo();
+const PROVA_CIBO = parametri.get("prova") === "cibo"; // solo per le prove: dati finti, niente diario
+let cibo = { pasti: {}, bevande: {}, acqua: {}, abituali: [], porzioni: { voci: {} } };
 window.__cibo = () => cibo;
+const ciboDalDiario = () => { if (!PROVA_CIBO) cibo = diario.cibo; };
+const adesso = () => new Date().toISOString();
+// Ogni salvataggio va in coda e parte subito verso il diario privato; senza rete riparte da solo
+function invia() {
+  if (PROVA_CIBO) return;
+  inviaCodaFile().then((r) => { window.__ultimoInvioCibo = r; return aggiornaDiario(); });
+}
+const senzaLocali = ({ anteprima, da_inviare, ...resto }) => resto;
+function salvaPasto(p, foto) {
+  cibo.pasti[p.id] = p;
+  if (PROVA_CIBO) return;
+  if (foto) mettiInCoda({ path: percorsoFoto(p), foto: true, base64: foto, messaggio: `Foto pasto ${p.id}`, salvato: adesso() });
+  mettiInCoda({ path: percorsoPasto(p), dati: senzaLocali(p), messaggio: `Pasto ${p.id} (${p.stato})`, salvato: adesso() });
+  invia();
+}
+function salvaBevande(data) {
+  if (PROVA_CIBO) return;
+  mettiInCoda({ path: percorsoBevande(data), dati: fileBevande(cibo, data), messaggio: `Bevande e acqua ${data}`, salvato: adesso() });
+  invia();
+}
+function salvaQuaderno(quale) {
+  if (PROVA_CIBO) return;
+  if (quale === "abituali") mettiInCoda({ path: "quaderno/abituali.json", dati: { versione: 1, piatti: cibo.abituali, aggiornato: adesso() }, messaggio: "Piatti abituali", salvato: adesso() });
+  else mettiInCoda({ path: "quaderno/porzioni.json", dati: cibo.porzioni, messaggio: "Quaderno delle porzioni", salvato: adesso() });
+  invia();
+}
 const oraAdesso = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 const numero = (v) => (v === "" || v == null ? null : Number(String(v).replace(",", ".")));
-function salvaEaggiorna() { salvaCibo(cibo); }
 function instradaCibo(vista, id, extra) {
   const c = $("ci-contenuto");
   if (vista === "pasti") {
     const data = /^\d{4}-\d{2}-\d{2}$/.test(id || "") ? id : oggiIso();
     const sed = catalogo.sedute.find((s) => s.data_iso === data);
-    c.innerHTML = vistaPasti(cibo, data, sed);
+    const ante = anteprime();
+    const conAnte = { ...cibo, pasti: Object.fromEntries(Object.entries(cibo.pasti).map(([k, p]) => [k, ante[k] && !p.anteprima ? { ...p, anteprima: ante[k] } : p])) };
+    c.innerHTML = vistaPasti(conAnte, data, sed);
     collegaPasti(data);
   } else if (vista === "pasto" && id === "nuovo") {
     c.innerHTML = vistaNuovoPasto(extra === "testo" ? "testo" : "foto", oggiIso(), oraAdesso(), cibo.abituali);
@@ -511,8 +540,13 @@ function instradaCibo(vista, id, extra) {
   } else if (vista === "pasto") {
     const p = cibo.pasti[decodeURIComponent(id || "")];
     if (!p) { location.hash = "#/pasti"; return; }
+    if (!p.anteprima && anteprime()[p.id]) p.anteprima = anteprime()[p.id];
     c.innerHTML = vistaPasto(p);
     if (p.stato !== "da stimare") collegaRisultato(p);
+    if (!p.anteprima && p.foto && impostazioni.chiave && !PROVA_CIBO) leggiFoto(p.foto).then((u) => {
+      p.anteprima = u; const img = document.createElement("img"); img.className = "foto-pasto"; img.src = u;
+      c.querySelector("h1 + p")?.after(img);
+    }).catch(() => {});
   } else {
     const data = /^\d{4}-\d{2}-\d{2}$/.test(id || "") ? id : oggiIso();
     c.innerHTML = vistaBevanda(data, oraAdesso());
@@ -523,11 +557,11 @@ function instradaCibo(vista, id, extra) {
 function collegaPasti(data) {
   document.querySelectorAll("[data-acqua]").forEach((b) => b.onclick = () => {
     const ml = Math.max(0, (cibo.acqua[data]?.ml || 0) + Number(b.dataset.acqua));
-    cibo.acqua[data] = { ml, aggiornato: new Date().toISOString() }; salvaEaggiorna();
+    cibo.acqua[data] = { ml }; salvaBevande(data);
     instradaCibo("pasti", data);
   });
   document.querySelectorAll("[data-togli-bevanda]").forEach((b) => b.onclick = () => {
-    delete cibo.bevande[b.dataset.togliBevanda]; salvaEaggiorna(); instradaCibo("pasti", data);
+    delete cibo.bevande[b.dataset.togliBevanda]; salvaBevande(data); instradaCibo("pasti", data);
   });
 }
 function collegaNuovoPasto() {
@@ -548,7 +582,7 @@ function collegaNuovoPasto() {
     const d = new FormData(f), data = d.get("data"), ora = d.get("ora") || oraAdesso();
     const id = nuovoId(data, ora, cibo.pasti);
     const ab = d.get("abituale");
-    let pasto;
+    let pasto, foto = null;
     if (ab != null) {
       const a = cibo.abituali[Number(ab)];
       pasto = { ...structuredClone(a), id, data, ora, tipo: d.get("tipo"), stato: "controllato", abituale: true, salvato_il: new Date().toISOString() };
@@ -562,14 +596,16 @@ function collegaNuovoPasto() {
         $("p-esito").textContent = "Riduco la foto...";
         const grande = await riduciFoto(file, 1092);
         const piccola = await riduciFoto(file, 320, 0.7);
-        pasto.foto = `cibo/${data.slice(0, 4)}/${data}/${ora.replace(":", "")}.jpg`;
+        pasto.foto = percorsoFoto(pasto);
         pasto.anteprima = "data:image/jpeg;base64," + piccola.base64;
-        window.__fotoPasto = { larghezza: grande.larghezza, altezza: grande.altezza, byte: grande.byte }; // tappa 2: va nel diario
+        salvaAnteprima(id, pasto.anteprima);
+        foto = grande.base64;
+        window.__fotoPasto = { larghezza: grande.larghezza, altezza: grande.altezza, byte: grande.byte };
       } else if (!pasto.testo) {
         $("p-esito").className = "esito no"; $("p-esito").textContent = "Serve una foto o una riga su cosa c'è."; return;
       }
     }
-    cibo.pasti[id] = pasto; salvaEaggiorna();
+    salvaPasto(pasto, foto);
     location.hash = `#/pasti/${data}`;
   };
 }
@@ -598,13 +634,15 @@ function collegaRisultato(p) {
     const nome = prompt("Nome del piatto abituale", p.titolo || p.testo || "");
     if (!nome) return;
     const { id, data, ora, stato, anteprima, foto, salvato_il, ...resto } = structuredClone(p);
-    cibo.abituali.push({ ...resto, titolo: nome }); salvaEaggiorna();
+    const { correzioni, ...base } = resto;
+    cibo.abituali.push({ ...base, correzioni, titolo: nome, olio: p.olio }); salvaQuaderno("abituali");
     $("r-esito").className = "esito ok"; $("r-esito").textContent = `Salvato tra i piatti abituali: ${nome}`;
   };
   f.onsubmit = (ev) => {
     ev.preventDefault();
     p.stato = "controllato"; p.controllato_il = new Date().toISOString(); p.totali = totaliPasto(p);
-    cibo.pasti[p.id] = p; salvaEaggiorna();
+    salvaPasto(p);
+    cibo.porzioni = aggiornaPorzioni(cibo.porzioni, p); salvaQuaderno("porzioni");
     location.hash = `#/pasti/${p.data}`;
   };
 }
@@ -636,8 +674,8 @@ function collegaBevanda() {
     const id = "b-" + nuovoId(data, ora, Object.fromEntries(Object.keys(cibo.bevande).map((k) => [k.slice(2), 1])));
     const b = attuale();
     if (b.gradazione == null) delete b.gradazione;
-    cibo.bevande[id] = { versione: 1, id, data, ora, occasione: d.get("occasione"), ...b, ...totaliBevanda(attuale()), salvato_il: new Date().toISOString() };
-    salvaEaggiorna();
+    cibo.bevande[id] = { versione: 1, id, data, ora, occasione: d.get("occasione"), ...b, ...totaliBevanda(attuale()), salvato_il: adesso() };
+    salvaBevande(data);
     location.hash = `#/pasti/${data}`;
   };
 }
@@ -653,8 +691,9 @@ async function avvia() {
     speechSynthesis.addEventListener?.("voiceschanged", cercaVoce);
   }
   window.addEventListener("hashchange", instrada);
-  if (parametri.get("prova") === "cibo") { cibo = structuredClone(DATI_PROVA); salvaCibo(cibo); } // solo per le prove
+  if (PROVA_CIBO) cibo = structuredClone(DATI_PROVA);
   diario = await caricaDiario({ rete: false }); fatte = diario.fatte; window.__diario = diario; // prima la copia locale, poi GitHub
+  ciboDalDiario();
   window.__fatte = fatte;
   instrada();
   window.__pronto = true;

@@ -104,13 +104,57 @@ export function totaliGiorno(dati, data) {
   return t;
 }
 
-// ---------------- Archivio locale (tappa 1; dalla tappa 2 anche nel diario su GitHub) ----------------
-const CHIAVE = "cibo.dati";
-export function caricaCibo() {
-  try { const d = JSON.parse(localStorage.getItem(CHIAVE)); if (d) return { pasti: {}, bevande: {}, acqua: {}, abituali: [], ...d }; } catch {}
-  return { pasti: {}, bevande: {}, acqua: {}, abituali: [] };
+// ---------------- Percorsi nel diario privato ----------------
+// cibo/AAAA/AAAA-MM-GG/hhmm.json (pasto) · hhmm.jpg (foto) · bevande.json (bevande e acqua del giorno)
+export const percorsoPasto = (p) => `cibo/${p.data.slice(0, 4)}/${p.data}/${p.id.slice(11)}.json`;
+export const percorsoFoto = (p) => percorsoPasto(p).replace(/\.json$/, ".jpg");
+export const percorsoBevande = (data) => `cibo/${data.slice(0, 4)}/${data}/bevande.json`;
+export function fileBevande(cibo, data) {
+  const voci = Object.values(cibo.bevande).filter((b) => b.data === data).sort((a, b) => a.ora.localeCompare(b.ora));
+  const t = totaliGiorno({ ...cibo, pasti: {} }, data);
+  return { versione: 1, data, voci, acqua_ml: cibo.acqua[data]?.ml || 0,
+    totali: { kcal: t.kcal_bevande, alcol_g: t.alcol_g, unita: t.unita }, aggiornato: new Date().toISOString() };
 }
-export const salvaCibo = (d) => localStorage.setItem(CHIAVE, JSON.stringify(d));
+
+// ---------------- Quaderno delle porzioni ----------------
+// Per ogni ingrediente corretto: stima e grammi tuoi. Il coach lo legge a ogni stima.
+export const chiaveNome = (n) => String(n).toLowerCase().replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim();
+export function aggiornaPorzioni(porzioni, pasto) {
+  const voci = { ...(porzioni?.voci || {}) };
+  for (const ing of pasto.stima?.ingredienti || []) {
+    const c = pasto.correzioni?.[ing.id];
+    if (!c || c.tolto || c.grammi == null) continue;
+    const k = chiaveNome(nomeIngrediente(ing, c));
+    voci[k] = [...(voci[k] || []).filter((x) => x.pasto !== pasto.id), { pasto: pasto.id, data: pasto.data, stima: ing.grammi, tuoi: c.grammi }].slice(-20);
+  }
+  if (pasto.olio?.presente === "si" && pasto.olio.grammi != null) {
+    voci.olio = [...(voci.olio || []).filter((x) => x.pasto !== pasto.id), { pasto: pasto.id, data: pasto.data, misura: pasto.olio.misura || null, tuoi: pasto.olio.grammi }].slice(-20);
+  }
+  return { versione: 1, voci, riassunto: riassuntoPorzioni(voci), aggiornato: new Date().toISOString() };
+}
+// Riassunto: porzione abituale (mediana dei tuoi grammi) e scarto medio della stima (%)
+export function riassuntoPorzioni(voci) {
+  const med = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  return Object.fromEntries(Object.entries(voci).map(([k, v]) => {
+    const conStima = v.filter((x) => x.stima != null && x.tuoi > 0);
+    return [k, { volte: v.length, porzione_abituale_g: med(v.map((x) => x.tuoi)),
+      scarto_medio_pct: conStima.length ? Math.round(conStima.reduce((a, x) => a + (x.stima - x.tuoi) / x.tuoi, 0) / conStima.length * 100) : null }];
+  }));
+}
+// Scarto medio della settimana tra stima e correzione (in valore assoluto, %): misura se miglioro
+export function scartoSettimana(porzioni, daData, aData) {
+  const r = Object.values(porzioni.voci || {}).flat().filter((x) => x.stima != null && x.tuoi > 0 && x.data >= daData && x.data <= aData);
+  return r.length ? { n: r.length, pct: Math.round(r.reduce((a, x) => a + Math.abs(x.stima - x.tuoi) / x.tuoi, 0) / r.length * 100) } : null;
+}
+
+// ---------------- Anteprime (solo su questo telefono) ----------------
+const ANTE = "cibo.anteprime";
+export function anteprime() { try { return JSON.parse(localStorage.getItem(ANTE)) || {}; } catch { return {}; } }
+export function salvaAnteprima(id, url) {
+  const a = anteprime(); a[id] = url;
+  const chiavi = Object.keys(a).sort(); while (chiavi.length > 60) delete a[chiavi.shift()];
+  localStorage.setItem(ANTE, JSON.stringify(a));
+}
 export function nuovoId(data, ora, esistenti) {
   let id = `${data}-${ora.replace(":", "")}`, n = 2;
   while (esistenti[id]) id = `${data}-${ora.replace(":", "")}-${n++}`;

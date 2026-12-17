@@ -41,4 +41,5 @@ export const DATI_PROVA = {
   },
   acqua: { [D]: { ml: 1200 } },
   abituali: [],
+  porzioni: { voci: {} },
 };

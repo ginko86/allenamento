@@ -2,7 +2,7 @@
 // La chiave resta solo nel browser del telefono (localStorage).
 
 const K = { chiave: "diario.chiave", repo: "diario.repo", scadenza: "diario.scadenza",
-  cache: "diario.cache", coda: "diario.coda" };
+  cache: "diario.cache", coda: "diario.coda", codaFile: "diario.coda_file" };
 const API = "https://api.github.com";
 const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const scrivi = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -56,6 +56,9 @@ const TIPI = [
   [/^\d{4}\/.+\.json$/, "seduta"], [/^pareri\/.+\.md$/, "parere"],
   [/^richieste\/.+\.json$/, "richiesta"], [/^impostazioni\/coach\.json$/, "coach"],
   [/^controlli\/\d{4}-\d{2}-\d{2}\.json$/, "controllo"],
+  [/^cibo\/\d{4}\/\d{4}-\d{2}-\d{2}\/bevande\.json$/, "bevande"],
+  [/^cibo\/\d{4}\/\d{4}-\d{2}-\d{2}\/\d{4}(-\d+)?\.json$/, "pasto"],
+  [/^quaderno\/abituali\.json$/, "abituali"], [/^quaderno\/porzioni\.json$/, "porzioni"],
 ];
 const tipo = (p) => TIPI.find(([r]) => r.test(p))?.[1];
 
@@ -91,7 +94,20 @@ export function leggiParere(path, testo) {
 }
 function contenuti(cache) {
   const fatte = {}, pareri = [], richieste = [], controlli = [];
+  const cibo = { pasti: {}, bevande: {}, acqua: {}, abituali: [], porzioni: { voci: {} } };
   let coach = { automatico: false };
+  // i file in attesa di invio (pasti, bevande, quaderno) valgono più della copia scaricata
+  const tutti = { ...cache };
+  for (const x of leggi(K.codaFile, [])) if (!x.foto) tutti[x.path] = { dati: x.dati, da_inviare: true };
+  for (const [p, { dati, da_inviare }] of Object.entries(tutti)) {
+    const t = tipo(p);
+    if (t === "pasto") cibo.pasti[dati.id] = { ...dati, ...(da_inviare ? { da_inviare } : {}) };
+    else if (t === "bevande") {
+      for (const b of dati.voci || []) cibo.bevande[b.id] = b;
+      if (dati.acqua_ml != null) cibo.acqua[dati.data] = { ml: dati.acqua_ml };
+    } else if (t === "abituali") cibo.abituali = dati.piatti || [];
+    else if (t === "porzioni") cibo.porzioni = dati;
+  }
   for (const [p, { dati }] of Object.entries(cache)) {
     const t = tipo(p);
     if (t === "seduta") fatte[dati.seduta] = dati;
@@ -102,7 +118,7 @@ function contenuti(cache) {
   }
   for (const d of leggi(K.coda, [])) fatte[d.seduta] = { ...d, da_inviare: true };
   controlli.sort((a, b) => b.data.localeCompare(a.data));
-  return { fatte, pareri, richieste, coach, controlli };
+  return { fatte, pareri, richieste, coach, controlli, cibo };
 }
 
 // Scrive subito un file (richiesta di parere, interruttore): serve la rete.
@@ -133,9 +149,54 @@ export async function scriviFile(path, dati, messaggio) {
 export async function salva(dati) {
   const coda = leggi(K.coda, []).filter((x) => x.seduta !== dati.seduta);
   coda.push(dati); scrivi(K.coda, coda);
-  return inviaCoda();
+  const r = await inviaCodaSedute();
+  inviaCodaFile(); // pasti e bevande in attesa, senza aspettare
+  return r;
+}
+// Coda generica di file (pasti, bevande, quaderno, foto dei piatti): l'ultimo salvataggio di un percorso vince
+export function mettiInCoda(voce) {
+  const coda = leggi(K.codaFile, []).filter((x) => x.path !== voce.path);
+  coda.push(voce); scrivi(K.codaFile, coda);
+}
+export const fileInCoda = () => leggi(K.codaFile, []).length;
+// Un invio alla volta: le chiamate si mettono in fila (due invii insieme darebbero conflitti 409)
+let catena = Promise.resolve();
+export function inviaCodaFile() {
+  const r = catena.then(inviaCodaFileOra, inviaCodaFileOra);
+  catena = r.catch(() => {});
+  return r;
+}
+async function inviaCodaFileOra() {
+  let coda = leggi(K.codaFile, []);
+  if (!coda.length) return { inviate: 0, in_coda: 0 };
+  if (!impostazioni.chiave) return { inviate: 0, in_coda: coda.length, errore: "Manca la chiave del diario." };
+  let inviate = 0, errore = null;
+  for (const v of [...coda]) {
+    let tentativi = 2, ok = false;
+    while (tentativi-- && !ok) {
+      try {
+        if (v.foto) await scriviFoto(v.path, v.base64, v.messaggio);
+        else await scriviFile(v.path, v.dati, v.messaggio);
+        ok = true;
+      } catch (e) {
+        errore = e.stato === 401 ? "Chiave non valida o scaduta." : e.stato ? `GitHub ha risposto ${e.stato}.` : "Nessuna connessione: riprovo appena torna internet.";
+        // file cambiato altrove (es. stima del coach): rileggo lo sha e riprovo una volta
+        if (e.stato === 409 || e.stato === 422) { const c = leggi(K.cache, {}); delete c[v.path]; scrivi(K.cache, c); } else tentativi = 0;
+      }
+    }
+    if (!ok) break;
+    errore = null;
+    coda = leggi(K.codaFile, []).filter((x) => !(x.path === v.path && x.salvato === v.salvato));
+    scrivi(K.codaFile, coda); inviate++;
+  }
+  return { inviate, in_coda: leggi(K.codaFile, []).length, errore };
 }
 export async function inviaCoda() {
+  const f = await inviaCodaFile();
+  const s = await inviaCodaSedute();
+  return { inviate: f.inviate + s.inviate, in_coda: f.in_coda + s.in_coda, errore: s.errore || f.errore };
+}
+async function inviaCodaSedute() {
   let coda = leggi(K.coda, []);
   if (!coda.length) return { inviate: 0, in_coda: 0 };
   if (!impostazioni.chiave) return { inviate: 0, in_coda: coda.length, errore: "Manca la chiave del diario." };
