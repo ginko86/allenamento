@@ -81,7 +81,7 @@ export function vistaNuovoPasto(modo, data, ora, abituali = []) {
   <h1>${modo === "foto" ? "Foto del piatto" : "Pasto senza foto"}</h1>
   <form id="f-pasto" class="form-dopo">
     ${modo === "foto" ? `<fieldset><legend>Foto</legend>
-      <label class="foto-scelta"><input type="file" name="foto" accept="image/*" capture="environment">
+      <label class="foto-scelta"><input type="file" name="foto" accept="image/*">
         <img id="foto-anteprima" class="anteprima nascosto" alt=""><span>Scatta o scegli la foto</span></label></fieldset>` : ""}
     ${modo === "testo" && abituali.length ? `<fieldset><legend>Piatti abituali</legend>
       ${abituali.map((a, i) => `<label class="chip largo"><input type="radio" name="abituale" value="${i}"><span>${esc(a.titolo)} · ${totaliPasto(a).kcal} kcal</span></label>`).join("")}

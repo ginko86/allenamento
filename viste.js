@@ -305,7 +305,7 @@ export function vistaControllo(data, esistente, oggi) {
     const path = (c.foto || []).find((f) => f.endsWith(`-${l}.jpg`));
     return `<label class="foto-campo"><span>${l[0].toUpperCase() + l.slice(1)}</span>
       <img class="anteprima ${path ? "" : "nascosto"}" data-path="${path || ""}" alt="">
-      <input type="file" accept="image/*" capture="environment" name="foto_${l}">
+      <input type="file" accept="image/*" name="foto_${l}">
       <small>${path ? "già salvata: scegline un'altra per sostituirla" : "scatta o scegli dalla galleria"}</small></label>`;
   }).join("");
   return `
